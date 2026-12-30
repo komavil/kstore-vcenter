@@ -49,7 +49,7 @@ jobs:
           # versions de Debian 13, celles de l'appliance ; compte sans privilège, comme le service
           docker run --rm -v "$PWD:/w:ro" -w /w debian:trixie bash -euc '
             apt-get update -qq
-            apt-get install -y -qq --no-install-recommends python3-pytest python3-httpx python3-fastapi python3-uvicorn \
+            apt-get install -y -qq --no-install-recommends zstd python3-pytest python3-httpx python3-fastapi python3-uvicorn \
               python3-pydantic python3-yaml python3-qrcode python3-cryptography python3-pyvmomi python3-zstandard \
               python3-multipart python3-jwt python3-ldap3 nodejs git openssl iproute2 iputils-ping kmod openssh-client smbclient libnfs14 \
               sshpass nftables rsyslog systemd gnupg gpgv >/dev/null
