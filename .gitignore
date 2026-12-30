@@ -1,0 +1,12 @@
+.local/
+__pycache__/
+*.pyc
+ui/node_modules/
+ui/.angular/
+dist/
+/server/kvcp/static/ui/
+# clés privées : jamais dans le dépôt
+*-signing-secret.asc
+*secret*.asc
+*.key
+secring.*

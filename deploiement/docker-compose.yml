@@ -1,0 +1,136 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# kstore-vcenter (plugin kstore du vSphere Client) — déploiement Docker Compose v2 (image publique
+# ghcr.io/komavil/kstore-vcenter, amd64 ; arm64 prêt).
+# Lancer : cp .env.exemple .env (remplir KVCP_ADRESSE) ; docker compose up -d
+# Premier accès : code d'enrôlement dans le journal (docker compose logs kstore-vcenter), à saisir sur
+# https://<KVCP_ADRESSE>:${KVCP_PORT_HTTPS}/ pour créer le compte administrateur, puis enregistrement dans vCenter.
+# Accès perdu : docker compose exec kstore-vcenter kstore-vcenter-ctl reset-admin
+# HTTPS de bout en bout obligatoire : vCenter épingle le certificat du plugin (pas de reverse-proxy qui termine TLS,
+# seulement un passage TCP). KVCP_PORT_HTTPS = le port vu par vCenter.
+# Mise à jour : docker compose pull && docker compose up -d (ou bouton, service ksocle-maj activé : plus bas).
+name: kstore-vcenter
+services:
+  kstore-vcenter-init:              # une fois : donne le dossier de données à l'utilisateur non root du conteneur
+    image: busybox:1.37@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+    command: ["sh", "-c", "mkdir -p /data && chown 950:950 /data && chmod 700 /data"]
+    volumes:
+    - ${KVCP_DONNEES:-./donnees}:/data
+    network_mode: none
+    restart: "no"
+  kstore-vcenter:
+    image: ghcr.io/komavil/kstore-vcenter:${KVCP_IMAGE_VERSION:-latest}
+    container_name: kstore-vcenter
+    # nom d'hôte stable : il entre dans le nom des fichiers de sauvegarde de l'application (.kbak)
+    hostname: ${KVCP_HOSTNAME:-kstore-vcenter}
+    restart: unless-stopped       # aussi le redémarrage après une restauration de l'application
+    depends_on:
+      kstore-vcenter-init:
+        condition: service_completed_successfully
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      KVCP_ADRESSE: ${KVCP_ADRESSE:?adresse IP ou nom DNS du plugin vu par vCenter requise}
+      KVCP_NOMS: ${KVCP_NOMS:-}
+      KVCP_PORT_PUBLIE: ${KVCP_PORT_HTTPS:-443}
+    volumes:
+    - ${KVCP_DONNEES:-./donnees}:/data   # réglages, base, certificat, cache des OVA / ISO kstore (plusieurs Go)
+    - ksocle-maj-jeton:/run/ksocle-maj:ro
+    tmpfs:
+    - /tmp:size=256m,mode=1777
+    read_only: true
+    ports:
+    - ${KVCP_ECOUTE:-0.0.0.0}:${KVCP_PORT_HTTPS:-443}:8443
+    networks:
+    - default
+    - maj
+    mem_limit: 1g
+    pids_limit: 256
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+
+  # ---------------------------------------------------------------- mise à jour par le bouton (désactivée par défaut)
+  # Activer : docker compose --profile maj up -d   (ou COMPOSE_PROFILES=maj dans .env). Sans elle, la page Mises à
+  # jour affiche « version X disponible » et la commande docker compose pull && docker compose up -d.
+  # Seul ksocle-maj-proxy monte le socket Docker (le « :ro » d'un socket ne limite pas l'API : c'est le proxy qui
+  # filtre méthode, chemin, requête et corps, pour ce projet, ce dépôt et ces services seulement) ; ksocle-maj ne sait
+  # que passer les conteneurs « kstore-vcenter » de ce projet à une version plus récente de ghcr.io/komavil/kstore-vcenter,
+  # vérifier leur santé et revenir en arrière ; kstore-vcenter ne lui parle qu'avec le jeton du volume ksocle-maj-jeton.
+  ksocle-maj-init:                  # une fois : volume du jeton à l'utilisateur de ksocle-maj
+    image: busybox:1.37@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+    profiles: [maj]
+    command: ["sh", "-c", "chown 10001:10001 /run/ksocle-maj && chmod 755 /run/ksocle-maj"]
+    volumes:
+    - ksocle-maj-jeton:/run/ksocle-maj
+    network_mode: none
+    cap_drop:
+    - ALL
+    cap_add:
+    - CHOWN
+    - FOWNER
+    security_opt:
+    - no-new-privileges:true
+    restart: "no"
+  ksocle-maj:
+    image: ghcr.io/komavil/ksocle-maj:0.1.1
+    profiles: [maj]
+    restart: unless-stopped
+    depends_on:
+      ksocle-maj-init:
+        condition: service_completed_successfully
+      ksocle-maj-proxy:
+        condition: service_healthy
+    environment:
+      KSOCLE_MAJ_PROJET: kstore-vcenter
+      KSOCLE_MAJ_DEPOT: ghcr.io/komavil/kstore-vcenter
+      KSOCLE_MAJ_SERVICES: kstore-vcenter
+      KSOCLE_MAJ_SOURCE: https://github.com/komavil/kstore-vcenter
+      KSOCLE_MAJ_DOCKER: tcp://ksocle-maj-proxy:2375
+      KSOCLE_MAJ_DELAI_SANTE: "${KSOCLE_MAJ_DELAI_SANTE:-300}"
+    volumes:
+    - ksocle-maj-jeton:/run/ksocle-maj
+    networks:
+    - maj
+    - maj-docker
+    read_only: true
+    mem_limit: 64m
+    pids_limit: 32
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+  ksocle-maj-proxy:                 # proxy filtrant du socket (même image, python -m ksocle_maj proxy)
+    image: ghcr.io/komavil/ksocle-maj:0.1.1
+    profiles: [maj]
+    restart: unless-stopped
+    command: ["python", "-m", "ksocle_maj", "proxy"]
+    # groupe propriétaire du socket sur l'hôte : stat -c %g /var/run/docker.sock (KSOCLE_MAJ_GID_DOCKER dans .env)
+    user: "10001:${KSOCLE_MAJ_GID_DOCKER:-999}"
+    environment:
+      KSOCLE_MAJ_PROJET: kstore-vcenter
+      KSOCLE_MAJ_DEPOT: ghcr.io/komavil/kstore-vcenter
+      KSOCLE_MAJ_SERVICES: kstore-vcenter
+      KSOCLE_MAJ_PROXY_CLIENT: ksocle-maj
+    volumes:
+    - ${KSOCLE_MAJ_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
+    networks:
+    - maj-docker
+    read_only: true
+    mem_limit: 64m
+    pids_limit: 32
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-m", "ksocle_maj", "sante-proxy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  maj:                              # appli <-> ksocle-maj, sans sortie
+    internal: true
+  maj-docker:                       # ksocle-maj <-> proxy de socket, sans sortie
+    internal: true
+volumes:
+  ksocle-maj-jeton:                 # jeton tiré par ksocle-maj à chaque démarrage, lu par l'appli (lecture seule)

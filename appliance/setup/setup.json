@@ -1,0 +1,48 @@
+{
+ "appli": "kstore-vcenter",
+ "nom": "kstore vCenter Plugin",
+ "label": "KVCP",
+ "logo": [
+  "../../docs/logo/kstore-vcenter-icone.svg",
+  "../../docs/logo/kstore-vcenter-clair.svg",
+  "../../docs/logo/kstore-vcenter-sombre.svg"
+ ],
+ "plus": [
+  {
+   "cle": "vcenter",
+   "motif": "^(?:https://)?[A-Za-z0-9.:\\[\\]-]{1,253}/?$",
+   "fr": "vCenter (facultatif)",
+   "en": "vCenter (optional)",
+   "exemple": "vcenter.exemple.local",
+   "aide_fr": "Nom DNS ou adresse du vCenter où enregistrer le plugin. Vide : enregistrement depuis l'interface.",
+   "aide_en": "DNS name or address of the vCenter where the plug-in is registered. Empty: registration from the interface."
+  },
+  {
+   "cle": "vcenter_thumbprint",
+   "motif": "^(?:[0-9A-Fa-f]{2}:?){31}[0-9A-Fa-f]{2}$",
+   "fr": "Empreinte SHA-256 du certificat de vCenter",
+   "en": "vCenter certificate SHA-256 thumbprint",
+   "exemple": "AA:BB:CC:…",
+   "aide_fr": "Identique au certificat présenté : enregistrement au premier démarrage. Vide : l'interface montre le certificat et demande confirmation.",
+   "aide_en": "Matching the presented certificate: registration at the first start. Empty: the interface shows the certificate and asks for confirmation."
+  },
+  {
+   "cle": "vcenter_user",
+   "motif": "^[^\\x00-\\x1f]{1,255}$",
+   "fr": "Compte vCenter",
+   "en": "vCenter account",
+   "exemple": "administrator@vsphere.local",
+   "aide_fr": "Compte autorisé à enregistrer une extension à la racine du vCenter. Il ne sert qu'à cet enregistrement.",
+   "aide_en": "Account allowed to register an extension at the vCenter root. Only used for this registration."
+  },
+  {
+   "cle": "vcenter_password",
+   "motif": "^[^\\x00-\\x1f]{1,255}$",
+   "secret": true,
+   "fr": "Mot de passe du compte vCenter",
+   "en": "vCenter account password",
+   "aide_fr": "Chiffré dans le fichier par la phrase de passe.",
+   "aide_en": "Encrypted in the file with the passphrase."
+  }
+ ]
+}

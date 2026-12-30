@@ -1,0 +1,17 @@
+{
+  "depot": "kstore",
+  "commit": "992ec3562fd1",
+  "version": "1.9.14",
+  "origine": {
+    "ha-schema.js": "kstore/api/static/pages/ha-schema.js",
+    "ha-schema.css": "kstore/api/static/pages/ha-schema.css + règles .ha-schema de admin.css",
+    "ha-reel.js": "kstore/api/static/pages/ha.js (bloc « état réel »)",
+    "i18n-en.json": "kstore/api/static/i18n/en.json (sous-ensemble)"
+  },
+  "sha256": {
+    "ha-schema.js": "33ac57680d9ca9987938b00060c3625319dd6c4fa43a2d292546e078281f668f",
+    "ha-schema.css": "4efe7bf3200392d97e5b17cdc6fa859b0b174af49c0a4bf372e2355dec2febcf",
+    "ha-reel.js": "2847c57cdf8e786c086f5c1c63fe92ddd06024f44f68645c5eeeb88a10d3fab2",
+    "i18n-en.json": "d2ea291332975956939a9a1afbe7919be1f448cb70e4c921a2f8a910e8f876b4"
+  }
+}

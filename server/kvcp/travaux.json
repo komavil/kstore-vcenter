@@ -1,0 +1,10 @@
+{
+ "operation": {"fr": "opération en cours sur un datastore, un snapshot ou un hôte ESXi", "en": "operation in progress on a datastore, a snapshot or an ESXi host", "duree": 21600},
+ "deploiement": {"fr": "déploiement ou installation de kstore en cours", "en": "kstore deployment or installation in progress", "duree": 43200},
+ "cluster": {"fr": "mise à jour d'un cluster kstore programmée ou en cours", "en": "kstore cluster update scheduled or in progress", "duree": 86400},
+ "kstore": {"fr": "ordre donné à un cluster kstore", "en": "order given to a kstore cluster", "duree": 3600},
+ "snapshot": {"fr": "politique de snapshots en cours", "en": "snapshot policy running", "duree": 7200},
+ "vcenter": {"fr": "enregistrement dans vCenter en cours", "en": "vCenter registration in progress", "duree": 1800},
+ "depot": {"fr": "envoi d'un fichier vers l'appliance", "en": "file upload to the appliance", "duree": 21600},
+ "sauvegarde": {"fr": "sauvegarde ou restauration en cours", "en": "backup or restore in progress", "duree": 21600}
+}

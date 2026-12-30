@@ -1,0 +1,78 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* kstore-vcenter — écrans propres à l'appliance (classe .kv posée par app.js), aux couleurs et formes de la charte commune
+   (charte/charte.css, socle/*.css) : variables de la charte seulement, clair et sombre suivent d'eux-mêmes. */
+.vt-sombre { display: block; }
+.vt-clair { display: none; }
+:root[data-theme="clair"] .vt-sombre { display: none; }
+:root[data-theme="clair"] .vt-clair { display: block; }
+/* bandeau de l'assistant : fond noir dans les deux thèmes */
+:root[data-theme="clair"] .setup-marque .vt-sombre { display: block; }
+:root[data-theme="clair"] .setup-marque .vt-clair { display: none; }
+.logo-marque { height: 26px; width: auto; }
+.marque-lg .logo-marque { height: 40px; }
+
+.kv h2 { font-size: 13.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; color: var(--text); margin: 0 0 12px; }
+.kv h3 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.kv p { margin: 8px 0; }
+.kv .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 16px; align-items: start; }
+.kv .grille > * { min-width: 0; margin: 0; }
+.kv .carte { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow-card); padding: 16px 18px; margin: 0 0 16px; overflow-x: auto; }
+.kv .carte > h2 { border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; }
+.kv table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.kv th { text-align: left; font-size: 12.5px; font-weight: 500; color: var(--text); padding: 8px 10px; background: var(--surface-head); border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.kv td { padding: 8px 10px; border-bottom: 1px solid var(--line-soft); color: var(--text); vertical-align: top; overflow-wrap: break-word; }
+.kv table.cv td { overflow-wrap: anywhere; }
+.kv table.cv th { width: 40%; background: none; color: var(--text-2); font-weight: 400; }
+.kv .defile, .defile { overflow-x: auto; margin-bottom: 12px; }
+
+.kv button:not([class^=btn]):not([class^=psv]), .kv .bouton { font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; border-radius: var(--r); padding: 6px 14px;
+  min-height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--cyan); background: var(--cyan); color: var(--primary-text); cursor: pointer; }
+.kv button:not([class^=btn]):not([class^=psv]):hover:not(:disabled), .kv .bouton:hover { background: var(--cyan-hover); border-color: var(--cyan-hover); text-decoration: none; }
+.kv button.second:not(.btn), .kv .bouton.second { background: transparent; color: var(--cyan); }
+.kv button.second:not(.btn):hover:not(:disabled), .kv .bouton.second:hover { background: var(--cyan-bg); color: var(--cyan-hover); }
+.kv button.danger:not(.btn) { background: var(--danger-fill); border-color: var(--danger-fill); color: #fff; }
+.kv button.danger:not(.btn):hover:not(:disabled) { background: #e0341a; border-color: #e0341a; }
+.kv button:disabled { opacity: .45; cursor: not-allowed; }
+.kv td button:not(.btn) { white-space: nowrap; min-height: 28px; padding: 2px 10px; }
+.kv input:not([type="checkbox"]):not([type="radio"]), .kv select, .kv textarea { background: var(--input); color: var(--text); border: 1px solid var(--line); border-radius: 2px;
+  font: inherit; font-size: 13.5px; padding: 0 10px; min-height: 34px; min-width: 0; width: 100%; max-width: 460px; outline: none; }
+.kv input[type="file"] { padding: 6px 10px; }
+.kv textarea { padding: 8px 10px; resize: vertical; line-height: 1.45; max-width: none; }
+.kv select option { background: var(--bg); color: var(--text); }
+.kv input:focus, .kv select:focus, .kv textarea:focus { border-color: var(--cyan); }
+.kv label { display: block; font-size: 12.5px; color: var(--text-2); margin: 10px 0 5px; }
+.kv label.case, .kv label:has(> input[type="radio"]), .kv label:has(> input[type="checkbox"]) { display: flex; gap: 8px; align-items: center; color: var(--text); font-size: 13.5px; cursor: pointer; }
+.kv input[type="checkbox"], .kv input[type="radio"] { accent-color: var(--cyan); width: 15px; height: 15px; margin: 0; flex: none; }
+.kv table label.case { margin: 0; }
+.kv .ligne-champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 0 14px; align-items: end; }
+.kv .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.kv .aide { font-size: 12.5px; color: var(--text-3); margin: 8px 0; }
+.kv textarea.config { min-height: 260px; font-family: var(--mono); font-size: 12.5px; }
+.kv textarea.config.court { min-height: 90px; }
+.kv pre { background: var(--console); color: var(--console-text); border: 1px solid var(--line-soft); border-radius: 2px; padding: 12px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.45; }
+.kv summary { cursor: pointer; color: var(--link); margin: 8px 0; }
+.kv .mono { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+.kv .sous { color: var(--text-3); }
+
+.kv .etat-ok, .diff-ap { color: var(--ok); } .kv .etat-warn { color: var(--warn); } .kv .etat-ko, .diff-av { color: var(--danger); }
+.kv .pastille { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.kv .pastille.ok { background: var(--ok); } .kv .pastille.off { background: var(--text-3); }
+.kv .badge { display: inline-block; font-size: 12px; line-height: 20px; padding: 0 9px; border-radius: 12px; border: 1px solid var(--line); color: var(--text-2); }
+.kv .badge.ok { color: var(--ok); border-color: var(--ok-border); background: var(--ok-bg); }
+.kv .badge.warn { color: var(--warn); border-color: var(--warn-border); background: var(--warn-bg); }
+.kv .badge.ko { color: var(--danger); border-color: var(--danger-border); background: var(--danger-bg); }
+.kv .message { padding: 10px 14px; border-radius: 2px; margin: 0 0 14px; font-size: 13.5px; background: var(--info-bg); border: 1px solid var(--info-border); color: var(--text); }
+.kv .message.erreur { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+.kv .message.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+.kv .attente { color: var(--text-3); font-style: italic; }
+
+.kv .mt18, .mt18 { margin-top: 18px; } .kv .mt20, .mt20 { margin-top: 20px; }
+.kv .mw0 { min-width: 0; }
+
+.kv progress { width: 160px; height: 10px; vertical-align: middle; accent-color: var(--cyan); }
+/* la carte porte les états de liaison et d'enregistrement (pastille + UUID + explication) : deux colonnes de la grille */
+dialog.kv { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--text); padding: 20px; width: min(560px, 94vw); box-shadow: var(--shadow); }
+dialog.kv::backdrop { background: rgba(0, 0, 0, .55); }
+.dlg-corps > .kv { padding: 14px 20px 20px; }
+/* téléphone : nom du produit entier dans la barre du haut (54 px) */
+@media (max-width: 600px) { .topbar .ks-aide { margin-right: 4px; } .topbar .ks-aide-btn { height: auto; gap: 6px; } .topbar .product { font-size: 13px; line-height: 1.15; } }

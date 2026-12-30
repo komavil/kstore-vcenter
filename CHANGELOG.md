@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.0.1-alpha
+
+First public version.
+
+- kstore systems, capacity and alerts in the vSphere Client
+- NFS and VMFS (iSCSI) datastores: create, grow, delete
+- Snapshots, by hand or scheduled
+- Recommended ESXi settings, checked and applied
+- Deployment of kstore, alone or as a cluster, on vSphere, Dell and HPE servers
+- Active Directory, Keycloak, Entra ID, two-factor authentication
+- Encrypted application backup
+- Signed, read-only system with automatic return to the previous version
+
+Alpha version: try it first and keep backups.

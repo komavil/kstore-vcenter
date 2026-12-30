@@ -1,0 +1,17 @@
+# Contexte de l'image Docker : sources seulement (jamais de secrets, de livrables ni de fichiers du lab)
+.git
+.local
+.claude
+dist
+build
+**/__pycache__
+**/*.pyc
+.pytest_cache
+ui/node_modules
+ui/.angular
+server/kvcp/static/ui
+tests
+tools
+docs
+appliance
+*.log

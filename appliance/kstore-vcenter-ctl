@@ -1,0 +1,4 @@
+#!/bin/sh
+# kstore-vcenter-ctl : console de l'appliance kstore-vcenter (root) : moteur commun ksocle.appliance, déclaration kstore_vcenter_socle. -P : pas le dossier
+# courant ; -B : rien d'écrit à côté du code ; -s : pas le site Python de l'utilisateur ; PYTHONPATH limité à la déclaration et à ksocle, jamais au code de l'appli.
+PYTHONPATH=/usr/lib/kstore-vcenter-socle:/usr/lib/kstore-vcenter/kvcp/_vendor exec /usr/bin/python3 -B -P -s -m ksocle.appliance kstore_vcenter_socle "$@"

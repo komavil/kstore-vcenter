@@ -1,0 +1,5881 @@
+{
+"exact": {
+"(racine)": "(root)",
+"01b retient ce qui change": "01b tracks changes",
+"3 nœuds": "3 nodes",
+"3 nœuds : la réplication passe par un switch (trois nœuds sur le même réseau non routé), avec un ou\nplusieurs ports par nœud (agrégat). Chaque nœud garde la copie des données du précédent : une panne d'un nœud est reprise\npar son voisin, une panne de deux nœuds gèle le dernier (il ne sert rien plutôt que de servir des données douteuses).": "3 nodes: replication goes through a switch (three nodes on the same non-routed network), with one or\nmore ports per node (bond). Each node holds the copy of the previous node's data: a single node failure is taken over\nby its neighbor; a two-node failure freezes the last one (it serves nothing rather than serve doubtful data).",
+"A et B copiées en temps réel": "A and B copied in real time",
+"A et B à jour": "A, B up to date",
+"A et B, rien de perdu": "A and B, nothing lost",
+"A à jour · copie de C": "A current · copy of C",
+"A à jour · copie de C à jour": "A current · copy of C current",
+"A → {a}, B → {b}.": "A → {a}, B → {b}.",
+"Actif": "Active",
+"Actif / actif": "Active / active",
+"Actif / actif avec témoin": "Active / active with witness",
+"Actif / passif": "Active / passive",
+"Actif pour A et B": "Active for A and B",
+"Actif pour {l}": "Active for {l}",
+"Administration": "Administration",
+"Adresse": "Address",
+"Adresse du stockage": "Storage address",
+"Adresse du stockage A": "Storage address A",
+"Adresse du stockage B": "Storage address B",
+"Adresse du stockage C": "Storage address C",
+"Adresse du stockage {l}": "Storage address {l}",
+"Adresse flottante": "Floating address",
+"Après": "After",
+"Après environ 10 secondes sans nouvelles, kstore-01b prend le relais automatiquement et reprend l'adresse 10.0.30.30. Aucune donnée confirmée n'est perdue : elle était déjà écrite sur les deux serveurs. Il n'y a pas d'arbitre extérieur : les deux serveurs décident seuls.": "After about 10 seconds without contact, kstore-01b takes over automatically and claims address 10.0.30.30. No acknowledged data is lost: it was already written on both servers. There is no external arbiter: the two servers decide on their own.",
+"Arrêt du cluster": "Cluster shutdown",
+"Aucun": "None",
+"Aucune": "None",
+"Aucune bascule ni alerte à son sujet jusqu'à sa sortie de maintenance.": "No failover and no alert about it until it leaves maintenance.",
+"B à jour · copie de A": "B current · copy of A",
+"B à jour · copie de A à jour": "B current · copy of A current",
+"Bascule des données vers l'autre nœud": "Data switched over to the other node",
+"C à jour · copie de B": "C current · copy of B",
+"C à jour · copie de B à jour": "C current · copy of B current",
+"C, copie de B à confirmer": "C, B copy unconfirmed",
+"Ce nœud": "This node",
+"Chaque donnée est copiée en temps réel": "Every write is copied in real time",
+"Chaque donnée est copiée sur le serveur voisin avant d'être confirmée ; les trois se surveillent.": "Every write is copied to the neighbor server before it is acknowledged; all three monitor each other.",
+"Chaque nœud garde ce qu'il sert (A → {a}, B → {b}) et retient ce qui change ; le témoin empêche tout vol de données tant que les deux nœuds sont vivants. Resynchronisation automatique au retour du lien.": "Each node keeps what it serves (A → {a}, B → {b}) and tracks what changes; the witness prevents any data takeover while both nodes are alive. Automatic resynchronization when the link returns.",
+"Chaque nœud garde ce qu'il sert ({q}) et retient ce qui change ; resynchronisation automatique au retour du lien.": "Each node keeps what it serves ({q}) and tracks what changes; automatic resynchronization when the link returns.",
+"Chaque nœud sert ses données ({l}). Chaque écriture est copiée sur le nœud voisin avant d'être confirmée ; les trois se surveillent.": "Each node serves its data ({l}). Every write is copied to the neighbor node before being acknowledged; all three monitor each other.",
+"Chaque serveur sert ses propres données : kstore-01a l'adresse A, kstore-01b l'adresse B, kstore-01c l'adresse C. Chaque donnée écrite est copiée sur le serveur voisin avant d'être confirmée (A sur 01b, B sur 01c, C sur 01a). Pas de témoin : les trois serveurs se surveillent.": "Each server serves its own data: kstore-01a address A, kstore-01b address B, kstore-01c address C. Every write is copied to the neighbor server before it is acknowledged (A to 01b, B to 01c, C to 01a). No witness: the three servers monitor each other.",
+"Chaque serveur sert ses propres données : kstore-01a répond à l'adresse A, kstore-01b à l'adresse B. Chaque donnée écrite est copiée sur l'autre serveur avant d'être confirmée. Le témoin, une 3e machine, voit les deux serveurs.": "Each server serves its own data: kstore-01a answers on address A, kstore-01b on address B. Every write is copied to the other server before it is acknowledged. The witness, a third machine, sees both servers.",
+"Cluster": "Cluster",
+"Cluster de stockage kstore : deux serveurs, une adresse unique": "kstore storage cluster: two servers, one address",
+"Cluster de stockage kstore actif / actif : deux serveurs, deux adresses, un témoin": "kstore active / active storage cluster: two servers, two addresses, a witness",
+"Cluster de stockage kstore à 3 serveurs : trois adresses, chacune servie par un serveur": "kstore 3-server storage cluster: three addresses, each served by one server",
+"Cluster remis en service par ce nœud": "Cluster put back in service by this node",
+"Complètes, rien de perdu": "Complete, nothing lost",
+"Connected": "Connected",
+"Copie arrêtée": "Copy stopped",
+"Copie arrêtée ({cs})": "Copy stopped ({cs})",
+"Copie arrêtée : {l}": "Copy stopped: {l}",
+"Copie coupée": "Copy cut",
+"Copie coupée : {l}": "Copy down: {l}",
+"Copie en pause": "Copy paused",
+"Copie en pause (maintenance)": "Copy paused (maintenance)",
+"Copie en retard": "Copy behind",
+"Copie en temps réel": "Real-time copy",
+"Copie en temps réel ({cs})": "Real-time copy ({cs})",
+"Copie figée pendant la maintenance": "Copy frozen during maintenance",
+"Copie {d}": "Copy {d}",
+"Copie à jour": "Copy up to date",
+"DRBD arrêté": "DRBD stopped",
+"Date": "Date",
+"Deux nœuds injoignables": "Two nodes unreachable",
+"Disque": "Disk",
+"Disque de données": "Data disk",
+"Disque de données HA": "HA data disk",
+"Disque de données HA : copie {c}": "HA data disk: copy {c}",
+"Disques": "Disks",
+"Disques HA : A et copie de C à jour": "HA disks: A and copy of C current",
+"Disques HA : A à jour · copie de C à jour": "HA disks: A current · copy of C current",
+"Disques HA : B et copie de A à jour": "HA disks: B and copy of A current",
+"Disques HA : B à jour · copie de A à jour": "HA disks: B current · copy of A current",
+"Disques HA : C et copie de B à jour": "HA disks: C and copy of B current",
+"Disques HA : C à jour · copie de B à jour": "HA disks: C current · copy of B current",
+"Disques HA : C, copie de B à confirmer": "HA disks: C, B copy unconfirmed",
+"Disques HA : hors service": "HA disks: out of service",
+"Disques HA : injoignable": "HA disks: unreachable",
+"Disques HA : {d}": "HA disks: {d}",
+"Débit": "Rate",
+"En attente": "Pending",
+"En panne": "Down",
+"Entrée en maintenance": "Entering maintenance",
+"Envoie les changements": "Sending changes",
+"Exemple de setup": "Example setup",
+"Exemple de setup kstore en haute disponibilité : management, stockage, réplication": "Example kstore high-availability setup: management, storage, replication",
+"Exemple de setup kstore à 3 nœuds : management, réplication, stockage": "Example 3-node kstore setup: management, replication, storage",
+"Garde la copie de": "Holds copy of",
+"Go/s": "GB/s",
+"HTTPS": "HTTPS",
+"Haute disponibilité": "High availability",
+"Hors service": "Out of service",
+"Hyperviseurs": "Hypervisors",
+"Ils se surveillent en permanence": "They monitor each other",
+"Injoignable": "Unreachable",
+"La réplication (bond1) n'est pas routée : deux câbles directs entre les nœuds, sans switch. Le setup vaut\nen physique comme en VM sur n'importe quel hyperviseur : chaque VM kstore sur un hôte différent, sur le disque local de son hôte.": "Replication (bond1) is not routed: two direct cables between the nodes, no switch. The setup applies\nto physical machines and to VMs on any hypervisor: each kstore VM on a different host, on that host's local disk.",
+"Le cluster de stockage": "The storage cluster",
+"Le témoin ne le voit plus non plus : {m} reprend ses données après 20 s.": "The witness no longer sees it either: {m} takes over its data after 20 s.",
+"Le témoin ne répond pas non plus : {m} se met en retrait pour ne rien servir en double.": "The witness does not answer either: {m} steps back so nothing is served twice.",
+"Le témoin voit encore {l} : {m} ne prend rien (simple coupure de liens).": "The witness still sees {l}: {m} takes nothing over (links cut only).",
+"Les copies se remettent à jour ; tant qu'une copie n'est pas à jour, son nœud ne peut pas reprendre ces données.": "Copies are catching up; until a copy is up to date, its node cannot take over that data.",
+"Les deux autres nœuds ont la majorité : son voisin reprend ses données s'il en a la copie à jour.": "The other two nodes have the majority: its neighbor takes over its data if it holds an up-to-date copy.",
+"Les deux serveurs se voient encore par {x} ; rebranchez {y} pour retrouver la double surveillance.": "The two servers still see each other over {x}; reconnect {y} to restore dual monitoring.",
+"Lien": "Link",
+"Lien HA coupé": "HA link cut",
+"Lien HA coupé proprement": "HA link cleanly cut",
+"Lien HA coupé volontairement (maintenance)": "HA link deliberately cut (maintenance)",
+"Lien HA rétabli et cohérence vérifiée": "HA link restored and consistency checked",
+"Maintenance": "Maintenance",
+"Maintenance de 01a": "01a maintenance",
+"Maintenance de kstore-01a": "kstore-01a maintenance",
+"Maintenance de {n}": "Maintenance of {n}",
+"Majorité : 1 nœud(s) sur 3 se voient ; un nœud seul gèle ses écritures et lâche ses adresses.": "Majority: 1 of 3 nodes see each other; a lone node freezes its writes and releases its addresses.",
+"Majorité : 2 nœud(s) sur 3 se voient ; un nœud seul gèle ses écritures et lâche ses adresses.": "Majority: 2 of 3 nodes see each other; a lone node freezes its writes and releases its addresses.",
+"Majorité : 3 nœud(s) sur 3 se voient ; un nœud seul gèle ses écritures et lâche ses adresses.": "Majority: 3 of 3 nodes see each other; a lone node freezes its writes and releases its addresses.",
+"Majorité : {n} nœud(s) sur 3 se voient ; un nœud seul gèle ses écritures et lâche ses adresses.": "Majority: {n} node(s) of 3 see each other; a lone node freezes its writes and releases its addresses.",
+"Management": "Management",
+"Management et stockage sont toujours deux interfaces différentes ; chacun peut être un port ou un VLAN\ncréé par kstore (numéro et carte au choix dans l'assistant). L'adresse flottante est toujours dans le réseau de stockage,\njamais dans celui du management : kstore refuse sinon.": "Management and storage are always two different interfaces; each can be a port or a VLAN\ncreated by kstore (ID and NIC chosen in the wizard). The floating address is always on the storage network,\nnever on the management one: kstore refuses otherwise.",
+"Mise à jour à son retour": "Updated on return",
+"Mo/s": "MB/s",
+"Mode": "Mode",
+"Mon": "Mon",
+"Note les changements": "Logs the changes",
+"Nœud": "Node",
+"Nœud remis en service": "Node back in service",
+"Outdated": "Outdated",
+"Ouvrir": "Open",
+"Ouvrir l'interface d'administration": "Open the admin interface",
+"Panne de 01a": "01a failure",
+"Panne de deux nœuds (01a et 01b)": "Two nodes down (01a and 01b)",
+"Panne de kstore-01a": "kstore-01a failure",
+"Par": "By",
+"Partenaire": "Partner",
+"Plus de nouvelles de 01a": "No word from 01a",
+"Plus de nouvelles de 01a depuis ~10 s": "No word from 01a for ~10 s",
+"Plus de nouvelles de {n}": "No news from {n}",
+"Plus de nouvelles de {n} ni par la réplication ni par le management.": "No news from {n} over replication or management.",
+"Port": "Port",
+"Ports": "Ports",
+"Ports séparés": "Separate ports",
+"Raccordement": "Cabling",
+"Remise en service du cluster": "Putting the cluster back in service",
+"Resynchronisation jusqu'à UpToDate/UpToDate": "Resynchronisation up to UpToDate/UpToDate",
+"Resynchronisation {p}": "Resynchronization {p}",
+"Rien ne bouge : A → {a}, B → {b}. Sans témoin, une panne d'un nœud ne serait pas reprise automatiquement.": "Nothing moves: A → {a}, B → {b}. Without a witness, a node failure would not be taken over automatically.",
+"Réplication": "Replication",
+"Réplication coupée": "Replication down",
+"Réplication coupée proprement": "Replication cleanly cut",
+"Réplication · bond1": "Replication · bond1",
+"Réseau": "Network",
+"Réseau de": "Network for",
+"Réseau de management": "Management network",
+"Réseau de stockage": "Storage network",
+"Secours": "Standby",
+"Sert": "Serves",
+"Serveur": "Server",
+"Serveurs Linux": "Linux servers",
+"Serveurs Windows": "Windows servers",
+"Service": "Service",
+"Services du cluster arrêtés": "Cluster services stopped",
+"Ses données": "Its data",
+"Ses données sont servies par son voisin. Au retour, seules les données modifiées lui sont recopiées, puis ses données lui reviennent toutes seules.": "Its data is served by its neighbor. On return, only changed data is copied back to it, then its data returns to it automatically.",
+"Seule copie à jour": "Only up-to-date copy",
+"Situation": "Situation",
+"Sortie de maintenance": "Leaving maintenance",
+"Source": "Source",
+"Stockage": "Storage",
+"Surveillance en pause : arrêt prévu": "Monitoring paused: planned stop",
+"Surveillance en pause : maintenance": "Monitoring paused: maintenance",
+"Surveillance par": "Monitoring via",
+"Surveillance par deux chemins : la réplication (bond1) et le management (eth0).": "Monitoring over two paths: replication (bond1) and management (eth0).",
+"Surveillance par deux chemins : la réplication ({r}) et le management ({m}).": "Monitoring over two paths: replication ({r}) and management ({m}).",
+"Surveillance par deux chemins entre les trois nœuds : la réplication (eth1) et le management (eth0).": "Monitoring over two paths between the three nodes: replication (eth1) and management (eth0).",
+"Surveillance par deux chemins entre les trois nœuds : la réplication ({r}) et le management ({m}).": "Monitoring over two paths between the three nodes: replication ({r}) and management ({m}).",
+"Surveillance par un seul chemin": "Monitoring over a single path",
+"Tout": "All",
+"Tout va bien": "All good",
+"Témoin": "Witness",
+"Témoin injoignable": "Witness unreachable",
+"Un seul chemin": "Only one path",
+"Un seul chemin : {x}": "Single path: {x}",
+"Une carte, management en VLAN": "One NIC, management on VLAN",
+"Une carte, stockage en VLAN": "One NIC, storage on VLAN",
+"VLAN": "VLAN",
+"VLAN 10 sur eth0": "VLAN 10 on eth0",
+"VLAN 30 sur eth0": "VLAN 30 on eth0",
+"Vus il y a {r} (réplication)": "Seen {r} ago (replication)",
+"Vus il y a {r} (réplication) · {m} (management)": "Seen {r} ago (replication) · {m} (management)",
+"accès": "access",
+"accès via 10.0.30.30": "access via 10.0.30.30",
+"accès via A ou B": "access via A or B",
+"accès via A, B ou C": "access via A, B or C",
+"accès via {ip}": "access via {ip}",
+"actif": "active",
+"actif / actif": "active / active",
+"actif / passif": "active / passive",
+"action": "action",
+"active": "active",
+"administration": "management",
+"adresse": "address",
+"adresse A": "address A",
+"adresse B": "address B",
+"adresse C": "address C",
+"adresse de management": "management address",
+"adresse du nœud": "node address",
+"adresse flottante": "floating address",
+"adresse {l}": "address {l}",
+"alerte": "alert",
+"arrêté": "stopped",
+"arrêtée": "stopped",
+"aucun": "none",
+"aucune": "none",
+"aucune adresse": "no address",
+"autre nœud": "other node",
+"bascule": "switchover",
+"bloc": "block",
+"bond": "bond",
+"bond1 : 2 câbles directs": "bond1: 2 direct cables",
+"ce nœud": "this node",
+"celle du serveur actif": "the active server's",
+"changement": "change",
+"choisie": "chosen",
+"cible": "target",
+"client": "client",
+"clés": "keys",
+"compte": "account",
+"configuration en cours de copie": "configuration being copied",
+"configuration identique": "identical configuration",
+"copie A": "copy A",
+"copie A coupée": "copy A cut",
+"copie B": "copy B",
+"copie B coupée": "copy B cut",
+"copie C": "copy C",
+"copie C coupée": "copy C cut",
+"copie {l}": "copy {l}",
+"copie {l} coupée": "copy {l} down",
+"coupé": "muted",
+"coupé (maintenance)": "cut (maintenance)",
+"de ce nœud": "of this node",
+"depuis {h}": "since {h}",
+"dernier": "latest",
+"dernière": "latest",
+"deux chemins": "two paths",
+"deux nœuds": "two nodes",
+"disque": "disk",
+"disque de données": "data disk",
+"drbd": "drbd",
+"droit": "right",
+"du partenaire": "of the peer",
+"echec": "failed",
+"en HA": "with HA",
+"en clair": "plain",
+"en cours": "running",
+"en maintenance": "in maintenance",
+"en panne": "faulty",
+"en resynchro": "resyncing",
+"en retard": "behind",
+"en service": "uptime",
+"encours": "in progress",
+"entree": "entering",
+"entrée": "entry",
+"envoyé": "sent",
+"erreur": "error",
+"et": "and",
+"eth0, sans VLAN": "eth0, no VLAN",
+"fait": "done",
+"fixe": "fixed",
+"gardé": "kept",
+"groupe": "group",
+"haute": "high",
+"haute disponibilité": "high availability",
+"heure": "time",
+"identique": "identical",
+"il départage {a} et {b} si l'un ne répond plus": "it arbitrates between {a} and {b} if one stops answering",
+"inconnu": "unknown",
+"inconnue": "unknown",
+"information": "information",
+"injoignable": "unreachable",
+"injoignable depuis {n}": "unreachable from {n}",
+"interface": "interface",
+"interface web": "web interface",
+"interface web HTTPS": "HTTPS web interface",
+"interface web, administration, surveillance": "web interface, administration, monitoring",
+"interfaces": "interfaces",
+"jamais": "never",
+"jour": "day",
+"jours": "days",
+"kstore seul": "Standalone kstore",
+"kstore-01a en maintenance": "kstore-01a in maintenance",
+"kstore-01a est actif : il répond à l'adresse 10.0.30.30. Chaque donnée écrite est copiée sur kstore-01b avant d'être confirmée, les deux serveurs ont donc toujours les mêmes données. Ils se surveillent en permanence ; kstore-01b est prêt à prendre le relais.": "kstore-01a is active: it answers on address 10.0.30.30. Every write is copied to kstore-01b before it is acknowledged, so both servers always hold the same data. They monitor each other constantly; kstore-01b is ready to take over.",
+"kstore-01a est en maintenance : kstore-01b sert A en plus de B.": "kstore-01a is in maintenance: kstore-01b serves A as well as B.",
+"kstore-01a muet": "kstore-01a silent",
+"kstore-01a ne répond plus ni par la réplication ni par le management.": "kstore-01a no longer responds on replication or management.",
+"kstore-01b et kstore-01c ne reçoivent plus de nouvelles de kstore-01a. À deux contre un, kstore-01b prend l'adresse A après une dizaine de secondes, avec sa copie à jour. Un serveur seul (coupé des deux autres) gèle ses écritures puis lâche son adresse : rien n'est jamais servi en double.": "kstore-01b and kstore-01c no longer hear from kstore-01a. Two against one, kstore-01b takes address A after about ten seconds, with its up-to-date copy. A server on its own (cut off from the other two) freezes its writes then releases its address: nothing is ever served twice.",
+"kstore-01b ne reçoit plus de nouvelles de kstore-01a ; le témoin non plus. À deux contre un, kstore-01b prend l'adresse A après environ 20 secondes. Si seul le lien entre les deux serveurs était coupé, le témoin les verrait encore tous les deux et rien ne bougerait.": "kstore-01b no longer hears from kstore-01a; neither does the witness. Two against one, kstore-01b takes address A after about 20 seconds. If only the link between the two servers were cut, the witness would still see both and nothing would move.",
+"kstore-01b prend le relais : l'adresse 10.0.30.30 pointe maintenant vers lui, les utilisateurs continuent sans rien changer. Pendant ce temps il retient ce qui change. Au retour de kstore-01a, seules les données modifiées lui sont recopiées, puis il redevient le secours.": "kstore-01b takes over: address 10.0.30.30 now points to it and users carry on without changing anything. Meanwhile it tracks what changes. When kstore-01a returns, only the modified data is copied back to it, then it becomes the standby again.",
+"kstore-01b sert les adresses A et B : les utilisateurs continuent sans rien changer. Au retour de kstore-01a, seules les données modifiées lui sont recopiées, puis l'adresse A lui revient toute seule.": "kstore-01b serves addresses A and B: users carry on without changing anything. When kstore-01a returns, only the modified data is copied back to it, then address A moves back to it automatically.",
+"kstore-01b sert les adresses A et B, kstore-01c garde C. Au retour de kstore-01a, seules les données modifiées lui sont recopiées, puis l'adresse A lui revient toute seule.": "kstore-01b serves addresses A and B, kstore-01c keeps C. When kstore-01a returns, only the modified data is copied back to it, then address A moves back to it automatically.",
+"kstore-01c est seul : sans majorité, il ne sert plus rien. Il gèle ses écritures puis lâche son adresse : personne ne sert A, B ni C, mais rien n'est jamais servi en double ni sur une copie douteuse. Dès qu'un deuxième nœud revient, les deux ont de nouveau la majorité et reprennent les trois adresses tout seuls.": "kstore-01c is alone: without a majority, it serves nothing. It freezes its writes then releases its address: nobody serves A, B or C, but nothing is ever served twice or from a doubtful copy. As soon as a second node returns, the two have a majority again and take back the three addresses on their own.",
+"kstore-01c ne voit plus aucun des deux autres nœuds : il gèle ses écritures et lâche son adresse.": "kstore-01c sees neither of the other two nodes: it freezes its writes and releases its address.",
+"l'autre nœud": "the other node",
+"la réplication": "replication",
+"le management": "management",
+"le témoin": "the witness",
+"lien coupé": "link down",
+"local": "local",
+"maintenance": "maintenance",
+"management": "management",
+"management coupé": "management down",
+"membre": "member",
+"membres": "members",
+"mode": "mode",
+"modifié": "modified",
+"modifiée": "modified",
+"même port": "same port",
+"ne répond pas": "does not answer",
+"ne voit plus kstore-01a": "lost sight of kstore-01a",
+"ne voit plus {n}": "no longer sees {n}",
+"non": "no",
+"non confirmée": "unconfirmed",
+"non routé": "not routed",
+"non routé, 2 câbles directs": "not routed, 2 direct cables",
+"nœud actif": "active node",
+"nœud en maintenance": "node in maintenance",
+"ou": "or",
+"page Réseau": "Network page",
+"partage": "share",
+"partiel": "partial",
+"personne": "nobody",
+"personne ne la sert": "nobody serves it",
+"pointe vers kstore-01a": "points to kstore-01a",
+"pointe vers kstore-01b": "points to kstore-01b",
+"pointe vers kstore-01c": "points to kstore-01c",
+"pointe vers {n}": "points to {n}",
+"port": "port",
+"port séparé": "separate port",
+"port {p} · agrégat active-backup": "port {p} · active-backup bond",
+"ports": "ports",
+"prévu": "planned",
+"remplacé": "replaced",
+"replication": "replication",
+"reprise": "taken over",
+"reprise automatique": "automatic resumption",
+"reprise si bascule": "takeover on failover",
+"reprise si besoin": "takeover if needed",
+"ressource": "resource",
+"resynchro {l}": "resync {l}",
+"resynchronisation": "resynchronisation",
+"resynchronisation au retour de kstore-01a": "resync when kstore-01a returns",
+"rouge": "red",
+"réplication": "replication",
+"réplication coupée": "replication down",
+"réplication coupée volontairement": "replication deliberately cut",
+"réplication et lien HA coupés": "replication and HA link cut",
+"réplication {a} ↔ {b}": "replication {a} ↔ {b}",
+"réseau": "network",
+"sans VLAN": "no VLAN",
+"secours": "rescue",
+"servi": "served",
+"service": "service",
+"son voisin": "its neighbor",
+"sortie": "leaving",
+"sortie de maintenance": "leaving maintenance",
+"stockage": "storage",
+"sur": "on",
+"sur le nœud actif": "on the active node",
+"sur les deux chemins": "on both paths",
+"sur les deux serveurs": "to both servers",
+"synchro": "resynchronisation",
+"technique": "technical",
+"terminé": "done",
+"terminée": "completed",
+"test": "test",
+"tous": "all",
+"tous utilisent la même adresse": "all use the same address",
+"tout": "all",
+"tout était déjà sur les deux": "all was already on both",
+"type": "type",
+"témoin": "witness",
+"une seule adresse, toujours": "one address, always",
+"utilisateur": "user",
+"utilisateurs": "users",
+"vers {ip}, port {p}": "to {ip}, port {p}",
+"voit les deux serveurs": "sees both servers",
+"volontairement": "deliberately",
+"{a} est actif et sert l'adresse {ip}. Chaque écriture est copiée sur {s} avant d'être confirmée ; {s2} est prêt à prendre le relais.": "{a} is active and serves address {ip}. Every write is copied to {s} before being acknowledged; {s2} is ready to take over.",
+"{a} sert l'adresse {ip} et retient ce qui change ; au retour de {s}, seules les données modifiées lui sont recopiées.": "{a} serves address {ip} and tracks what changes; when {s} returns, only changed data is copied back to it.",
+"{a} sert l'adresse {ip} et retient ce qui change ; {s} n'est plus à jour et ne peut pas prendre le relais tant que la réplication n'est pas revenue (resynchronisation automatique au retour).": "{a} serves address {ip} and tracks what changes; {s} is no longer up to date and cannot take over until replication is back (automatic resynchronization on return).",
+"{i} : lien coupé": "{i}: link down",
+"{i} coupé": "{i} down",
+"{i} coupé, réplication par {j}": "{i} down, replication via {j}",
+"{m} est seul : sans majorité il ne sert rien (écritures gelées, adresses lâchées) plutôt que de risquer des données divergentes. Il reprend dès qu'un autre nœud revient.": "{m} is alone: without a majority it serves nothing (writes frozen, addresses released) rather than risk divergent data. It resumes as soon as another node returns.",
+"{m} prend le relais après 10 s sans nouvelles.": "{m} takes over after 10 s without news.",
+"{m} sert l'adresse {ip}.": "{m} serves address {ip}.",
+"{m} voit {l}": "{m} sees {l}",
+"{n} en maintenance — réplication et lien HA coupés volontairement. Ses données sont servies par son voisin ; à la sortie : lien HA d'abord, resynchronisation ensuite, puis retour de ses données.": "{n} in maintenance — replication and HA link deliberately cut. Its data is served by its neighbour; when leaving: HA link first, then resynchronisation, then its data comes back.",
+"{n} en maintenance — réplication et lien HA coupés volontairement. {a} sert l'adresse {ip} seul et retient ce qui change ; à la sortie : lien HA d'abord, resynchronisation ensuite, puis seulement remise en service de {n}.": "{n} in maintenance — replication and HA link deliberately cut. {a} serves address {ip} alone and tracks what changes; when leaving: HA link first, then resynchronisation, and only then {n} back in service.",
+"{n} en maintenance — réplication et lien HA coupés volontairement. {o} sert {r} seul et retient ce qui change ; à la sortie : lien HA d'abord, resynchronisation ensuite, puis retour des données de {n}.": "{n} in maintenance — replication and HA link deliberately cut. {o} serves {r} alone and tracks what changes; when leaving: HA link first, then resynchronisation, then {n}'s data comes back.",
+"{n} il y a {r} (réplication) · {g} (management)": "{n} {r} ago (replication) · {g} (management)",
+"{n} injoignable": "{n} unreachable",
+"{n} à recopier": "{n} to resync",
+"{o} et copie {c} {e}": "{o} and copy {c} {e}",
+"{o} sert {r}. Au retour de {n}, seules les données modifiées lui sont recopiées, puis ses données lui reviennent toutes seules.": "{o} serves {r}. When {n} returns, only changed data is copied back to it, then its data returns to it automatically.",
+"{o} {e1} · copie {c} {e2}": "{o} {e1} · copy {c} {e2}",
+"{o}, copie de {c} à confirmer": "{o}, copy of {c} to be confirmed",
+"{x} et {y} servent chacun leurs données : A ({va}) → {a}, B ({vb}) → {b}. Chaque écriture est copiée sur l'autre nœud avant d'être confirmée ; le témoin {t} voit les deux.": "{x} and {y} each serve their data: A ({va}) → {a}, B ({vb}) → {b}. Every write is copied to the other node before being acknowledged; witness {t} sees both.",
+"À jour, identiques": "Up to date, identical",
+"Étape": "Step",
+"Étapes": "Steps",
+"à faire": "to do",
+"à jour": "up to date",
+"échec": "failed"
+},
+"patterns": [
+[
+"une seule image à la fois : (.+) attend son redémarrage ou sa validation — redémarrer, vérifier, puis relancer la mise à jour",
+"one image at a time: {1} is waiting for its reboot or its validation — reboot, check, then start the update again"
+],
+[
+"bascule refusée : la paire (\\S+) n'est pas dans la liste des paires validées",
+"switch refused: pair {1} is not in the list of validated pairs"
+],
+[
+"bascule refusée : (.+)",
+"switch refused: {1}"
+],
+[
+"version incompatible : cette image accepte le socle de (\\S+) à (\\S+), ce socle est en (\\S+)",
+"incompatible version: this image accepts base {1} to {2}, this base is {3}"
+],
+[
+"version incompatible : modules de l'image compilés pour le noyau (.+), ce socle a le noyau (\\S+)",
+"incompatible version: image modules built for kernel {1}, this base has kernel {2}"
+],
+[
+"pas de métadonnées DRBD lisibles sur ce disque",
+"no readable DRBD metadata on this disk"
+],
+[
+"métadonnées DRBD jamais synchronisées sur ce disque \\(copie vide\\)",
+"DRBD metadata never synchronised on this disk (empty copy)"
+],
+[
+"copie incomplète sur ce disque \\(synchronisation interrompue ou synchronisation complète demandée\\)",
+"incomplete copy on this disk (interrupted synchronisation or full synchronisation requested)"
+],
+[
+"ce disque a été arrêté alors que son nœud servait les données \\(primaire\\) : sa copie peut contenir des écritures inconnues du pair",
+"this disk was stopped while its node was serving the data (primary): its copy may hold writes unknown to the peer"
+],
+[
+"ce disque a servi des données seul après la coupure \\(identifiant bitmap non nul\\) : les deux copies ont divergé \\(split-brain\\)",
+"this disk served data on its own after the disconnection (non-zero bitmap UUID): the two copies have diverged (split brain)"
+],
+[
+"le pair n'a plus l'historique de ce disque \\(identifiant courant de ce disque dans ses historiques seulement\\) : DRBD ferait une synchronisation complète",
+"the peer no longer has this disk's history (this disk's current UUID is only in its history UUIDs): DRBD would do a full synchronisation"
+],
+[
+"DRBD ferait de CE nœud la source de la synchronisation : refusé, le nœud qui rejoint est toujours la cible",
+"DRBD would make THIS node the synchronisation source: refused, the joining node is always the target"
+],
+[
+"split-brain : les deux copies ont divergé depuis leur dernier état commun",
+"split brain: the two copies have diverged since their last common state"
+],
+[
+"données sans rapport avec celles du pair \\(disque d'un autre cluster\\)",
+"data unrelated to the peer's (disk from another cluster)"
+],
+[
+"copie de ce disque plus petite que celle du pair",
+"this disk's copy is smaller than the peer's"
+],
+[
+"DRBD refuse cette synchronisation \\(copie incohérente\\)",
+"DRBD refuses this synchronisation (inconsistent copy)"
+],
+[
+"garder le disque : actif / passif à un seul disque seulement ; choisir « Effacer le disque »",
+"keep the disk: active / passive with a single disk only; choose “Erase the disk”"
+],
+[
+"(\\S+) : aucun groupe LVM de réplication kstore sur ce disque",
+"{1}: no kstore replication LVM group on this disk"
+],
+[
+"disque d'un autre cluster \\(groupe (\\S+), ce cluster attend (\\S+)\\)",
+"disk from another cluster (group {1}, this cluster expects {2})"
+],
+[
+"groupe (\\S+) sur plusieurs disques \\(agrégat\\) : garder le disque n'est pas pris en charge",
+"group {1} spans several disks (aggregate): keeping the disk is not supported"
+],
+[
+"groupe (\\S+) : volume « drbd » absent",
+"group {1}: “drbd” volume missing"
+],
+[
+"copie de ce disque trop petite : (\\S+) Gio pour (\\S+) Gio sur (\\S+)",
+"this disk's copy is too small: {1} GiB for {2} GiB on {3}"
+],
+[
+"ressource (\\S+) déjà active sur cette machine",
+"resource {1} already active on this machine"
+],
+[
+"disque non attaché par DRBD \\((\\S+)\\)",
+"disk not attached by DRBD ({1})"
+],
+[
+"pas de réponse de DRBD sur (\\S+) \\((\\S+)\\) : sur (\\S+), « Remplacer un nœud » doit avoir été fait, et la réplication doit attendre ce nœud",
+"no DRBD answer from {1} ({2}): on {3}, “Replace a node” must have been done, and replication must be waiting for this node"
+],
+[
+"garder le disque : pour rejoindre un cluster actif / passif seulement",
+"keep the disk: only to join an active / passive cluster"
+],
+[
+"confirmation requise \\(saisir le nom du disque, il sera gardé et resynchronisé\\) : (\\S+)",
+"confirmation required (type the disk name, it will be kept and resynchronised): {1}"
+],
+[
+"DRBD a choisi ce nœud comme source : réplication coupée aussitôt \\(rien n'a été envoyé au-delà de la poignée de main\\) ; refaire le contrôle",
+"DRBD chose this node as the source: replication cut at once (nothing was sent beyond the handshake); run the check again"
+],
+[
+"disque : effacer ou garder \\(garder : seulement pour rejoindre un cluster\\)",
+"disk: erase or keep (keep: only to join a cluster)"
+],
+[
+"journal du noyau inaccessible \\((.+)\\) : contrôle de reprise impossible",
+"kernel log unavailable ({1}): disk reuse check impossible"
+],
+[
+"(.+) · (Lecture|Opérateur|Administrateur) · (compte local|Keycloak|Active Directory|jeton d'API)",
+"{1} · {2} · {3}"
+],
+[
+"(Keycloak \\(OIDC\\)|Active Directory \\(LDAPS\\)) : (activé|désactivé)\\.",
+"{1}: {2}."
+],
+[
+"Diagnostic root uniquement : l'administration normale passe par cette interface\\. Accès fermé, (.+) n'a droit qu'à « sudo kstore-ctl reset-admin » et « enroll-code » \\(secours en console\\)\\. Confirmation par le nom de la machine et le mot de passe d'un administrateur\\.",
+"Root diagnostics only: normal administration goes through this interface. Access closed, {1} may only run \"sudo kstore-ctl reset-admin\" and \"enroll-code\" (console recovery). Confirmation by the machine name and an administrator's password."
+],
+[
+"Les clés de (.+) sont retirées et son sudo revient à « kstore-ctl reset-admin »\\. Son mot de passe de console de secours est gardé\\.",
+"The keys of {1} are removed and its sudo goes back to \"kstore-ctl reset-admin\". Its recovery console password is kept."
+],
+[
+"compte (.+) : sudo complet tant que l'accès est ouvert",
+"{1} account: full sudo while access is open"
+],
+[
+"actif / actif : la configuration se modifie sur (\\S+), qui détient la ressource A ; elle est recopiée ici et ce nœud applique la part de la ressource B",
+"active / active: the configuration is changed on {1}, which holds resource A; it is copied here and this node applies the share for resource B"
+],
+[
+"(.+) injoignable : les deux autres nœuds gardent la majorité ; si l'un d'eux tombe aussi, le dernier gèle ses écritures plutôt que de servir seul",
+"{1} unreachable: the two other nodes keep the majority; if one of them also fails, the last one freezes its writes rather than serving alone"
+],
+[
+"Le volume (.+) revient à l'état du (.+)\\. Toutes les modifications postérieures sont perdues ; les partages du volume sont coupés pendant l'opération\\.",
+"Volume {1} returns to its state of {2}. All later changes are lost; the volume's shares are disconnected during the operation."
+],
+[
+"(\\S+) muet, mais la copie de (\\S+) ici n'est pas confirmée à jour \\(dernier serveur (\\S+)\\) : (\\S+) attend le retour de (\\S+) \\(ou « Forcer » en connaissance de cause\\)",
+"{1} silent, but the copy of {2} here is not confirmed up to date (last server {3}): {4} waits for {5} to return (or \"Force\" if you know what you are doing)"
+],
+[
+"Étapes irréversibles \\(placées en fin de transaction\\) : (.+)\\. En cas d'échec, les étapes réversibles déjà faites sont défaites automatiquement\\.",
+"Irreversible steps (placed at the end of the transaction): {1}. On failure, reversible steps already done are undone automatically."
+],
+[
+"réplication coupée \\((.+)\\) : (\\S+) répond par le management, chaque nœud continue de servir ses données ; la copie de l'autre nœud est en retard",
+"replication cut ({1}): {2} responds over management, each node keeps serving its data; the other node's copy is behind"
+],
+[
+"réplication perdue mais le pair répond \\(management\\) et ne sert pas (\\S+) : écritures reprises, sa copie prend du retard \\((.+) s de gel\\)",
+"replication lost but the peer responds (management) and does not serve {1}: writes resumed, its copy falls behind ({2} s frozen)"
+],
+[
+"Adresse IP B du cluster différente sur (\\S+) \\((\\S+)\\) et ici \\((\\S+)\\) : faites la même modification sur les deux nœuds \\(« Modifier le réseau »\\)\\.",
+"Cluster IP address B differs on {1} ({2}) and here ({3}): make the same change on both nodes (\"Modify network\")."
+],
+[
+"Adresse IP du cluster différente sur (\\S+) \\((\\S+)\\) et ici \\((\\S+)\\) : faites la même modification sur les deux nœuds \\(« Modifier le réseau »\\)\\.",
+"Cluster IP address differs on {1} ({2}) and here ({3}): make the same change on both nodes (\"Modify network\")."
+],
+[
+"(\\S+) : (.+) : nœud isolé, adresse IP de (\\S+) retirée, écritures reprises sur la copie locale \\(elle sera remplacée par celle du pair\\)",
+"{1}: {2}: isolated node, IP address of {3} removed, writes resumed on the local copy (it will be replaced by the peer's)"
+],
+[
+"Adresses du stockage différentes sur (\\S+) et ici : faites la même modification sur les trois nœuds \\(« Modifier le réseau »\\)\\.",
+"Storage addresses differ on {1} and here: make the same change on all three nodes (\"Modify network\")."
+],
+[
+"nœud isolé, adresse IP de (\\S+) retirée, écritures reprises sur la copie locale \\(elle sera remplacée par celle du pair\\)",
+"isolated node, IP address of {1} removed, writes resumed on the local copy (it will be replaced by the peer's)"
+],
+[
+"groupe (\\S+) : disques de plusieurs ressources \\(A, B ou locaux\\) — un groupe répliqué vit sur une seule ressource",
+"group {1}: disks from several resources (A, B or local) — a replicated group lives on a single resource"
+],
+[
+"L'adresse d'administration change : ouvrir (.+), se reconnecter et confirmer depuis la nouvelle adresse\\.",
+"The management address is changing: open {1}, sign in again and confirm from the new address."
+],
+[
+"nom système de ce nœud \\((\\S+)\\) différent de son nom dans le cluster \\((\\S+)\\) : le renommer d'abord \\(page Système\\)",
+"this node's system name ({1}) differs from its cluster name ({2}): rename it first (System page)"
+],
+[
+"(.+) injoignable d'ici mais vu par (.+?) : lien coupé entre les nœuds, aucune ressource ne change de nœud",
+"{1} unreachable from here but seen by {2}: link cut between nodes, no resource changes node"
+],
+[
+"agrégats ou VLAN non gérés par kstore \\((.+)\\) : enregistrez d'abord le réseau depuis la page Réseau",
+"aggregates or VLANs not managed by kstore ({1}): save the network from the Network page first"
+],
+[
+"(\\S+) muet mais copie locale de (\\S+) (\\S+)(, .+?) : (\\S+) attend le retour de (\\S+) \\(ou « Forcer » en connaissance de cause\\)",
+"{1} silent but local copy of {2} {3}{4}: {5} waits for {6} to return (or \"Force\" if you know what you are doing)"
+],
+[
+"(\\S+) muet \\(pair et (.+?)\\), copie de (\\S+) à jour selon (.+?) \\(dernier serveur (\\S+), changement n° (\\d+)\\) : ce nœud prend (\\S+)",
+"{1} silent (peer and {2}), copy of {3} up to date according to {4} (last server {5}, change #{6}): this node takes {7}"
+],
+[
+"Majorité : (\\d) nœud\\(s\\) sur (\\d) se voient ; un nœud seul gèle ses écritures et lâche ses adresses\\.",
+"Majority: {1} of {2} nodes see each other; a lone node freezes its writes and releases its addresses."
+],
+[
+"Toutes les signatures \\(FS, partitions, LVM, RAID, ZFS\\) de (.+) seront effacées\\. Irréversible\\.",
+"All signatures (FS, partitions, LVM, RAID, ZFS) on {1} will be wiped. Irreversible."
+],
+[
+"copie locale (\\S+) : pas à jour, bascule refusée \\(forcer seulement en connaissance de cause\\)",
+"local copy {1}: not up to date, failover denied (force only if you know what you are doing)"
+],
+[
+"(\\S+) a noté la copie de (\\S+) en retard, ce nœud a la majorité : écritures reprises \\((.+) s de gel\\)",
+"{1} recorded {2}'s copy as behind, this node has the majority: writes resumed ({3} s frozen)"
+],
+[
+"disque (\\S+) : chemin /dev/disk/by-id/ \\(ou disque répliqué /dev/drbd/by-res/kha/0\\) attendu",
+"disk {1}: /dev/disk/by-id/ path (or replicated disk /dev/drbd/by-res/kha/0) expected"
+],
+[
+"réplication de (\\S+) reprise depuis (\\S+), qui la sert \\(copie locale écartée si elle a divergé\\)",
+"replication of {1} resumed from {2}, which serves it (local copy discarded if it diverged)"
+],
+[
+"Le compte (.+) \\(sudo\\) sera joignable en SSH avec ces clés\\. À refermer après le diagnostic\\.",
+"Account {1} (sudo) will be reachable over SSH with these keys. Close it after troubleshooting."
+],
+[
+"compte machine commun au cluster : (.+) \\(adresse du cluster ; recopié sur le partenaire\\)",
+"machine account shared by the cluster: {1} (cluster address; copied to the partner)"
+],
+[
+"copie (\\S+) de ce nœud pas à jour \\((.+)\\) : elle ne peut pas servir de référence au remplaçant",
+"this node's {1} copy is not up to date ({2}): it cannot be used as the reference for the replacement"
+],
+[
+"l'état reçu demande des opérations destructives \\((.+)\\) : application manuelle requise",
+"the received state requires destructive operations ({1}): manual apply required"
+],
+[
+"(\\S+) retiré du cluster (\\S+) par (.+), remplacé par (\\S+) \\(réplication (\\S+), management (\\S+)\\) — ressources (.+)",
+"{1} removed from cluster {2} by {3}, replaced by {4} (replication {5}, management {6}) — resources {7}"
+],
+[
+"Machine virtuelle \\((.+)\\) : SMART sans objet ; RAID et ZFS disponibles pour les tests\\.",
+"Virtual machine ({1}): SMART not applicable; RAID and ZFS available for testing."
+],
+[
+"l'état désiré n'est pas encore recopié sur (\\S+) : réessayer dans quelques secondes",
+"the desired state is not yet copied to {1}: try again in a few seconds"
+],
+[
+"paquet de la version installée \\((\\S+)\\) absent de (\\S+) : retour arrière impossible, refus",
+"package of the installed version ({1}) missing from {2}: rollback impossible, refused"
+],
+[
+"ce nœud ne sert pas les données : le rendre actif \\(bouton Forcer si (\\S+) est perdu\\)",
+"this node does not serve the data: make it active (Force button if {1} is lost)"
+],
+[
+"PV (\\S+) : /dev/disk/by-id/…, /dev/md/<nom> ou /dev/drbd/by-res/kha/0 \\(khb\\) attendu",
+"PV {1}: /dev/disk/by-id/…, /dev/md/<name> or /dev/drbd/by-res/kha/0 (khb) expected"
+],
+[
+"passage en actif / actif de (\\S+) par (.+) — ressource B sur (\\S+), adresse IP B (\\S+), témoin (\\S+)",
+"switch to active / active of {1} by {2} — resource B on {3}, IP address B {4}, witness {5}"
+],
+[
+"le témoin répond, ce nœud n'est pas isolé : écritures reprises \\((.+) s de gel\\)",
+"the witness responds, this node is not isolated: writes resumed ({1} s frozen)"
+],
+[
+"(\\S+) n'est pas vide \\(signature présente\\) : l'effacer d'abord dans « Disques »",
+"{1} is not empty (signature present): wipe it first in \"Disks\""
+],
+[
+"réplication de (\\S+) reprise par (.+), copie locale écartée en cas de divergence",
+"replication of {1} resumed by {2}, local copy discarded on divergence"
+],
+[
+"(\\S+) servie par les deux nœuds après une coupure : copie de ce nœud écartée",
+"{1} served by both nodes after an outage: this node's copy discarded"
+],
+[
+"réplication (\\S+) ↔ (\\S+) → (\\S+) ↔ (\\S+), management (\\S+) → (\\S+), stockage (\\S+) → (\\S+), IP du cluster (\\S+) → (.+)",
+"replication {1} ↔ {2} → {3} ↔ {4}, management {5} → {6}, storage {7} → {8}, cluster IP {9} → {10}"
+],
+[
+"(\\S+) perdu, écritures gelées le temps que (\\S+) ou (\\S+) note la copie de (\\S+) en retard",
+"{1} lost, writes frozen until {2} or {3} records {4}'s copy as behind"
+],
+[
+"Les (.+) en attente seront oubliés\\. Rien n'a été appliqué sur la machine\\.",
+"{1} pending will be discarded. Nothing has been applied to the machine."
+],
+[
+"principal (.+) introuvable \\(compte local ou groupe AD résolu par winbind\\)",
+"principal {1} not found (local account or AD group resolved by winbind)"
+],
+[
+"(.+) : volumes de plusieurs ressources \\(A et B\\) — une cible par ressource",
+"{1}: volumes from several resources (A and B) — one target per resource"
+],
+[
+"(\\S+) injoignable : (\\S+) ne peut pas lui être rendue \\(le service s'arrêterait\\)",
+"{1} unreachable: {2} cannot be returned to it (the service would stop)"
+],
+[
+"confirmation requise \\(saisir le chemin du disque, il sera effacé\\) : (.+)",
+"confirmation required (type the disk path, it will be erased): {1}"
+],
+[
+"réseau de réplication : le premier nœud attend ce nœud à l\\'adresse (\\S+)",
+"replication network: the first node expects this node at address {1}"
+],
+[
+"(\\d+) session\\(s\\) active\\(s\\) : les LUN modifiées sont relues par les clients",
+"{1} active session(s): modified LUNs are re-read by clients"
+],
+[
+"création \\((\\S+), 3 nœuds\\) du nœud (\\S+) du cluster (\\S+) par (.+) — ressources (.+), sert (\\S+)",
+"creation ({1}, 3 nodes) of node {2} of cluster {3} by {4} — resources {5}, serves {6}"
+],
+[
+"double détenteur de (\\S+) : ce nœud rend la main, sa copie est écartée",
+"dual holder of {1}: this node steps down, its copy is discarded"
+],
+[
+"partage (\\S+) : « Versions précédentes » sans politique de snapshots",
+"share {1}: \"Previous versions\" without a snapshot policy"
+],
+[
+"pair (\\S+) muet depuis (\\d+) s sur les deux chemins : bascule automatique",
+"peer {1} silent for {2} s on both paths: automatic failover"
+],
+[
+"(.+) — ATTENTION : contrôle de santé en échec après retour arrière\\.",
+"{1} — WARNING: health check failed after rollback."
+],
+[
+"(.+) En haute disponibilité, le réglage s'applique aux deux nœuds\\.",
+"{1} In high availability, the setting applies to both nodes."
+],
+[
+"interface web : (\\S+) n'est pas une adresse statique configurée",
+"web interface: {1} is not a configured static address"
+],
+[
+"(\\S+) porte un VLAN, il ne peut pas être dédié à la réplication",
+"{1} carries a VLAN, it cannot be dedicated to replication"
+],
+[
+"volume (\\S+) : changement de système de fichiers \\((\\S+) → (\\S+)\\) impossible",
+"volume {1}: file system change ({2} → {3}) impossible"
+],
+[
+"Les clés de (.+) sont retirées et son mot de passe verrouillé\\.",
+"The keys of {1} are removed and its password locked."
+],
+[
+"adresse IP de (\\S+) absente sur son détenteur, remise en place",
+"IP address of {1} missing on its holder, restored"
+],
+[
+"(\\S+) servie par les deux nœuds après une coupure : résolution",
+"{1} served by both nodes after an outage: resolution"
+],
+[
+"utilisateur (\\S+) : mot de passe SMB requis pour activer SMB",
+"user {1}: SMB password required to enable SMB"
+],
+[
+"RAID (\\S+) : niveau (\\S+) existant, changement non pris en charge",
+"RAID {1}: existing level {2}, change not supported"
+],
+[
+"export NFS : volume (\\S+) absent ou sans système de fichiers",
+"NFS export: volume {1} missing or without a file system"
+],
+[
+"adresse de réplication (\\S+) configurée sur aucune interface",
+"replication address {1} configured on no interface"
+],
+[
+"état désiré recopié depuis (\\S+) \\(porteur de la configuration\\)",
+"desired state copied from {1} (configuration holder)"
+],
+[
+"adresse IP B du cluster (\\S+) dans le réseau de management \\((\\S+)\\)",
+"cluster IP address B {1} in the management network ({2})"
+],
+[
+"ce nœud \\((\\S+)\\) ne fait pas partie des trois nœuds du cluster",
+"this node ({1}) is not one of the three cluster nodes"
+],
+[
+"contrôle final : écarts restants après application : (.+)",
+"final check: drift remaining after apply: {1}"
+],
+[
+"partage (\\S+) : volume (\\S+) absent ou sans système de fichiers",
+"share {1}: volume {2} missing or without a file system"
+],
+[
+"Disque répliqué haute disponibilité — données ([ABC]) \\(DRBD (.+)\\)",
+"HA replicated disk — data {1} (DRBD {2})"
+],
+[
+"mise à jour lancée \\((.+?)\\) : (.+) → (.+) ; l\\'interface va redémarrer",
+"update started ({1}): {2} → {3}; the interface will restart"
+],
+[
+"utilisateur (\\S+) : mot de passe SMB requis à la création",
+"user {1}: SMB password required at creation"
+],
+[
+"adresse IP du cluster (\\S+) dans le réseau de management \\((\\S+)\\)",
+"cluster IP address {1} in the management network ({2})"
+],
+[
+"(\\S+) absent, udev relancé \\(nom d'hôte vu par udev périmé \\?\\)",
+"{1} missing, udev re-triggered (stale host name seen by udev?)"
+],
+[
+"Taille actuelle : (.+) Gio\\. Le pool fin ne se réduit pas\\.",
+"Current size: {1} GiB. The thin pool cannot shrink."
+],
+[
+"\\+(.+) non utilisés \\(agrandir après « Relire les disques »\\)",
+"+{1} unused (grow after “Rescan disks”)"
+],
+[
+"retrait du PV (\\S+) de (\\S+) non pris en charge \\(pvmove manuel\\)",
+"removing PV {1} from {2} not supported (manual pvmove)"
+],
+[
+"création \\((\\S+), actif / passif\\) du nœud (\\S+) du cluster (\\S+) par (.+)",
+"creation ({1}, active / passive) of node {2} of cluster {3} by {4}"
+],
+[
+"management (\\S+) → (\\S+), stockage (\\S+) → (\\S+), adresses du stockage (.+)",
+"management {1} → {2}, storage {3} → {4}, storage addresses {5}"
+],
+[
+"utilisateur (\\S+) : changement d'UID non pris en charge",
+"user {1}: UID change not supported"
+],
+[
+"volume (\\S+) : changement de support non pris en charge",
+"volume {1}: backing change not supported"
+],
+[
+"adresse du stockage (\\S+) dans le réseau de management \\((\\S+)\\)",
+"storage address {1} in the management network ({2})"
+],
+[
+"création \\((\\S+), actif / actif\\) du nœud (\\S+) du cluster (\\S+) par (.+)",
+"creation ({1}, active / active) of node {2} of cluster {3} by {4}"
+],
+[
+"double actif résolu par (.+), copie locale de (\\S+) écartée",
+"dual active resolved by {1}, local copy of {2} discarded"
+],
+[
+"(\\S+) détenue mais adresse non posée \\(reprise incomplète\\)",
+"{1} held but address not set (incomplete recovery)"
+],
+[
+"adresse IP de (\\S+) présente sans la ressource, retirée",
+"IP address of {1} present without the resource, removed"
+],
+[
+"kstore (\\S+) : message de test syslog demandé par (.+) le (.+)",
+"kstore {1}: syslog test message requested by {2} on {3}"
+],
+[
+"réseau de réplication : (\\S+) est déjà l'interface de (management|stockage)",
+"replication network: {1} is already the {2} interface"
+],
+[
+"(\\S+) muet ici et pour (.+?) : prise de ses ressources à (\\d+) s",
+"{1} silent here and for {2}: taking over its resources in {3} s"
+],
+[
+"(\\S+) est déjà en maintenance : (\\S+) n'aurait plus de nœud",
+"{1} is already in maintenance: {2} would have no node left"
+],
+[
+"cluster en cours de constitution : en attente de (.+)",
+"cluster being formed: waiting for {1}"
+],
+[
+"Brouillon réseau : (.+) — rien n'est encore appliqué",
+"Network draft: {1} — nothing applied yet"
+],
+[
+"nom d'interface (\\S+) trop long \\(15 caractères au plus\\)",
+"interface name {1} too long (15 characters max)"
+],
+[
+"empreinte différente \\((\\w+)…\\) : téléchargement corrompu",
+"checksum mismatch ({1}…): corrupted download"
+],
+[
+"kstore-ha démarré : nœud (\\S+) du cluster à 3 nœuds (\\S+) \\((.+)\\)",
+"kstore-ha started: node {1} of 3-node cluster {2} ({3})"
+],
+[
+"export (.+) absent de exportfs -s après application",
+"export {1} missing from exportfs -s after apply"
+],
+[
+"volume (\\S+) : réduction non prise en charge \\((.+) → (.+) Gio\\)",
+"volume {1}: shrinking not supported ({2} → {3} GiB)"
+],
+[
+"adresse de réplication de (\\S+) (\\S+) dans le réseau de (\\S+) \\((\\S+)\\)",
+"replication address of {1} {2} in the {3} network ({4})"
+],
+[
+"témoin du cluster (\\S+) \\((\\S+), (\\S+)\\) configuré par (.+), port UDP (\\d+)",
+"witness for cluster {1} ({2}, {3}) configured by {4}, UDP port {5}"
+],
+[
+"(.+) · écran, voyants, ventilateur et températures",
+"{1} · display, LEDs, fan and temperatures"
+],
+[
+"groupe (\\S+) : changement de GID non pris en charge",
+"group {1}: GID change not supported"
+],
+[
+"(\\S+) : passerelle (\\S+) hors des réseaux de l'interface",
+"{1}: gateway {2} outside the interface's networks"
+],
+[
+"nom en minuscules, chiffres, tirets \\(31 car\\. max\\)",
+"lowercase name, digits, hyphens (31 chars max)"
+],
+[
+"(\\S+) ne fait pas partie des trois nœuds du cluster",
+"{1} is not one of the three cluster nodes"
+],
+[
+"(\\S+) absent après la création de la ressource DRBD",
+"{1} missing after the DRBD resource was created"
+],
+[
+"copie locale de (\\S+) (\\S+) : pas à jour, prise refusée",
+"local copy of {1} {2}: not up to date, takeover denied"
+],
+[
+"le pair détient (\\S+) \\(DRBD Primary\\) : prise refusée",
+"the peer holds {1} (DRBD Primary): takeover denied"
+],
+[
+"ni (\\S+) ni (\\S+) n'ont noté la perte de la copie en (\\d+) s",
+"neither {1} nor {2} recorded the loss of the copy within {3} s"
+],
+[
+"(\\S+) est membre d'un bond/bridge : pas d'adresse",
+"{1} is a member of a bond/bridge: no address"
+],
+[
+"adresse de réplication (de ce nœud|du partenaire) (\\S+) dans le réseau de (management|stockage) \\((\\S+)\\)",
+"replication address {1} {2} in the {3} network ({4})"
+],
+[
+", non confirmée à jour par (.+?) \\(dernier serveur (\\S+)\\)",
+", not confirmed up to date by {1} (last server {2})"
+],
+[
+"(\\S+) rendue à son nœud préféré (\\S+) \\(à jour depuis (\\d+) s\\)",
+"{1} returned to its preferred node {2} (up to date for {3} s)"
+],
+[
+"le rôle Opérateur ne peut pas modifier « (.+) »",
+"the Operator role cannot change \"{1}\""
+],
+[
+"quota : volume (\\S+) ext4/xfs avec quotas requis",
+"quota: ext4/xfs volume {1} with quotas required"
+],
+[
+"ce témoin écoute déjà sur le port (\\d+) \\(jeton : (\\d+)\\)",
+"this witness already listens on port {1} (token: {2})"
+],
+[
+"pair pas prêt : rôle (\\S+), maintenance (\\S+), copie (\\S+)",
+"peer not ready: role {1}, maintenance {2}, copy {3}"
+],
+[
+"Service (\\S+) : (.+) alors que (\\d+) objet\\(s\\) le demandent",
+"Service {1}: {2} while {3} object(s) require it"
+],
+[
+"utilisateur (\\S+) : groupe (\\S+) non géré par kstore",
+"user {1}: group {2} not managed by kstore"
+],
+[
+"rétrogradation en échec \\((.+)\\) : ce nœud reprend",
+"demotion failed ({1}): this node takes back"
+],
+[
+"Disque répliqué haute disponibilité \\(DRBD (.+)\\)",
+"HA replicated disk (DRBD {1})"
+],
+[
+"groupe (\\S+) existant mais non géré par kstore",
+"group {1} exists but is not managed by kstore"
+],
+[
+"disque (\\S+) : chemin /dev/disk/by-id/ attendu",
+"disk {1}: /dev/disk/by-id/ path expected"
+],
+[
+"politique (\\S+) : volume LVM fin ou ZFS requis",
+"policy {1}: thin LVM or ZFS volume required"
+],
+[
+"reprise de (\\S+) après échec de la maintenance",
+"recovery of {1} after maintenance failure"
+],
+[
+"(\\S+) de nouveau joignable, écritures reprises",
+"{1} reachable again, writes resumed"
+],
+[
+"(\\d+ \\S+) en attente — rien n'est encore appliqué",
+"{1} pending — nothing applied yet"
+],
+[
+"(.+) · noyau (.+) · kstore (.+) · en service depuis (.+)",
+"{1} · kernel {2} · kstore {3} · up {4}"
+],
+[
+"paquet reçu : kstore (\\S+) \\((\\d+) octets, SHA-256 (\\w+)…\\)",
+"package received: kstore {1} ({2} bytes, SHA-256 {3}…)"
+],
+[
+"nom de cluster (\\S+) : nom NetBIOS impossible",
+"cluster name {1}: NetBIOS name impossible"
+],
+[
+"lecture du journal d'audit impossible : (.+)",
+"cannot read the audit log: {1}"
+],
+[
+"volume (\\S+) : le groupe (\\S+) n'a pas de pool fin",
+"volume {1}: group {2} has no thin pool"
+],
+[
+"namespace (\\S+) : volume bloc \\(fs none\\) (\\S+) requis",
+"namespace {1}: block volume (fs none) {2} required"
+],
+[
+"Agrandissement à chaud, sans démontage\\. (.+)",
+"Online grow, no unmount. {1}"
+],
+[
+"rétablissement iSCSI/NVMe impossible : (.+)",
+"iSCSI/NVMe restore impossible: {1}"
+],
+[
+"confirmation requise \\(saisir les noms\\) : (.+)",
+"confirmation required (type the names): {1}"
+],
+[
+"ce nœud n'est pas le témoin du cluster (\\S+)",
+"this node is not the witness of cluster {1}"
+],
+[
+", (.+?) sans information sur cette ressource",
+", {1} has no information about this resource"
+],
+[
+"source des mises à jour injoignable : ([\\s\\S]+)",
+"update source unreachable: {1}"
+],
+[
+"(.+) · vérification automatique désactivée",
+"{1} · automatic check disabled"
+],
+[
+"source des mises à jour injoignable : (.+)",
+"update source unreachable: {1}"
+],
+[
+"nom d'interface (\\S+) invalide ou en double",
+"interface name {1} invalid or duplicate"
+],
+[
+"(.+)\\. Rechargement de l'interface dans 3 s\\.",
+"{1}. Reloading the interface in 3 s."
+],
+[
+"Dernier retour arrière automatique : (.+)",
+"Last automatic rollback: {1}"
+],
+[
+"Relation d'approbation avec (.+) en échec",
+"Trust relationship with {1} failed"
+],
+[
+"politique (\\S+) absente de l'état appliqué",
+"policy {1} missing from the applied state"
+],
+[
+"replication : \\{ifaces, address\\} attendu",
+"replication: {ifaces, address} expected"
+],
+[
+"jonction AD du cluster \\((.+)\\) reçue du pair",
+"cluster AD join ({1}) received from the peer"
+],
+[
+"prise forcée de (\\S+) par l'administrateur",
+"{1} takeover forced by the administrator"
+],
+[
+"Ajouté aux changements en attente : (.+)\\.",
+"Added to pending changes: {1}."
+],
+[
+"(.+) · pas encore de réponse des boutons",
+"{1} · no button response yet"
+],
+[
+"paquet du partenaire indisponible : (.+)",
+"peer bundle unavailable: {1}"
+],
+[
+"adresse de management (\\S+) : absente de (\\S+)",
+"management address {1}: missing from {2}"
+],
+[
+"kstore-ha démarré : nœud (\\S+), pair (\\S+) \\((\\S+) / (\\S+)\\)",
+"kstore-ha started: node {1}, peer {2} ({3} / {4})"
+],
+[
+"(\\S+) : déjà le nom d'un nœud du cluster",
+"{1}: already the name of a cluster node"
+],
+[
+"Snapshot du volume (.+) \\(heure de Paris\\)",
+"Snapshot of volume {1} (Paris time)"
+],
+[
+"moteur kstore-agent injoignable : (.+)",
+"kstore-agent engine unreachable: {1}"
+],
+[
+"⚠ (.+) : irréversible, laissé en l\\'état",
+"⚠ {1}: irreversible, left as is"
+],
+[
+"cluster (\\S+) joint à (\\S+) \\((\\S+)\\) sous le nom (\\S+) : (.*)",
+"cluster {1} joined to {2} ({3}) as {4}: {5}"
+],
+[
+"RAID (\\S+) encore utilisé par un groupe",
+"RAID {1} still used by a group"
+],
+[
+"LUN (\\S+) : volume bloc \\(fs none\\) (\\S+) requis",
+"LUN {1}: block volume (fs none) {2} required"
+],
+[
+"Confirmation incorrecte pour « (.+) »\\.",
+"Incorrect confirmation for “{1}”."
+],
+[
+"Essai appliqué : confirmer avant (.+)\\.",
+"Trial applied: confirm before {1}."
+],
+[
+"opération destructive inattendue \\((.+)\\)",
+"unexpected destructive operation ({1})"
+],
+[
+"ni le partenaire ni (.+) ne répondent",
+"neither the peer nor {1} responds"
+],
+[
+"isolé \\(ni (\\S+) ni (.+?) depuis (\\d+) s\\) : (\\S+) rendue",
+"isolated (neither {1} nor {2} for {3} s): {4} released"
+],
+[
+"copie de (\\S+) sur le pair pas à jour \\((.+)\\)",
+"copy of {1} on the peer not up to date ({2})"
+],
+[
+"ni le pair ni le témoin depuis (\\d+) s",
+"neither the peer nor the witness for {1} s"
+],
+[
+"Essayer \\(retour automatique en (\\d+) s\\)",
+"Try (auto rollback in {1} s)"
+],
+[
+"Nouveau sous-système NVMe/TCP : (.+)",
+"New NVMe/TCP subsystem: {1}"
+],
+[
+"aucune version plus récente que (.+)",
+"no version newer than {1}"
+],
+[
+"(\\d+) mise\\(s\\) à jour de sécurité Debian",
+"{1} Debian security update(s)"
+],
+[
+"configuration réseau invalide : (.+)",
+"invalid network configuration: {1}"
+],
+[
+"(DNS du domaine|heure \\(écart avec le DC\\)|nom d'hôte|CLDAP \\(net ads lookup\\)) \\((.*)\\)",
+"{1} ({2})"
+],
+[
+"reprise du service incomplète : (.+)",
+"service recovery incomplete: {1}"
+],
+[
+"Nom visible des clients : \\\\\\\\(.+)\\\\<nom>",
+"Name visible to clients: \\\\{1}\\<name>"
+],
+[
+"Étendre (.+) à la taille du support",
+"Extend {1} to the backing size"
+],
+[
+"Pool fin (\\S+) : données (\\d+) %, méta (\\d+) %",
+"Thin pool {1}: data {2}%, metadata {3}%"
+],
+[
+"(\\S+) muet \\(pair et (.+?)\\) : ce nœud prend (\\S+)",
+"{1} silent (peer and {2}): this node takes {3}"
+],
+[
+"créé le (.+) · dernière connexion (.+)",
+"created {1} · last sign-in {2}"
+],
+[
+"démon kstore-ha injoignable : (.+)",
+"kstore-ha daemon unreachable: {1}"
+],
+[
+"✖ retour arrière impossible : (.+)",
+"✖ rollback impossible: {1}"
+],
+[
+"domaine de recherche (\\S+) invalide",
+"invalid search domain {1}"
+],
+[
+"témoin du cluster (\\S+) retiré par (.+)",
+"witness for cluster {1} removed by {2}"
+],
+[
+"Suppression de l'utilisateur (\\S+)",
+"Delete user {1}"
+],
+[
+"registre Samba : (.+) au lieu de (.+)",
+"Samba registry: {1} instead of {2}"
+],
+[
+"groupe (\\S+) : encore utilisé par (\\S+)",
+"group {1}: still used by {2}"
+],
+[
+"clé publique SSH invalide : (.+)…",
+"invalid SSH public key: {1}…"
+],
+[
+"Retour arrière impossible : (.+)",
+"Rollback impossible: {1}"
+],
+[
+"État : (.+) · version installée (.+)",
+"State: {1} · installed version {2}"
+],
+[
+"(.+) · automatique toutes les (\\d+) h",
+"{1} · automatic every {2} h"
+],
+[
+"rétention (\\S+) : suppression de (.+)",
+"retention {1}: deleting {2}"
+],
+[
+"volume (\\S+) : groupe (\\S+) inexistant",
+"volume {1}: group {2} does not exist"
+],
+[
+"(.+) : \\{link, id, address\\} attendu",
+"{1}: {link, id, address} expected"
+],
+[
+"autres nœuds injoignables : (.+)",
+"other nodes unreachable: {1}"
+],
+[
+"droit insuffisant \\(requis : (.+)\\)",
+"insufficient privilege (required: {1})"
+],
+[
+"interface physique (\\S+) absente",
+"physical interface {1} missing"
+],
+[
+"disque utilisé deux fois : (.+)",
+"disk used twice: {1}"
+],
+[
+"ressources (.+) rendues au pair",
+"resources {1} returned to the peer"
+],
+[
+"QNAP TS-x59 Pro \\(carte « (.+) »\\)",
+"QNAP TS-x59 Pro (board \"{1}\")"
+],
+[
+"(.+) : début d'accélération \\(°C\\)",
+"{1}: ramp-up start (°C)"
+],
+[
+"Machine membre du domaine (.+)\\.",
+"Machine is a member of domain {1}."
+],
+[
+"statique · DHCP/SLAAC IPv6",
+"static · DHCP/SLAAC IPv6"
+],
+[
+"Quota de dossier · volume (.+)",
+"Folder quota · volume {1}"
+],
+[
+"groupes du rôle (\\S+) invalides",
+"invalid groups for role {1}"
+],
+[
+"version (\\S+) non supérieure à (\\S+)",
+"version {1} not newer than {2}"
+],
+[
+"volume (\\S+) : pool (\\S+) inexistant",
+"volume {1}: pool {2} does not exist"
+],
+[
+"(\\S+) n'est pas une adresse de (\\S+)",
+"{1} is not an address of {2}"
+],
+[
+"réseau de (\\S+) modifié par (.+?) — (.+)",
+"network of {1} modified by {2} — {3}"
+],
+[
+"Fichier JSON illisible : (.+)",
+"Unreadable JSON file: {1}"
+],
+[
+"Supprimer le partage SMB (.+)",
+"Delete SMB share {1}"
+],
+[
+"(\\d+) clé\\(s\\), mot de passe sudo (défini|non défini)",
+"{1} key(s), sudo password {2}"
+],
+[
+"Serveur syslog distant : (.+)",
+"Remote syslog server: {1}"
+],
+[
+"(\\S+) \\((\\d+) car\\., minuscules, 15 max\\)",
+"{1} ({2} chars, lowercase, 15 max)"
+],
+[
+"échec de l'application : (.+)",
+"apply failed: {1}"
+],
+[
+"service (\\S+) : unité (\\S+) absente",
+"service {1}: unit {2} missing"
+],
+[
+"(\\S+) libre : ce nœud la prend",
+"{1} free: this node takes it"
+],
+[
+"copie de (\\S+) sur (\\S+) pas à jour",
+"copy of {1} on {2} not up to date"
+],
+[
+"mémoire des ressources : (.+)",
+"resource memory: {1}"
+],
+[
+"Vérification en échec : ([\\s\\S]+)",
+"Check failed: {1}"
+],
+[
+"Échec de la connexion : (.+)",
+"Login failed: {1}"
+],
+[
+"Dernière vérification : (.+)",
+"Last check: {1}"
+],
+[
+"Vérification en échec : (.+)",
+"Check failed: {1}"
+],
+[
+"Mise à jour vers kstore (.+)",
+"Update to kstore {1}"
+],
+[
+"Supprimer l'utilisateur (.+)",
+"Delete user {1}"
+],
+[
+"Contrôles impossibles : (.+)",
+"Checks unavailable: {1}"
+],
+[
+"Agrandir le pool fin de (.+)",
+"Grow thin pool {1}"
+],
+[
+"Retrait de la politique (\\S+)",
+"Remove policy {1}"
+],
+[
+"partage (\\S+) : volume absent",
+"share {1}: volume missing"
+],
+[
+"(\\S+) membre de deux agrégats",
+"{1} member of two aggregates"
+],
+[
+"snapshot (\\S+) non remonté : (.+)",
+"snapshot {1} not remounted: {2}"
+],
+[
+"RAID (\\S+) : (\\d+) disques minimum",
+"RAID {1}: {2} disks minimum"
+],
+[
+"aucune adresse IPv4 sur (\\S+)",
+"no IPv4 address on {1}"
+],
+[
+"actif / actif : passerelle S3 sur toutes les adresses \\(0\\.0\\.0\\.0\\) — chaque bucket est servi par l'adresse de la ressource qui porte son volume",
+"active / active: S3 gateway on all addresses (0.0.0.0) — each bucket is served on the address of the resource that holds its volume"
+],
+[
+"adresses de la source : 8 au plus",
+"source addresses: 8 at most"
+],
+[
+"adresses de la source invalides",
+"invalid source addresses"
+],
+[
+"adresses de la source : liste attendue",
+"source addresses: list expected"
+],
+[
+"réplication : fichier (\\S+) reçu invalide",
+"replication: invalid file {1} received"
+],
+[
+"instance NFS (\\S+) arrêtée",
+"NFS instance {1} stopped"
+],
+[
+"instance NFS (\\S+) encore active sans export",
+"NFS instance {1} still running without exports"
+],
+[
+"export (\\S+) absent de l'instance NFS (\\S+) après application",
+"export {1} missing from NFS instance {2} after applying"
+],
+[
+"compte (.+), membre de sudo",
+"account {1}, member of sudo"
+],
+[
+"(\\d+/\\d+) services requis actifs",
+"{1} required services active"
+],
+[
+"Supprimer l'export NFS (.+)",
+"Delete NFS export {1}"
+],
+[
+"Cible iSCSI modifiée : (.+)",
+"iSCSI target modified: {1}"
+],
+[
+"Nouvelle cible iSCSI : (.+)",
+"New iSCSI target: {1}"
+],
+[
+"appliqué par (.+) : (\\d+) unité\\(s\\)",
+"applied by {1}: {2} unit(s)"
+],
+[
+"panne simulée sur « (.+) » \\((.+)\\)",
+"simulated failure on \"{1}\" ({2})"
+],
+[
+"ACL (\\S+) : LUN (\\S+) inexistante",
+"ACL {1}: LUN {2} does not exist"
+],
+[
+"destructif inattendu : (.+)",
+"unexpected destructive: {1}"
+],
+[
+"réplication de (\\S+) reprise",
+"replication of {1} resumed"
+],
+[
+"Plan : (.+) sur la machine",
+"Plan: {1} on the machine"
+],
+[
+"serveur injoignable : (.+)",
+"server unreachable: {1}"
+],
+[
+"Échec de la connexion \\((.+)\\)",
+"Login failed ({1})"
+],
+[
+"Utilisateur modifié : (.+)",
+"User modified: {1}"
+],
+[
+"Partage SMB modifié : (.+)",
+"SMB share modified: {1}"
+],
+[
+"Nouveau partage SMB : (.+)",
+"New SMB share: {1}"
+],
+[
+"Modifier la politique (.+)",
+"Edit policy {1}"
+],
+[
+"suppression politique (.+)",
+"delete policy {1}"
+],
+[
+"Taille actuelle : (.+) Gio",
+"Current size: {1} GiB"
+],
+[
+"Suppression du groupe (\\S+)",
+"Delete group {1}"
+],
+[
+"Suppression du volume (\\S+)",
+"Delete volume {1}"
+],
+[
+"secret (\\S+) : nom invalide",
+"secret {1}: invalid name"
+],
+[
+"(\\S+) est une interface de (management|stockage)",
+"{1} is a {2} interface"
+],
+[
+"(\\S+) est le disque système",
+"{1} is the system disk"
+],
+[
+"interface de (.+) (\\S+) absente",
+"{1} interface {2} missing"
+],
+[
+"(\\S+), IP B (\\S+) → (\\S+), témoin (\\S+) → (\\S+)",
+"{1}, IP B {2} → {3}, witness {4} → {5}"
+],
+[
+"part locale appliquée \\((.+)\\)",
+"local share applied ({1})"
+],
+[
+"passage en passif par (.+)",
+"switched to passive by {1}"
+],
+[
+"ressource (\\S+) rendue par (.+)",
+"resource {1} released by {2}"
+],
+[
+"retour à la révision (.+)",
+"revert to revision {1}"
+],
+[
+"Nouvel utilisateur : (.+)",
+"New user: {1}"
+],
+[
+"Export NFS modifié : (.+)",
+"NFS export modified: {1}"
+],
+[
+"suppression pool ZFS (.+)",
+"delete ZFS pool {1}"
+],
+[
+"Modifier le quota de (.+)",
+"Edit quota of {1}"
+],
+[
+"kstore (\\S+) → (\\S+) disponible",
+"kstore {1} → {2} available"
+],
+[
+"Groupe (\\S+) : ajout de PV",
+"Group {1}: add PV"
+],
+[
+"(\\d+) namespace\\(s\\), (\\d+) hôte\\(s\\), (.+)",
+"{1} namespace(s), {2} host(s), {3}"
+],
+[
+"opération inconnue : (.+)",
+"unknown operation: {1}"
+],
+[
+"(.+) non créé par netplan",
+"{1} not created by netplan"
+],
+[
+"pas de pool fin dans (\\S+)",
+"no thin pool in {1}"
+],
+[
+"UUID introuvable sur (.+)",
+"UUID not found on {1}"
+],
+[
+"serveur NTP (\\S+) invalide",
+"invalid NTP server {1}"
+],
+[
+"passage en actif par (.+)",
+"switched to active by {1}"
+],
+[
+"ressource (\\S+) prise par (.+)",
+"resource {1} taken over by {2}"
+],
+[
+"Utilisateur local · (.+)",
+"Local user · {1}"
+],
+[
+"Supprimer le groupe (.+)",
+"Delete group {1}"
+],
+[
+"Nouvel export NFS : (.+)",
+"New NFS export: {1}"
+],
+[
+"Modifier le partage (.+)",
+"Edit share {1}"
+],
+[
+"Export NFS · volume (.+)",
+"NFS export · volume {1}"
+],
+[
+"Restaurer le volume (.+)",
+"Restore volume {1}"
+],
+[
+"(\\d+) h de fonctionnement",
+"{1} power-on hours"
+],
+[
+"fin \\(thin\\) · (.+) % alloué",
+"thin · {1} % allocated"
+],
+[
+"empreinte vérifiée (\\w+)…",
+"checksum verified {1}…"
+],
+[
+"Utilisateur (\\S+) modifié",
+"User {1} modified"
+],
+[
+"Destruction du pool (\\S+)",
+"Destroy pool {1}"
+],
+[
+"commande inconnue : (.+)",
+"unknown command: {1}"
+],
+[
+"pool (\\S+) encore utilisé",
+"pool {1} still in use"
+],
+[
+"adresse du stockage (\\S+)",
+"storage address {1}"
+],
+[
+"(.+) \\(bascule automatique\\)",
+"{1} (automatic failover)"
+],
+[
+"(.+) \\(haute disponibilité\\)",
+"{1} (high availability)"
+],
+[
+"Suivi impossible : (.+)",
+"Cannot follow the task: {1}"
+],
+[
+"Dernière publiée : (.+)",
+"Latest released: {1}"
+],
+[
+"Copier (.+)",
+"Copy {1}"
+],
+[
+"Redémarrage requis \\((.+)\\)\\.",
+"Restart required ({1})."
+],
+[
+"Groupe local · GID (\\d+)",
+"Local group · GID {1}"
+],
+[
+"sources autorisées (.+)",
+"{1} allowed sources"
+],
+[
+"NVMe/TCP modifié : (.+)",
+"NVMe/TCP modified: {1}"
+],
+[
+"Supprimer la cible (.+)",
+"Delete target {1}"
+],
+[
+"Supprimer NVMe/TCP (.+)",
+"Delete NVMe/TCP {1}"
+],
+[
+"politique modifiée (.+)",
+"modified policy {1}"
+],
+[
+"Politique · volume (.+)",
+"Policy · volume {1}"
+],
+[
+"nouveau groupe lvm (.+)",
+"new LVM group {1}"
+],
+[
+"nouveau raid mdadm (.+)",
+"new mdadm RAID {1}"
+],
+[
+"suppression groupe (.+)",
+"delete group {1}"
+],
+[
+"suppression volume (.+)",
+"delete volume {1}"
+],
+[
+"Voir les (\\d+) snapshots",
+"View all {1} snapshots"
+],
+[
+"Volume (.+) occupé à (\\d+) %",
+"Volume {1} {2}% full"
+],
+[
+"SMART en échec sur (\\S+)",
+"SMART failed on {1}"
+],
+[
+"dataset \\(quota (\\d+(?:[.,]\\d+)?) Gio\\)",
+"dataset (quota {1} GiB)"
+],
+[
+"↩ retour arrière : (.+)",
+"↩ rollback: {1}"
+],
+[
+"paramètre (\\S+) invalide",
+"invalid parameter {1}"
+],
+[
+"(\\S+) : (\\d+) disques minimum",
+"{1}: {2} disks minimum"
+],
+[
+"hôte (.+) : NQN attendu",
+"host {1}: NQN expected"
+],
+[
+"interface (\\S+) invalide",
+"invalid interface {1}"
+],
+[
+"jeton d'un cluster (.+)",
+"token from a cluster {1}"
+],
+[
+"Unités défaites : (.+)",
+"Units undone: {1}"
+],
+[
+"service (.+) désactivé",
+"service {1} disabled"
+],
+[
+"mot de passe sudo (.+)",
+"sudo password {1}"
+],
+[
+"route illisible : (.+)",
+"unreadable route: {1}"
+],
+[
+"Modifier l'export (.+)",
+"Edit export {1}"
+],
+[
+"suppression quota (.+)",
+"delete quota {1}"
+],
+[
+"téléchargement de (.+)",
+"downloading {1}"
+],
+[
+"Température (.+) : (\\d+) °C",
+"Temperature {1}: {2} °C"
+],
+[
+"Agrandissement de (\\S+)",
+"Grow {1}"
+],
+[
+"(\\d+) LUN, (\\d+) initiateur\\(s\\)",
+"{1} LUN, {2} initiator(s)"
+],
+[
+"RAID (\\S+) sur (\\d+) disques",
+"RAID {1} on {2} disks"
+],
+[
+"interface (\\S+) absente",
+"interface {1} missing"
+],
+[
+"Notes de version (.+)",
+"Release notes {1}"
+],
+[
+"pare-feu actif · (.+)",
+"firewall on · {1}"
+],
+[
+"Écart constaté : (.+)",
+"Drift detected: {1}"
+],
+[
+"Nouveau groupe : (.+)",
+"New group: {1}"
+],
+[
+"nouveau pool zfs (.+)",
+"new ZFS pool {1}"
+],
+[
+"suppression RAID (.+)",
+"delete RAID {1}"
+],
+[
+"Volume (.+) non monté",
+"Volume {1} not mounted"
+],
+[
+"Pool fin (\\S+) agrandi",
+"Thin pool {1} extended"
+],
+[
+"Retrait du quota (.+)",
+"Remove quota {1}"
+],
+[
+"GID (\\d+) déjà utilisé",
+"GID {1} already in use"
+],
+[
+"UID (\\d+) déjà utilisé",
+"UID {1} already in use"
+],
+[
+"(\\S+) porte le système",
+"{1} holds the system"
+],
+[
+"jeton : (\\S+) invalide",
+"token: invalid {1}"
+],
+[
+"maintenance (activée|levée) par (.+)",
+"maintenance {1} by {2}"
+],
+[
+"fin de l\\'alerte : (.+)",
+"end of alert: {1}"
+],
+[
+"kstore (.+) installé",
+"kstore {1} installed"
+],
+[
+"utilisés sur (.+) \\((\\d+) %\\)",
+"used of {1} ({2}%)"
+],
+[
+"Mot de passe de (.+)",
+"Password for {1}"
+],
+[
+"Snapshot créé : (.+)",
+"Snapshot created: {1}"
+],
+[
+"pool fin (.+) → (\\d+) Gio",
+"thin pool {1} → {2} GiB"
+],
+[
+"Disques relus : (.*)",
+"Disks rescanned: {1}"
+],
+[
+"Disque entier · (.+)",
+"Whole disk · {1}"
+],
+[
+"agrandir (.+) → (\\d+) Gio",
+"grow {1} → {2} GiB"
+],
+[
+"import refusé : (.+)",
+"import denied: {1}"
+],
+[
+"service (\\S+) inconnu",
+"unknown service {1}"
+],
+[
+"paquet (\\S+) invalide",
+"invalid package {1}"
+],
+[
+"groupe (\\S+) invalide",
+"invalid group {1}"
+],
+[
+"RAID (\\S+) inexistant",
+"RAID {1} does not exist"
+],
+[
+"(.+) · compte local",
+"{1} · local account"
+],
+[
+"(.+) disponibles / (.+)",
+"{1} available / {2}"
+],
+[
+"service (.+) activé",
+"service {1} enabled"
+],
+[
+"serveur syslog (.+)",
+"syslog server {1}"
+],
+[
+"(\\d+/\\d+) volumes montés",
+"{1} volumes mounted"
+],
+[
+"(\\d+/\\d+) agrégats sains",
+"{1} healthy aggregates"
+],
+[
+"(.+) SMART en échec",
+"{1} with SMART failure"
+],
+[
+"(.+) dont (\\d+) sécurité",
+"{1}, {2} security"
+],
+[
+"(.+) · utilisateur (.+)",
+"{1} · user {2}"
+],
+[
+"RAID (\\S+), sans LVM",
+"RAID {1}, no LVM"
+],
+[
+"nouveau volume (.+)",
+"new volume {1}"
+],
+[
+"ACL du partage (.+)",
+"Share ACL {1}"
+],
+[
+"écart (\\S+) rétabli \\((.+)\\)",
+"{1} drift fixed ({2})"
+],
+[
+"retour arrière \\((.+)\\)",
+"rollback ({1})"
+],
+[
+"PEM invalide : (.+)",
+"invalid PEM: {1}"
+],
+[
+"(\\S+) injoignable : (.+)",
+"{1} unreachable: {2}"
+],
+[
+"erreur : baie (.+)",
+"error: bay {1}"
+],
+[
+"mettre à jour (.+)",
+"update {1}"
+],
+[
+"SMART OK · (\\d+) °C",
+"SMART OK · {1} °C"
+],
+[
+"(.+) · pool fin (\\d+) %(.*)",
+"{1} · thin pool {2}%{3}"
+],
+[
+"kstore (.+) à jour",
+"kstore {1} up to date"
+],
+[
+"Partage SMB · (.+)",
+"SMB share · {1}"
+],
+[
+"Cible iSCSI · (.+)",
+"iSCSI target · {1}"
+],
+[
+"chaque jour à (.+)",
+"daily at {1}"
+],
+[
+"RAID (.+) \\(comme PV\\)",
+"RAID {1} (as PV)"
+],
+[
+"RAID entier · (.+)",
+"Whole RAID · {1}"
+],
+[
+"quota modifié (.+)",
+"quota changed {1}"
+],
+[
+"Arrêt du RAID (\\S+)",
+"Stop RAID {1}"
+],
+[
+"uid (\\d+), groupes (.+)",
+"uid {1}, groups {2}"
+],
+[
+"secret (\\S+) absent",
+"secret {1} missing"
+],
+[
+"membre (\\S+) absent",
+"member {1} missing"
+],
+[
+"(.+) appliqué par (.+)",
+"{1} applied by {2}"
+],
+[
+"disque (\\S+) absent",
+"disk {1} missing"
+],
+[
+"compte (\\S+) absent",
+"account {1} missing"
+],
+[
+"(.+) du remplaçant",
+"replacement {1}"
+],
+[
+"Terminé en ([\\d,.]+) s",
+"Done in {1} s"
+],
+[
+"RAID (\\S+) dégradé",
+"RAID {1} degraded"
+],
+[
+"(\\S+) sur (\\d+) disques",
+"{1} on {2} disks"
+],
+[
+"(.+) en double : (.+)",
+"duplicate {1}: {2}"
+],
+[
+"(\\S+) est utilisé \\((.+)\\)",
+"{1} is in use ({2})"
+],
+[
+"Problèmes : (.+)",
+"Problems: {1}"
+],
+[
+"service SSH (.+)",
+"SSH service {1}"
+],
+[
+"(.+) · (\\d+) utilisés",
+"{1} · {2} used"
+],
+[
+"snapshots · (.+)",
+"snapshots · {1}"
+],
+[
+"(\\w+) · sans lien",
+"{1} · no carrier"
+],
+[
+"(.+) · ACL POSIX",
+"{1} · POSIX ACL"
+],
+[
+"Signature : (.+)",
+"Signature: {1}"
+],
+[
+"(.+) · pool fin (.+)",
+"{1} · thin pool {2}"
+],
+[
+"Utilisateur (\\S+)",
+"User {1}"
+],
+[
+"port (\\S+) absent",
+"port {1} missing"
+],
+[
+"ressource : (.+)",
+"resource: {1}"
+],
+[
+"(.+) \\(maintenance\\)",
+"{1} (maintenance)"
+],
+[
+"(.+) · Keycloak",
+"{1} · Keycloak"
+],
+[
+"(.+) · vitesse (.+)",
+"{1} · speed {2}"
+],
+[
+"Redémarrer (.+)",
+"Restart {1}"
+],
+[
+"(\\d+) (shares?|partages?) NFS / SMB",
+"{1} NFS / SMB {2}"
+],
+[
+"passerelle (.+)",
+"gateway {1}"
+],
+[
+"Jonction à (.+)",
+"Joining {1}"
+],
+[
+"Pool ZFS · (.+)",
+"ZFS pool · {1}"
+],
+[
+"(.+) · sans LVM",
+"{1} · no LVM"
+],
+[
+"utilisés \\((.+) %\\)",
+"used ({1} %)"
+],
+[
+"PV (\\S+) agrandi",
+"PV {1} extended"
+],
+[
+"(.+?) : échec : (.+)",
+"{1}: failed: {2}"
+],
+[
+"Ouvrir (\\S+) \\((\\S+), (.+)\\)",
+"Open {1} ({2}, {3})"
+],
+[
+"(.+) redémarré\\.",
+"{1} restarted."
+],
+[
+"membre de (.+)",
+"member of {1}"
+],
+[
+"autoriser (.+)",
+"allow {1}"
+],
+[
+"(.+) · ACL SMB",
+"{1} · SMB ACL"
+],
+[
+"chaque (lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) à (.+)",
+"every {1} at {2}"
+],
+[
+"politique (.+)",
+"policy {1}"
+],
+[
+"(\\d+) Gio \\(quota\\)",
+"{1} GiB (quota)"
+],
+[
+"extension (.+)",
+"extend {1}"
+],
+[
+"Politique (\\S+)",
+"Policy {1}"
+],
+[
+"zvol (\\d+(?:[.,]\\d+)?) Gio",
+"zvol {1} GiB"
+],
+[
+"(.+) · garder (\\d+)",
+"{1} · keep {2}"
+],
+[
+"✖ échec : (.+)",
+"✖ failed: {1}"
+],
+[
+"entre (-?\\d+) et (-?\\d+)",
+"between {1} and {2}"
+],
+[
+"(\\S+) est monté",
+"{1} is mounted"
+],
+[
+"(\\S+) rendue à (\\S+)",
+"{1} returned to {2}"
+],
+[
+"chemin (\\S+) → (\\S+)",
+"path {1} → {2}"
+],
+[
+"liaison à (\\S+)",
+"binding to {1}"
+],
+[
+"(\\S+) est actif",
+"{1} is active"
+],
+[
+"Erreur : ([\\s\\S]+)",
+"Error: {1}"
+],
+[
+"(.*) · noyau (.+)",
+"{1} · kernel {2}"
+],
+[
+"Révision (.+)",
+"Revision {1}"
+],
+[
+"Modifier (.+)",
+"Edit {1}"
+],
+[
+"(\\d+) en échec",
+"{1} failed"
+],
+[
+"oui, (\\d+) Gio",
+"yes, {1} GiB"
+],
+[
+"Agrandir ([a-z][a-z0-9-]*)",
+"Grow {1}"
+],
+[
+"révision (\\S+)",
+"revision {1}"
+],
+[
+"Pool fin (\\S+)",
+"Thin pool {1}"
+],
+[
+"(\\d+(?:[.,]\\d+)?) Gio fin",
+"{1} GiB thin"
+],
+[
+"joint à (\\S+) \\((\\S+)\\)",
+"joined to {1} ({2})"
+],
+[
+"versions (.+)",
+"versions {1}"
+],
+[
+"Pool ZFS (\\S+)",
+"ZFS pool {1}"
+],
+[
+"([^:]+) invalide",
+"invalid {1}"
+],
+[
+"Échec : ([\\s\\S]+)",
+"Failed: {1}"
+],
+[
+"Heure (synchronisée|NON synchronisée) ·(.*)",
+"Time {1} ·{2}"
+],
+[
+"Quitter (.+)",
+"Leave {1}"
+],
+[
+"retrait (.+)",
+"removal of {1}"
+],
+[
+"actif · (.+)",
+"on · {1}"
+],
+[
+"LVM (.+) \\(fin\\)",
+"LVM {1} (thin)"
+],
+[
+"Effacer ([a-z][a-z0-9]*)",
+"Wipe {1}"
+],
+[
+"(.+) \\(à créer\\)",
+"{1} (to create)"
+],
+[
+"Montage (\\S+)",
+"Mount {1}"
+],
+[
+"(.+) \\(projet (\\d+)\\)",
+"{1} (project {2})"
+],
+[
+"Service (\\S+)",
+"Service {1}"
+],
+[
+"Ouvrir (\\S+)",
+"Open {1}"
+],
+[
+"(\\d+) tr/min",
+"{1} rpm"
+],
+[
+"Disque (.+)",
+"Disk {1}"
+],
+[
+"(.+) \\(LUN\\) : (.+)",
+"{1} (LUN): {2}"
+],
+[
+"Ouvrir (https://.+)",
+"Open {1}"
+],
+[
+"(.+) · (\\d+) Gio",
+"{1} · {2} GiB"
+],
+[
+"disque (.+)",
+"disk {1}"
+],
+[
+"projet (\\d+)",
+"project {1}"
+],
+[
+"Groupe (\\S+)",
+"Group {1}"
+],
+[
+"(\\d+(?:[.,]\\d+)?)/(\\d+(?:[.,]\\d+)?) Gio",
+"{1}/{2} GiB"
+],
+[
+"chemin (\\S+)",
+"path {1}"
+],
+[
+"disque (\\S+)",
+"disk {1}"
+],
+[
+"Disque (\\S+)",
+"Disk {1}"
+],
+[
+"actif \\((.+)\\)",
+"active ({1})"
+],
+[
+"(\\S+) sert (.+)",
+"{1} serves {2}"
+],
+[
+"OK : (.+)",
+"OK: {1}"
+],
+[
+"(\\d+(?:[.,]\\d+)?) Gio",
+"{1} GiB"
+],
+[
+"((?:Suppression|Destruction|Arrêt|Retrait)[^,]*), (.+)",
+"{1}, {2}"
+],
+[
+"nœud (\\d+)",
+"node {1}"
+],
+[
+"(https://\\S+) ou (.+)",
+"{1} or {2}"
+],
+[
+"(LVM .+) \\(fin\\)",
+"{1} (thin)"
+],
+[
+"(.+) · (ext4|XFS|dataset ZFS|bloc \\(LUN\\))",
+"{1} · {2}"
+],
+[
+"(\\d+) Gio",
+"{1} GiB"
+],
+[
+"(.+), ≥ (\\S+)\\)",
+"{1}, ≥ {2})"
+],
+[
+"(Processeur|Système|Disque \\S+) (\\d+) °C",
+"{1} {2} °C"
+],
+[
+"(\\S+) ou (\\S+)",
+"{1} or {2}"
+],
+[
+"(Système|Volume|Libre|Signature|LVM|RAID|ZFS) · (.+)",
+"{1} · {2}"
+],
+[
+"(Ethernet|Bond|VLAN 802\\.1Q|Bridge) · (.+)",
+"{1} · {2}"
+],
+[
+"(.+) \\(≥ (\\S+)\\)",
+"{1} (≥ {2})"
+],
+[
+"▶ (.+)",
+"▶ {1}"
+],
+[
+"✔ (.+)",
+"✔ {1}"
+],
+[
+"(\\S+ rendue à \\S+), (.+)",
+"{1}, {2}"
+],
+[
+"(\\S+ sert \\S+), (.+)",
+"{1}, {2}"
+],
+[
+"(VLAN de management|VLAN de stockage|réseau de réplication) (\\S+)",
+"{1} {2}"
+],
+[
+"Value error, (.+)",
+"{1}"
+],
+[
+"(.*?[^ ;]); (.+)",
+"{1}; {2}"
+],
+[
+"le nœud (\\S+) ne répond pas : la vérification en ligne se règle quand tous les nœuds du cluster sont en service \\(DRBD coupe la réplication si un seul nœud a l'option\\)",
+"node {1} does not answer: online verification is set when all the nodes of the cluster are in service (DRBD cuts the replication if a single node has the option)"
+],
+[
+"le nœud (\\S+) est dans une version de kstore qui ne connaît pas ce réglage : mettre d'abord tout le cluster à jour \\(DRBD coupe la réplication si un seul nœud a l'option\\)",
+"node {1} runs a version of kstore that does not know this setting: update the whole cluster first (DRBD cuts the replication if a single node has the option)"
+],
+[
+"réplication de (\\S+) non connectée \\((.+)\\) : le réglage se pose quand les copies sont connectées et à jour",
+"replication of {1} not connected ({2}): the setting is applied when the copies are connected and up to date"
+],
+[
+"copies de (\\S+) pas à jour \\((.+)\\) : attendre la fin de la synchronisation",
+"copies of {1} not up to date ({2}): wait for the end of the synchronisation"
+],
+[
+"(\\S+) : vérification possible seulement quand les copies sont connectées et à jour \\((.+)\\)",
+"{1}: verification is only possible when the copies are connected and up to date ({2})"
+],
+[
+"algorithme de vérification : (.+) \\(ou vide pour le retirer\\)",
+"verification algorithm: {1} (or empty to remove it)"
+],
+[
+"vérification déjà lancée il y a moins de (\\d+) minutes : attendre avant d'en lancer une autre",
+"verification already started less than {1} minutes ago: wait before starting another one"
+],
+[
+"(.+?) : (.+)",
+"{1}: {2}"
+],
+[
+"fichier illisible : (.+)",
+"unreadable file: {1}"
+],
+[
+"version (.+) du format non prise en charge \\(1 attendu\\)",
+"format version {1} not supported (1 expected)"
+],
+[
+"✔ (.+) : (.+)",
+"✔ {1}: {2}"
+],
+[
+"✖ (.+) : (.+)",
+"✖ {1}: {2}"
+],
+[
+"essai réseau lancé, à confirmer avant (.+)",
+"network trial started, to be confirmed before {1}"
+],
+[
+"PERDU depuis (.+)",
+"LOST since {1}"
+],
+[
+"Membre perdu : (.+)",
+"Lost member: {1}"
+],
+[
+"Tête de l'agrégat — (.+)",
+"Aggregate head — {1}"
+],
+[
+"agrégat (\\S+)",
+"aggregate {1}"
+],
+[
+"agrégat (\\S+) : (.+) ajouté\\(s\\)",
+"aggregate {1}: {2} added"
+],
+[
+"export vers la tête (.+)",
+"export to head {1}"
+],
+[
+"Les LUN seront ajoutées au groupe (\\S+) \\(aperçu du plan ensuite\\)\\.",
+"The LUNs will be added to group {1} (plan preview next)."
+],
+[
+"Retirer le membre (.+)",
+"Remove member {1}"
+],
+[
+"(\\d+) jetons?",
+"{1} token(s)"
+],
+[
+"(\\d+) membres?",
+"{1} member(s)"
+],
+[
+"Agrégat : membre (\\S+) \\((.+)\\) injoignable depuis (\\S+) — données de l'agrégat indisponibles",
+"Aggregate: member {1} ({2}) unreachable since {3} — aggregate data unavailable"
+],
+[
+"Agrégat : membre (\\S+) \\((.+)\\) injoignable depuis (\\S+) — copie locale perdue, le service passe par l'autre tête",
+"Aggregate: member {1} ({2}) unreachable since {3} — local copy lost, service goes through the other head"
+],
+[
+"copie locale perdue \\(membre de l'agrégat injoignable ou disque en échec\\) : les données sont lues et écrites sur le pair ; rattachement automatique au retour du membre",
+"local copy lost (aggregate member unreachable or failed disk): data is read and written on the peer; automatic reattachment when the member returns"
+],
+[
+"(\\S+) en maintenance : réplication et lien HA coupés volontairement, ce nœud sert seul et ne décide plus rien à son sujet",
+"{1} in maintenance: replication and HA link deliberately cut, this node serves alone and makes no decision about it"
+],
+[
+"(\\S+) rétablit le lien HA \\(sortie de maintenance\\)",
+"{1} restores the HA link (leaving maintenance)"
+],
+[
+"maintenance \\((\\S+)\\) : étape (\\S+) (\\S+) : (.+)",
+"maintenance ({1}): step {2} {3}: {4}"
+],
+[
+"maintenance \\((\\S+)\\) : étape (\\S+) (\\S+)",
+"maintenance ({1}): step {2} {3}"
+],
+[
+"(\\S+ : \\S+ ici, \\S+ sur \\S+), (\\S+ : .+)",
+"{1}, {2}"
+],
+[
+"(\\S+) : (\\S+) ici, (\\S+) sur (\\S+)",
+"{1}: {2} here, {3} on {4}"
+],
+[
+"(\\S+ \\S+ [\\d.]+ % \\(fin [\\d:]+\\)), (.+)",
+"{1}, {2}"
+],
+[
+"(\\S+) (\\S+) ([\\d.]+) % \\(fin ([\\d:]+)\\)",
+"{1} {2} {3} % (ends in {4})"
+],
+[
+"accusé de (.+) ; plus aucun battement émis ni écouté",
+"acknowledged by {1}; no more heartbeats sent or listened to"
+],
+[
+"retour de (.+) après (\\d+) s de copie à jour",
+"{1} coming back after {2} s of up-to-date copy"
+],
+[
+"ce nœud sert (.+) ; sortir ensuite les autres nœuds de maintenance",
+"this node serves {1}; then take the other nodes out of maintenance"
+],
+[
+"sert (\\S+(?:, \\S+)*)",
+"serves {1}"
+],
+[
+"pas d'accusé de (.+) : lien HA laissé ouvert \\(réplication coupée\\)",
+"no acknowledgement from {1}: HA link left open (replication cut)"
+],
+[
+"lien HA non rétabli en (\\d+) s \\((.+)\\) : (lien de nouveau coupé, )?nœud toujours en maintenance",
+"HA link not restored within {1} s ({2}): {3}node still in maintenance"
+],
+[
+"lien de nouveau coupé,",
+"link cut again,"
+],
+[
+"reprise de (.+) incomplète sur ce nœud \\(configuration non appliquée, voir le journal d'audit\\) : rendue au partenaire après (\\d+) essais ; maintenance levée, ce nœud ne sert pas (.+)",
+"takeover of {1} incomplete on this node (configuration not applied, see the audit log): handed back to the partner after {2} attempts; maintenance lifted, this node does not serve {3}"
+],
+[
+"reprise de (.+) incomplète \\(configuration non appliquée, adresse non posée\\) : essai (\\d+) / (\\d+)",
+"takeover of {1} incomplete (configuration not applied, address not set): attempt {2} / {3}"
+],
+[
+"reprise de (.+) incomplète sur ce nœud \\(configuration non appliquée, adresse non posée, voir le journal d'audit\\) ; maintenance levée",
+"takeover of {1} incomplete on this node (configuration not applied, address not set, see the audit log); maintenance lifted"
+],
+[
+"(.+) pas revenues sur ce nœud \\(voir les événements\\) ; maintenance levée",
+"{1} not back on this node (see the events); maintenance lifted"
+],
+[
+"DRBD refuse de reconnecter (\\S+) \\(StandAlone : split-brain \\?\\) ; réplication arrêtée, nœud toujours en maintenance",
+"DRBD refuses to reconnect {1} (StandAlone: split-brain?); replication stopped, node still in maintenance"
+],
+[
+"split-brain : ce nœud a servi (\\S+) pendant sa maintenance \\(génération (\\S+) → (\\S+)\\) ; réplication laissée coupée, rien n'est écrasé",
+"split-brain: this node served {1} during its maintenance (generation {2} → {3}); replication left cut, nothing is overwritten"
+],
+[
+"split-brain sur (\\S+) : copie de ce nœud \\((\\S+)\\) inconnue de (\\S+) \\(courante (\\S+), bitmap (\\S+)\\) ; les deux copies ont divergé, réplication laissée coupée, rien n'est écrasé \\(choisir à la main la copie à garder\\)",
+"split-brain on {1}: this node's copy ({2}) unknown to {3} (current {4}, bitmap {5}); the two copies have diverged, replication left cut, nothing is overwritten (choose by hand which copy to keep)"
+],
+[
+"le partenaire voit encore la réplication connectée : (.+)",
+"the partner still sees replication connected: {1}"
+],
+[
+"personne ne sert (.+) : reprise de la réplication refusée",
+"nobody serves {1}: replication resume refused"
+],
+[
+"générations DRBD de (\\S+) illisibles : réplication laissée coupée",
+"DRBD generations of {1} unreadable: replication left cut"
+],
+[
+"Montage de (\\S+) : quotas utilisateur",
+"Mount of {1}: user quotas"
+],
+[
+"volume (\\S+) : quotas utilisateur XFS inactifs \\(volume occupé, remontage avec uquota impossible\\) ; ils seront actifs après redémarrage du serveur",
+"volume {1}: XFS user quotas inactive (volume busy, remount with uquota impossible); they will be active after the server restarts"
+],
+[
+"copie locale (\\S+) : agrandissement refusé tant qu'elle n'est pas à jour",
+"local copy {1}: growth refused until it is up to date"
+],
+[
+"réplication (\\S+) : « Connected » exigé pour agrandir à chaud",
+"replication {1}: “Connected” required to grow online"
+],
+[
+"copie de ce nœud trop petite : (\\S+) Gio pour (\\S+) Gio sur (\\S+) \\(DRBD refuserait la connexion\\) ; ajouter un membre à cette tête \\(page Agrégation\\) ou choisir un disque plus grand\\. Rien n'a été effacé\\.",
+"this node's copy is too small: {1} GiB for {2} GiB on {3} (DRBD would refuse the connection); add a member to this head (Aggregation page) or choose a larger disk. Nothing was erased."
+],
+[
+"stockage local hors du disque répliqué : (.+) — un cluster ne sert que le disque répliqué, l'autre nœud ne pourrait pas reprendre ; supprimer ces objets \\(page Stockage\\) avant de créer le cluster\\. Rien n'a été modifié\\.",
+"local storage outside the replicated disk: {1} — a cluster only serves the replicated disk, the other node could not take over; delete these objects (Storage page) before creating the cluster. Nothing was changed."
+],
+[
+"stockage local hors du disque répliqué : (.+) — un cluster ne sert que le disque répliqué, l'autre nœud ne pourrait pas reprendre ; supprimer ces objets \\(page Stockage\\) avant de rejoindre le cluster\\. Rien n'a été modifié\\.",
+"local storage outside the replicated disk: {1} — a cluster only serves the replicated disk, the other node could not take over; delete these objects (Storage page) before joining the cluster. Nothing was changed."
+],
+[
+"stockage local hors du disque répliqué : (.+) — un cluster ne sert que le disque répliqué, l'autre nœud ne pourrait pas reprendre",
+"local storage outside the replicated disk: {1} — a cluster only serves the replicated disk, the other node could not take over"
+],
+[
+"relue bloc par bloc en (.+) s",
+"re-read block by block in {1} s"
+],
+[
+"chargeur (.+)",
+"boot loader {1}"
+],
+[
+"signature valide \\(clé (.+)\\)",
+"valid signature (key {1})"
+],
+[
+"(.+) conforme aux empreintes signées",
+"{1} matches the signed checksums"
+],
+[
+"(.+) DIFFÉRENTE des empreintes signées",
+"{1} DIFFERENT from the signed checksums"
+],
+[
+"options (.+)",
+"options {1}"
+],
+[
+"(\\d+) trouvé\\(s\\) : (.+)",
+"{1} found: {2}"
+],
+[
+"table inattendue : (.+)",
+"unexpected table: {1}"
+],
+[
+"(\\S+) est monté",
+"{1} is mounted"
+],
+[
+"sauvegarde du cluster (.+) : ce nœud appartient au cluster (.+)\\. Seuls les accès d'un nœud du même cluster peuvent être repris\\.",
+"backup of cluster {1}: this node belongs to cluster {2}. Only the accesses of a node of the same cluster can be taken over."
+],
+[
+"sauvegarde d'un autre cluster nommé (.+) \\(clé du cluster différente\\) : seuls les accès d'un nœud du même cluster peuvent être repris\\.",
+"backup of another cluster named {1} (different cluster key): only the accesses of a node of the same cluster can be taken over."
+],
+[
+"compte (.+) de la sauvegarde refusé \\(empreinte du mot de passe\\)",
+"account {1} of the backup refused (password hash)"
+],
+[
+"compte (.+) : secret de double authentification illisible",
+"account {1}: two-factor authentication secret unreadable"
+],
+[
+"compte (.+) : réglage de la double authentification illisible",
+"account {1}: two-factor authentication setting unreadable"
+],
+[
+"secret (.+) de la sauvegarde illisible",
+"secret {1} of the backup unreadable"
+],
+[
+"base de l'interface de la sauvegarde illisible \\((.+)\\)",
+"interface database of the backup unreadable ({1})"
+],
+[
+"réglage Keycloak de la sauvegarde : (.+)",
+"Keycloak setting of the backup: {1}"
+],
+[
+"base de la sauvegarde refusée : « (.+) » n'est pas une table \\((.+)\\)",
+"backup database refused: “{1}” is not a table ({2})"
+],
+[
+"base de la sauvegarde refusée : déclencheur sur « (.+) »",
+"backup database refused: trigger on “{1}”"
+],
+[
+"jeton expiré, jamais repris : (.+)",
+"expired token, never taken over: {1}"
+],
+[
+"jeton d'API (.+) de la sauvegarde refusé \\(dates hors des bornes de création\\)",
+"API token {1} of the backup refused (dates outside the creation limits)"
+],
+[
+"le nœud ([A-Za-z0-9-]+) ne répond pas : recommencer dès qu'il répond",
+"node {1} does not answer: try again once it does"
+],
+[
+"ce code n'est plus valable : reprendre celui que ([A-Za-z0-9-]+) affiche maintenant",
+"this code is no longer valid: use the one {1} shows now"
+],
+[
+"recherche arrêtée après (\\d+) fichiers : les suivants ne sont pas ouverts",
+"search stopped after {1} files: the next ones are not opened"
+],
+[
+"NFS : (.+) est un lien ou n'est pas un dossier \\(chemin réel attendu\\)",
+"NFS: {1} is a link or not a folder (real path expected)"
+],
+[
+"NFS lecture : (\\S+\\.kbak) n'est pas un fichier ordinaire",
+"NFS read: {1} is not a regular file"
+],
+[
+"(\\S+\\.kbak) : fichier trop gros",
+"{1}: file too large"
+],
+[
+"ce code est celui du cluster (\\S+), pas de (\\S+)",
+"this code belongs to cluster {1}, not to {2}"
+],
+[
+"([A-Za-z0-9-]+) ne fait pas partie de ce cluster",
+"{1} is not part of this cluster"
+],
+[
+"([A-Za-z0-9-]+) ne fait pas partie du cluster (\\S+)",
+"{1} is not part of cluster {2}"
+],
+[
+"seul ([A-Za-z0-9-]+) peut annuler ce renouvellement",
+"only {1} can cancel this renewal"
+],
+[
+"cette machine n'est pas le témoin du cluster (\\S+)",
+"this machine is not the witness of cluster {1}"
+],
+[
+"état du renouvellement de la clé illisible : (.+)",
+"key renewal state unreadable: {1}"
+],
+[
+"le nœud ([A-Za-z0-9-]+) ne répond pas : la clé se change quand tous les nœuds du cluster sont en service",
+"node {1} does not answer: the key can only be changed when all the nodes of the cluster are in service"
+],
+[
+"le nœud ([A-Za-z0-9-]+) est dans une version de kstore qui ne sait pas changer la clé : mettre d'abord tout le cluster à jour",
+"node {1} runs a version of kstore that cannot change the key: update the whole cluster first"
+],
+[
+"le nœud ([A-Za-z0-9-]+) ne répond pas à la demande de contrôle : réessayer dans quelques secondes",
+"node {1} does not answer the check request: try again in a few seconds"
+],
+[
+"le nœud ([A-Za-z0-9-]+) n'est pas dans la même version de kstore \\((.+), ici (.+)\\) : mettre d'abord tout le cluster à jour",
+"node {1} does not run the same version of kstore ({2}, here {3}): update the whole cluster first"
+],
+[
+"un renouvellement de la clé est déjà ouvert sur le nœud ([A-Za-z0-9-]+) \\(lancé depuis (.+)\\)",
+"a key renewal is already open on node {1} (started from {2})"
+],
+[
+"un renouvellement de la clé est déjà ouvert sur le témoin \\(lancé depuis (.+)\\)",
+"a key renewal is already open on the witness (started from {1})"
+],
+[
+"le nœud ([A-Za-z0-9-]+) est en maintenance : l'en sortir d'abord",
+"node {1} is in maintenance: take it out of maintenance first"
+],
+[
+"une mise à jour du cluster est planifiée ou en cours \\(nœud ([A-Za-z0-9-]+)\\) : attendre sa fin",
+"a cluster update is scheduled or in progress (node {1}): wait for it to end"
+],
+[
+"une procédure est en cours sur le nœud ([A-Za-z0-9-]+) : attendre sa fin",
+"an operation is in progress on node {1}: wait for it to end"
+],
+[
+"réplication de (\\S+) non connectée sur ([A-Za-z0-9-]+) \\((.+)\\)",
+"replication of {1} not connected on {2} ({3})"
+],
+[
+"(.+) répond : seule une machine perdue peut être laissée de côté",
+"{1} answers: only a lost machine can be left out"
+],
+[
+"le renouvellement est mené par ([A-Za-z0-9-]+), qui n'est pas exclu : le reprendre là-bas",
+"the renewal is run by {1}, which is not left out: resume it there"
+],
+[
+"nouveau secret pas encore en service dans la réplication : (.+)",
+"new secret not in service in the replication yet: {1}"
+],
+[
+"annulé par (.+)",
+"cancelled by {1}"
+],
+[
+"([A-Za-z0-9-]+(?:, [A-Za-z0-9-]+)*), le témoin : (.+)",
+"{1}, the witness: {2}"
+],
+[
+"le témoin : (.+)",
+"the witness: {1}"
+],
+[
+"([A-Za-z0-9-]+(?:, [A-Za-z0-9-]+)*) : (pas de réponse|code de renouvellement à saisir|renouvellement de la clé : .+)",
+"{1}: {2}"
+],
+[
+"renouvellement de la clé : (.+)",
+"key renewal: {1}"
+],
+[
+"un autre renouvellement de la clé est ouvert ici \\(lancé depuis (.+)\\)",
+"another key renewal is open here (started from {1})"
+],
+[
+"(.+) : un renouvellement de la clé du cluster est en cours, attendre sa fin \\(Haute disponibilité › Clé du cluster\\)",
+"{1}: a cluster key renewal is in progress, wait for it to end (High availability › Cluster key)"
+],
+[
+"(\\S+\\.kbak) : aucune sauvegarde plus récente sans clé au même endroit pour (\\S+) ; la refaire d'abord, ou confirmer la suppression sans remplacement",
+"{1}: no more recent backup without a key in the same place for {2}; make a new one first, or confirm the deletion without a replacement"
+],
+[
+"(\\d\\d:\\d\\d:\\d\\d) (\\S+) : (\\S+\\.kbak) : (contient|saine|probable|non_verifiee)",
+"{1} {2}: {3}: {4}"
+],
+[
+"le (\\d+) du mois à (.+)",
+"on day {1} of the month at {2}"
+],
+[
+"Dernier envoi en échec : (.+)",
+"Last send failed: {1}"
+],
+[
+"Relevé incomplet : (.+)",
+"Incomplete reading: {1}"
+],
+[
+"Relevé reporté : (.+)",
+"Reading postponed: {1}"
+],
+[
+"agg-export, (.+) Gio \\(bloc\\)",
+"agg-export, {1} GiB (block)"
+],
+[
+"(.+) → (.+) \\(migrations appliquées au démarrage\\)",
+"{1} → {2} (migrations applied at startup)"
+],
+[
+"noyau (.+)",
+"kernel {1}"
+],
+[
+"en service depuis (.+)",
+"in service since {1}"
+],
+[
+"RAID · (.+) \\(secours\\)",
+"RAID · {1} (spare)"
+],
+[
+"RAID · (.+) \\(en panne\\)",
+"RAID · {1} (failed)"
+],
+[
+"groupe LVM étalé · (.+) · volume monté sous /srv/kstore/(.+)",
+"spanned LVM group · {1} · volume mounted under /srv/kstore/{2}"
+],
+[
+"pool ZFS sans redondance · (.+) · volume monté sous /srv/kstore/(.+)",
+"ZFS pool without redundancy · {1} · volume mounted under /srv/kstore/{2}"
+],
+[
+"mergerfs \\(un système de fichiers par disque\\) · (.+) · volume monté sous /srv/kstore/(.+)",
+"mergerfs (one file system per disk) · {1} · volume mounted under /srv/kstore/{2}"
+],
+[
+"nouveau JBOD \\(groupe LVM étalé\\) (.+)",
+"new JBOD (spanned LVM group) {1}"
+],
+[
+"nouveau JBOD \\(pool ZFS sans redondance\\) (.+)",
+"new JBOD (ZFS pool without redundancy) {1}"
+],
+[
+"nouveau JBOD \\(mergerfs \\(un système de fichiers par disque\\)\\) (.+)",
+"new JBOD (mergerfs (one file system per disk)) {1}"
+],
+[
+"suppression (.+)",
+"delete {1}"
+],
+[
+"Effacer (.+)",
+"Erase {1}"
+],
+[
+"groupe (.+)",
+"group {1}"
+],
+[
+"chaque (.+) à (.+)",
+"every {1} at {2}"
+],
+[
+"Remplacer un disque de (.+)",
+"Replace a disk in {1}"
+],
+[
+"(.+) erreur\\(s\\)",
+"{1} error(s)"
+],
+[
+"avancement dans le panneau de (.+) ; l'état désiré est mis à jour à la fin \\(nouvelle révision\\)",
+"progress in the {1} panel; the desired state is updated at the end (new revision)"
+],
+[
+"Le disque (.+) sera sorti de (.+) et son étiquette RAID / ZFS effacée\\.",
+"Disk {1} will be taken out of {2} and its RAID / ZFS label erased."
+],
+[
+"Remplacement lancé : suivi dans le panneau de (.+)\\.",
+"Replacement started: follow it in the {1} panel."
+],
+[
+"(.+) disques plus gros sont nécessaires \\((.+) libre\\(s\\)\\)\\.",
+"{1} larger disks are needed ({2} free)."
+],
+[
+"Le RAID porte le groupe LVM (.+) : le PV est agrandi \\(pvresize\\)\\. Un volume épais du groupe peut recevoir toute la place libre\\.",
+"The RAID carries the LVM group {1}: the PV is grown (pvresize). A thick volume of the group can receive all the free space."
+],
+[
+"mdadm --grow --size=max, pvresize, volume (.+) étendu",
+"mdadm --grow --size=max, pvresize, volume {1} extended"
+],
+[
+"Les (.+) disques actuels de (.+) seront remplacés un par un puis sortis \\(étiquette RAID / ZFS effacée\\)\\.",
+"The {1} current disks of {2} will be replaced one by one, then taken out (RAID / ZFS label erased)."
+],
+[
+"Agrandissement lancé : suivi dans le panneau de (.+)\\.",
+"Growth started: follow it in the {1} panel."
+],
+[
+"Secours de (.+)",
+"Spares of {1}"
+],
+[
+"Secours et cache de (.+)",
+"Spares and cache of {1}"
+],
+[
+"secours de (.+)",
+"spares of {1}"
+],
+[
+"secours / cache de (.+)",
+"spares / cache of {1}"
+],
+[
+"chaque (.+)",
+"every {1}"
+],
+[
+"le (.+) du mois",
+"day {1} of the month"
+],
+[
+"Modifier la tâche (.+)",
+"Edit task {1}"
+],
+[
+"tâche modifiée (.+)",
+"modified task {1}"
+],
+[
+"tâche (.+)",
+"task {1}"
+],
+[
+"Tâche (.+) : (.+)",
+"Task {1}: {2}"
+],
+[
+"Vérification RAID · (.+)",
+"RAID check · {1}"
+],
+[
+"Dernière exécution : (.+)",
+"Last run: {1}"
+],
+[
+"suppression tâche (.+)",
+"delete task {1}"
+],
+[
+"Remplacement de disque · (.+) · extension finale",
+"Disk replacement · {1} · final extension"
+],
+[
+"Remplacement de disque · (.+)",
+"Disk replacement · {1}"
+],
+[
+"Agrandissement · (.+) · extension finale",
+"Growth · {1} · final extension"
+],
+[
+"Agrandissement · (.+)",
+"Growth · {1}"
+],
+[
+"· (.+) erreur\\(s\\)",
+"· {1} error(s)"
+],
+[
+"sous (.+)",
+"under {1}"
+],
+[
+"en resynchro (.+) %",
+"resyncing {1} %"
+],
+[
+"Configuration réappliquée au démarrage avec des erreurs : (.+)",
+"Configuration applied again at startup with errors: {1}"
+],
+[
+"(.+) \\((.+)\\) · planifié",
+"{1} ({2}) · scheduled"
+],
+[
+"Nouveau (.+)",
+"New {1}"
+],
+[
+"Modifier la réplication (.+)",
+"Edit replication {1}"
+],
+[
+"(.+) · ZFS \\(send/recv incrémental\\)",
+"{1} · ZFS (incremental send/recv)"
+],
+[
+"(.+) · LVM fin \\(snapshot \\+ rsync\\)",
+"{1} · thin LVM (snapshot + rsync)"
+],
+[
+"réplication modifiée (.+)",
+"modified replication {1}"
+],
+[
+"réplication (.+)",
+"replication {1}"
+],
+[
+"suppression réplication (.+)",
+"delete replication {1}"
+],
+[
+"bucket modifié (.+)",
+"modified bucket {1}"
+],
+[
+"clé S3 modifiée (.+)",
+"modified S3 key {1}"
+],
+[
+"clé S3 (.+)",
+"S3 key {1}"
+],
+[
+"aws --endpoint-url (.+) s3 ls\nrclone config create kstore s3 provider Other endpoint (.+) access_key_id <clé> secret_access_key <secret>",
+"aws --endpoint-url {1} s3 ls\nrclone config create kstore s3 provider Other endpoint {2} access_key_id <key> secret_access_key <secret>"
+],
+[
+"retrait du bucket (.+) \\(données conservées\\)",
+"remove bucket {1} (data kept)"
+],
+[
+"révocation de la clé (.+)",
+"revoke key {1}"
+],
+[
+"/srv/kstore/(.+)/(.+)/\\.corbeille/<utilisateur>",
+"/srv/kstore/{1}/{2}/.corbeille/<user>"
+],
+[
+"/srv/kstore/(.+)/\\.corbeille/<utilisateur>",
+"/srv/kstore/{1}/.corbeille/<user>"
+],
+[
+"· noyau (.+)",
+"· kernel {1}"
+],
+[
+"LVM (.+) \\(fin\\) · VDO",
+"LVM {1} (thin) · VDO"
+],
+[
+"VDO · économie (.+) % · (.+) / (.+) réels",
+"VDO · {1} saved · {2} / {3} real"
+],
+[
+"compression ×(.+) · déduplication du pool ×(.+)",
+"compression ×{1} · pool deduplication ×{2}"
+],
+[
+"Mémoire de cette machine : (.+)\\.",
+"Memory of this machine: {1}."
+],
+[
+"disque rapide vide ; ajouté au groupe (.+)",
+"empty fast disk; added to group {1}"
+],
+[
+"(.+) · déduplication",
+"{1} · deduplication"
+],
+[
+"(.+) Gio \\((.+)\\) · (.+) Gio garantis",
+"{1} GiB ({2}) · {3} GiB guaranteed"
+],
+[
+"(.+) \\(actuel\\)",
+"{1} (current)"
+],
+[
+"disque rapide vide, ajouté au groupe (.+) et réservé à ce volume",
+"empty fast disk, added to group {1} and reserved for this volume"
+],
+[
+"Ajouter des disques à (.+)",
+"Add disks to {1}"
+],
+[
+"Le disque est formaté \\((.+)\\) puis ajouté à chaud au JBOD ; les nouveaux fichiers s'y répartissent\\. Un disque ne se retire plus ensuite\\.",
+"The disk is formatted ({1}) then added live to the JBOD; new files are spread over it. A disk can no longer be removed afterwards."
+],
+[
+"quota de (.+) sur (.+)",
+"quota of {1} on {2}"
+],
+[
+"Quota utilisateur · volume (.+)",
+"User quota · volume {1}"
+],
+[
+"monté sur (.+)",
+"mounted on {1}"
+],
+[
+"empreinte du mot de passe de (.+) refusée",
+"password fingerprint of {1} refused"
+],
+[
+"compte (.+) : secret de double authentification absent",
+"account {1}: two-factor secret missing"
+],
+[
+"comptes (.+)",
+"accounts {1}"
+],
+[
+"connexions (.+)",
+"sign-ins {1}"
+],
+[
+"compte console inchangé \\((.+)\\)",
+"console account unchanged ({1})"
+],
+[
+"agrégation : ajout du membre (.+) \\((.+):(.+), (.+)\\) par (.+)",
+"aggregation: member {1} added ({2}:{3}, {4}) by {5}"
+],
+[
+"agrégation : retrait du membre (.+) par (.+)",
+"aggregation: member {1} removed by {2}"
+],
+[
+"cible d'export (.+) absente de l'état appliqué",
+"export target {1} missing from the applied state"
+],
+[
+"agrégation : nom d'initiateur iSCSI (.+) \\(par (.+)\\)",
+"aggregation: iSCSI initiator name {1} (by {2})"
+],
+[
+"agrégat existant en usage « (.+) » : un seul usage par tête",
+"existing aggregate used as “{1}”: a single use per head"
+],
+[
+"membre (.+) déjà dans l'agrégat",
+"member {1} already in the aggregate"
+],
+[
+"membre (.+) inconnu",
+"unknown member {1}"
+],
+[
+"la LUN du membre (.+) est un PV du groupe (.+) : supprimer d'abord le groupe \\(ou le cluster HA\\)",
+"the LUN of member {1} is a PV of group {2}: delete the group (or the HA cluster) first"
+],
+[
+"la LUN du membre (.+) est un PV : supprimer d'abord le groupe \\(ou le cluster HA\\)",
+"the LUN of member {1} is a PV: delete the group (or the HA cluster) first"
+],
+[
+"la LUN du membre (.+) porte le cluster HA : retirer d'abord la haute disponibilité",
+"the LUN of member {1} carries the HA cluster: remove high availability first"
+],
+[
+"agrégation : membre\\(s\\) injoignable\\(s\\) au démarrage : (.+)",
+"aggregation: member(s) unreachable at startup: {1}"
+],
+[
+"LUN du membre (.+) non apparue \\(ACL de la cible : (.+) \\?\\)",
+"LUN of member {1} did not appear (target ACL: {2}?)"
+],
+[
+"taille de la LUN (.+) o ≠ (.+) o annoncés par le jeton",
+"LUN size {1} bytes ≠ {2} bytes announced by the token"
+],
+[
+"la LUN du membre (.+) n'est pas vide \\(signature (.+)\\)",
+"the LUN of member {1} is not empty (signature {2})"
+],
+[
+"(.+) problème\\(s\\)",
+"{1} problem(s)"
+],
+[
+"secret (.+) inconnu",
+"unknown secret {1}"
+],
+[
+"dégradé \\((.+)\\)",
+"degraded ({1})"
+],
+[
+"(.+) \\((.+) libre\\)",
+"{1} ({2} free)"
+],
+[
+"source d'alerte (.+) : (.+)",
+"alert source {1}: {2}"
+],
+[
+"sauvegarde de l'application : collecte de l'état \\((.+), nœud (.+) du cluster (.+), rôle (.+)\\)",
+"application backup: collecting the state ({1}, node {2} of cluster {3}, role {4})"
+],
+[
+"sauvegarde de l'application : collecte de l'état \\((.+)\\)",
+"application backup: collecting the state ({1})"
+],
+[
+"(.+) : (.+) fichiers, (.+) octets",
+"{1}: {2} files, {3} bytes"
+],
+[
+"état courant sauvegardé avant restauration : (.+)",
+"current state backed up before the restore: {1}"
+],
+[
+"clé de la machine illisible \\((.+)\\)",
+"machine key unreadable ({1})"
+],
+[
+"phrase de passe : (.+) à 256 caractères",
+"passphrase: {1} to 256 characters"
+],
+[
+"NFS : montage de (.+):(.+) impossible : (.+)",
+"NFS: cannot mount {1}:{2}: {3}"
+],
+[
+"(.+) absent de la destination après écriture",
+"{1} missing from the destination after writing"
+],
+[
+"(.+) : (.+) octets sur la destination, (.+) attendus",
+"{1}: {2} bytes on the destination, {3} expected"
+],
+[
+"(.+) : fichier trop gros",
+"{1}: file too large"
+],
+[
+"alerte non envoyée : (.+)",
+"alert not sent: {1}"
+],
+[
+"(.+) : aucune sauvegarde plus récente sans clé au même endroit pour (.+) ; la refaire d'abord, ou confirmer la suppression sans remplacement",
+"{1}: no newer backup without a key in the same place for {2}; make it first, or confirm the deletion without a replacement"
+],
+[
+"groupe (.+) ignoré : hors de la plage des groupes locaux de kstore",
+"group {1} ignored: outside the range of kstore local groups"
+],
+[
+"compte (.+) ignoré : hors de la plage des comptes locaux de kstore",
+"account {1} ignored: outside the range of kstore local accounts"
+],
+[
+"comptes de la sauvegarde non repris, ceux d'avant la restauration sont gardés : (.+)",
+"accounts of the backup not taken over, those from before the restore are kept: {1}"
+],
+[
+"comptes de la sauvegarde non repris : (.+): (.+)",
+"accounts of the backup not taken over: {1}: {2}"
+],
+[
+"destination (.+) \\((.+)\\) : copie de (.+)",
+"destination {1} ({2}): copying {3}"
+],
+[
+"groupe (.+) : GID (.+) ici, (.+) dans la sauvegarde",
+"group {1}: GID {2} here, {3} in the backup"
+],
+[
+"compte (.+) ignoré : compte système sur cette machine",
+"account {1} ignored: system account on this machine"
+],
+[
+"clé et membres du cluster de la sauvegarde non repris, ceux d'avant la restauration sont gardés : (.+)",
+"cluster key and members of the backup not taken over, those from before the restore are kept: {1}"
+],
+[
+"journal d'audit d'avant restauration non conservé : (.+)",
+"audit log from before the restore not kept: {1}"
+],
+[
+"nom d'hôte (.+) non appliqué",
+"host name {1} not applied"
+],
+[
+"groupe (.+) non créé",
+"group {1} not created"
+],
+[
+"compte (.+) non créé",
+"account {1} not created"
+],
+[
+"NFS lecture : (.+) : (.+)",
+"NFS read: {1}: {2}"
+],
+[
+"NFS lecture : (.+) n'est pas un fichier ordinaire",
+"NFS read: {1} is not a regular file"
+],
+[
+"(.+) : confirmation refusée par le moteur root \\(mot de passe, ou compte non approuvé ; plus aucun administrateur approuvé : clé de secours\\)",
+"{1}: confirmation refused by the root engine (password, or account not approved; no approved administrator left: rescue key)"
+],
+[
+"(.+) : l'annuaire ne répond pas ; réessayer, ou confirmer avec un compte local approuvé",
+"{1}: the directory does not answer; try again, or confirm with an approved local account"
+],
+[
+"délai des volumes HA / agrégat : (.+)",
+"HA / aggregate volume delay: {1}"
+],
+[
+"agrégation : (.+)",
+"aggregation: {1}"
+],
+[
+"suivi du stockage : (.+)",
+"storage monitoring: {1}"
+],
+[
+"haute disponibilité : vérification en ligne DRBD \\(verify-alg\\) (.+) → (.+) par (.+)",
+"high availability: DRBD online verification (verify-alg) {1} → {2} by {3}"
+],
+[
+"haute disponibilité : vérification en ligne DRBD lancée par (.+) \\((.+)\\)",
+"high availability: DRBD online verification started by {1} ({2})"
+],
+[
+"haute disponibilité : réglages DRBD modifiés par (.+) : (.+)",
+"high availability: DRBD settings changed by {1}: {2}"
+],
+[
+"haute disponibilité : reprise du disque (.+) possible \\((.+), (.+) octets à recevoir de (.+)\\) — contrôle par (.+)",
+"high availability: disk {1} can be taken over ({2}, {3} bytes to receive from {4}) — checked by {5}"
+],
+[
+"haute disponibilité : jonction du nœud (.+) au cluster (.+) en gardant (.+) \\((.+), (.+) octets à recevoir\\) par (.+)",
+"high availability: node {1} joined cluster {2} keeping {3} ({4}, {5} bytes to receive) by {6}"
+],
+[
+"haute disponibilité : agrandissement de la copie locale de (.+) par (.+) \\((.+)\\)",
+"high availability: local copy of {1} grown by {2} ({3})"
+],
+[
+"haute disponibilité : redimensionnement de (.+) par (.+)",
+"high availability: {1} resized by {2}"
+],
+[
+"haute disponibilité : copie locale rattachée par (.+)",
+"high availability: local copy attached by {1}"
+],
+[
+"haute disponibilité : ressource (.+) reprise de nouveau par (.+) \\(bascule automatique\\)",
+"high availability: resource {1} taken over again by {2} (automatic failover)"
+],
+[
+"haute disponibilité : ressource (.+) reprise de nouveau par (.+)",
+"high availability: resource {1} taken over again by {2}"
+],
+[
+"haute disponibilité : arrêt du cluster par (.+) \\(dernier nœud en service\\)",
+"high availability: cluster stopped by {1} (last node in service)"
+],
+[
+"haute disponibilité : remise en service du cluster par (.+)",
+"high availability: cluster put back in service by {1}"
+],
+[
+"stockage local hors du disque répliqué : (.+) — un cluster ne sert que le disque répliqué, l'autre nœud ne pourrait pas reprendre ; supprimer ces objets \\(page Stockage\\) avant de (.+) le cluster\\. Rien n'a été modifié\\.",
+"local storage outside the replicated disk: {1} — a cluster only serves the replicated disk, the other node could not take over; delete these objects (Storage page) before you {2} the cluster. Nothing was changed."
+],
+[
+"réglages DRBD inconnus : (.+)",
+"unknown DRBD settings: {1}"
+],
+[
+"groupe (.+) : volume « drbd » seul attendu \\(trouvé : (.+)\\)",
+"group {1}: only the “drbd” volume expected (found: {2})"
+],
+[
+"haute disponibilité : accusés tickle de (.+) non envoyés : (.+)",
+"high availability: tickle ACKs of {1} not sent: {2}"
+],
+[
+"haute disponibilité : vérification en ligne reçue du pair refusée \\(algorithme (.+) inconnu\\)",
+"high availability: online verification received from the peer refused (unknown algorithm {1})"
+],
+[
+"haute disponibilité : vérification en ligne DRBD \\(verify-alg (.+)\\) reçue du pair et appliquée",
+"high availability: DRBD online verification (verify-alg {1}) received from the peer and applied"
+],
+[
+"réplication de (.+) coupée pendant la bascule \\((.+), copie du pair (.+)\\) : bascule annulée, ce nœud garde le service",
+"replication of {1} cut during the failover ({2}, peer copy {3}): failover cancelled, this node keeps the service"
+],
+[
+"haute disponibilité : réplication coupée pour maintenance par (.+)",
+"high availability: replication cut for maintenance by {1}"
+],
+[
+"haute disponibilité : lien HA coupé \\(maintenance\\) par (.+)",
+"high availability: HA link cut (maintenance) by {1}"
+],
+[
+"haute disponibilité : lien HA rétabli \\(maintenance\\) par (.+)",
+"high availability: HA link restored (maintenance) by {1}"
+],
+[
+"nœud inconnu : (.+)",
+"unknown node: {1}"
+],
+[
+"haute disponibilité : (.+) en maintenance, réplication et lien HA coupés volontairement",
+"high availability: {1} in maintenance, replication and HA link cut on purpose"
+],
+[
+"haute disponibilité : (.+) de retour \\(lien HA rétabli\\)",
+"high availability: {1} is back (HA link restored)"
+],
+[
+"(.+) pas en maintenance : mettre d'abord les autres nœuds en maintenance \\(leurs données passent ici\\), puis arrêter le cluster depuis le dernier nœud",
+"{1} not in maintenance: put the other nodes in maintenance first (their data moves here), then stop the cluster from the last node"
+],
+[
+"mineur DRBD de (.+) introuvable",
+"DRBD minor of {1} not found"
+],
+[
+"(.+) : vérification possible seulement quand les copies sont connectées et à jour \\(arrêtée, (.+) / (.+)\\)",
+"{1}: verification only possible when the copies are connected and up to date (stopped, {2} / {3})"
+],
+[
+"(.+) : entier de (.+) à (.+) attendu",
+"{1}: integer from {2} to {3} expected"
+],
+[
+"réglages DRBD illisibles \\((.+)\\) : valeurs par défaut",
+"unreadable DRBD settings ({1}): default values"
+],
+[
+"copie de ce nœud trop petite : (.+) Gio pour (.+) Gio sur (.+) \\(DRBD refuserait la connexion\\) ; ajouter un membre à cette tête \\(page Agrégation\\) ou choisir un disque plus grand\\. Rien n'a été effacé\\.",
+"the copy of this node is too small: {1} GiB for {2} GiB on {3} (DRBD would refuse the connection); add a member to this head (Aggregation page) or choose a larger disk. Nothing was erased."
+],
+[
+"haute disponibilité : ancien groupe de réplication (.+) désactivé avant effacement de (.+)",
+"high availability: old replication group {1} deactivated before erasing {2}"
+],
+[
+"haute disponibilité : reprise du disque (.+) refusée \\((.+)\\)",
+"high availability: taking over disk {1} refused ({2})"
+],
+[
+"DRBD a proposé une autre synchronisation qu'au contrôle \\(règle (.+), résultat (.+)\\) : réplication coupée avant tout envoi de bloc ; refaire le contrôle",
+"DRBD proposed a synchronisation other than the one checked (rule {1}, result {2}): replication cut before any block was sent; run the check again"
+],
+[
+"haute disponibilité : réplication (.+) : « drbdadm resize » à refaire une fois reconnectée \\(bouton « Agrandir le disque répliqué » de la page Agrégation\\)",
+"high availability: replication {1}: run “drbdadm resize” again once reconnected (“Grow the replicated disk” button of the Aggregation page)"
+],
+[
+"haute disponibilité : agrandissement : (.+)",
+"high availability: growth: {1}"
+],
+[
+"haute disponibilité : certificat non joint à la copie de l'état : (.+)",
+"high availability: certificate not attached to the state copy: {1}"
+],
+[
+"haute disponibilité : vérification en ligne reçue, application : (.+)",
+"high availability: online verification received, applying: {1}"
+],
+[
+"ce nœud sert encore (.+) : la bascule doit se terminer d'abord",
+"this node still serves {1}: the failover must finish first"
+],
+[
+"réplication encore connectée : (.+)",
+"replication still connected: {1}"
+],
+[
+"haute disponibilité : réplication reprise après maintenance par (.+)",
+"high availability: replication resumed after maintenance by {1}"
+],
+[
+"LUN de membre (.+) absente : membre injoignable \\?",
+"LUN of member {1} missing: member unreachable?"
+],
+[
+"adresse de réplication (.+) (.+) dans le réseau de (.+) \\((.+)\\) : la réplication doit avoir son propre réseau \\(ports dédiés, idéalement en câbles directs\\)",
+"replication address {1} {2} in the {3} network ({4}): replication must have its own network (dedicated ports, ideally direct cables)"
+],
+[
+"haute disponibilité : intégration vCenter reçue refusée : (.+)",
+"high availability: vCenter integration received refused: {1}"
+],
+[
+"haute disponibilité : certificat reçu du pair refusé : (.+)",
+"high availability: certificate received from the peer refused: {1}"
+],
+[
+"haute disponibilité : (.+) non écrit : (.+)",
+"high availability: {1} not written: {2}"
+],
+[
+"haute disponibilité : réglages DRBD reçus, application : (.+)",
+"high availability: DRBD settings received, applying: {1}"
+],
+[
+"nfsd : états de (.+) non libérés : (.+)",
+"nfsd: states of {1} not released: {2}"
+],
+[
+"haute disponibilité : adresse IP de (.+) présente alors que sa reprise est incomplète, retirée",
+"high availability: IP address of {1} present although its takeover is incomplete, removed"
+],
+[
+"copie de (.+) sur ce nœud : état inattendu \\((.+)\\)",
+"copy of {1} on this node: unexpected state ({2})"
+],
+[
+"copie de (.+) sur ce nœud : elle a changé pendant la maintenance",
+"copy of {1} on this node: it changed during the maintenance"
+],
+[
+"(.+) ne répond pas : impossible de vérifier qu'il sert les données",
+"{1} does not answer: cannot check that it serves the data"
+],
+[
+"(.+) ne sert pas (.+) avec une copie à jour \\((.+)\\)",
+"{1} does not serve {2} with an up-to-date copy ({3})"
+],
+[
+"copie de (.+) sur ce nœud inconnue de (.+) : les deux copies ont divergé",
+"copy of {1} on this node unknown to {2}: the two copies have diverged"
+],
+[
+"haute disponibilité : état avant coupure non relevé : (.+)",
+"high availability: state before the interruption not read: {1}"
+],
+[
+"haute disponibilité : preuve de maintenance non écrite : (.+)",
+"high availability: maintenance proof not written: {1}"
+],
+[
+"haute disponibilité : preuve de maintenance non finie : (.+)",
+"high availability: maintenance proof not finished: {1}"
+],
+[
+"haute disponibilité : ancienne clé du cluster effacée de ce nœud \\(renouvellement (.+)\\)",
+"high availability: old cluster key erased from this node (renewal {1})"
+],
+[
+"témoin du cluster (.+) : renouvellement de la clé (.+) : (.+)",
+"witness of cluster {1}: key renewal {2}: {3}"
+],
+[
+"témoin du cluster (.+) : code de renouvellement (.+) saisi par (.+)",
+"witness of cluster {1}: renewal code {2} entered by {3}"
+],
+[
+"haute disponibilité : nouvelle clé du cluster acceptée \\(renouvellement (.+), lancé depuis (.+)\\)",
+"high availability: new cluster key accepted (renewal {1}, started from {2})"
+],
+[
+"haute disponibilité : nouvelle clé du cluster en service sur ce nœud \\(renouvellement (.+)\\)",
+"high availability: new cluster key in service on this node (renewal {1})"
+],
+[
+"haute disponibilité : renouvellement de la clé (.+) annulé, clé en service inchangée",
+"high availability: key renewal {1} cancelled, key in service unchanged"
+],
+[
+"haute disponibilité : clé et membres du cluster non vérifiés : (.+)",
+"high availability: cluster key and members not checked: {1}"
+],
+[
+"haute disponibilité : copie de (.+) non enregistrée sur le disque système : (.+)",
+"high availability: copy of {1} not saved on the system disk: {2}"
+],
+[
+"cluster non modifié : la copie gardée sur le disque système ne s'écrit pas \\((.+)\\)\\. Vérifier le disque système, puis recommencer",
+"cluster not modified: the copy kept on the system disk cannot be written ({1}). Check the system disk, then try again"
+],
+[
+"jonction au domaine reçue : (.+) invalide",
+"domain join received: invalid {1}"
+],
+[
+"(.+) est déjà utilisé",
+"{1} is already in use"
+],
+[
+"tâche (.+) absente de l'état appliqué",
+"task {1} missing from the applied state"
+],
+[
+"RAID (.+) : assistant de disques en cours, suppression refusée",
+"RAID {1}: disk assistant in progress, deletion refused"
+],
+[
+"pool (.+) : assistant de disques en cours, suppression refusée",
+"pool {1}: disk assistant in progress, deletion refused"
+],
+[
+"RAID (.+) inconnu \\(absent de l'état appliqué\\)",
+"unknown RAID {1} (missing from the applied state)"
+],
+[
+"RAID (.+) : aucune redondance, un disque ne se remplace pas sans perdre les données \\(copier les données ailleurs\\)",
+"RAID {1}: no redundancy, a disk cannot be replaced without losing the data (copy the data elsewhere)"
+],
+[
+"pool (.+) inconnu \\(absent de l'état appliqué\\)",
+"unknown pool {1} (missing from the applied state)"
+],
+[
+"pool (.+) absent \\(non importé\\)",
+"pool {1} missing (not imported)"
+],
+[
+"(.+) n'est pas un disque de données de (.+)",
+"{1} is not a data disk of {2}"
+],
+[
+"(.+) trop petit \\((.+) Mio < (.+) Mio utilisés par membre\\)",
+"{1} too small ({2} MiB < {3} MiB used per member)"
+],
+[
+"(.+) plus petit que (.+)",
+"{1} smaller than {2}"
+],
+[
+"agrandissement : (.+) \\((.+) Gio\\) n'est pas plus gros que (.+)",
+"growth: {1} ({2} GiB) is not larger than {3}"
+],
+[
+"un assistant est déjà en cours sur (.+)",
+"an assistant is already in progress on {1}"
+],
+[
+"RAID (.+) : (.+) en cours, attendre la fin",
+"RAID {1}: {2} in progress, wait for it to finish"
+],
+[
+"agrandissement : tous les disques de données doivent être remplacés \\(la place n'apparaît qu'après le dernier\\) ; manquants : (.+)",
+"growth: all the data disks must be replaced (the space only appears after the last one); missing: {1}"
+],
+[
+"RAID (.+) disparu",
+"RAID {1} has disappeared"
+],
+[
+"tâche (.+) déjà en cours",
+"task {1} already in progress"
+],
+[
+"RAID (.+) : (.+) en cours \\((.+) %\\)",
+"RAID {1}: {2} in progress ({3}%)"
+],
+[
+"pool (.+) : (.+) erreur\\(s\\) de lecture / écriture / somme de contrôle, (.+) erreur\\(s\\) de données",
+"pool {1}: {2} read / write / checksum error(s), {3} data error(s)"
+],
+[
+"tâche (.+) \\((.+) (.+)\\) : (.+)",
+"task {1} ({2} {3}): {4}"
+],
+[
+"assistant (.+) (.+) en échec : (.+)",
+"assistant {1} {2} failed: {3}"
+],
+[
+"volume (.+) : volume LVM épais du groupe posé sur (.+) attendu",
+"volume {1}: thick LVM volume of the group placed on {2} expected"
+],
+[
+"(.+) n'est plus dans le RAID",
+"{1} is no longer in the RAID"
+],
+[
+"vérification interrompue \\((.+)\\)",
+"check interrupted ({1})"
+],
+[
+"scrub terminé : (.+) erreur\\(s\\), pool (.+)",
+"scrub finished: {1} error(s), pool {2}"
+],
+[
+"volume (.+) : pool VDO plein à (.+) % \\(agrandir le pool VDO\\)",
+"volume {1}: VDO pool {2}% full (grow the VDO pool)"
+],
+[
+"RAID (.+) dégradé : vérification impossible \\(remplacer le disque d'abord\\)",
+"RAID {1} degraded: check not possible (replace the disk first)"
+],
+[
+"RAID (.+) : (.+) déjà en cours",
+"RAID {1}: {2} already in progress"
+],
+[
+"test SMART refusé par (.+)",
+"SMART test refused by {1}"
+],
+[
+"test long lancé sur (.+) disque\\(s\\)",
+"long test started on {1} disk(s)"
+],
+[
+"(.+) secteur\\(s\\) différent\\(s\\) entre les copies \\(mismatch_cnt\\)",
+"{1} sector(s) differ between the copies (mismatch_cnt)"
+],
+[
+"réseau : configuration du fichier appliquée directement par (.+)",
+"network: file configuration applied directly by {1}"
+],
+[
+"réseau : pas de bail DHCP repris sur (.+) après (.+) s",
+"network: no DHCP lease taken again on {1} after {2} s"
+],
+[
+"pare-feu des instances NFS : (.+)",
+"firewall of the NFS instances: {1}"
+],
+[
+"réseau : (.+) a reçu une autre adresse DHCP \\((.+) → (.+)\\)",
+"network: {1} received another DHCP address ({2} → {3})"
+],
+[
+"démarrage : état appliqué illisible : (.+)",
+"startup: applied state unreadable: {1}"
+],
+[
+"démarrage : (.+) non contrôlés : (.+)",
+"startup: {1} not checked: {2}"
+],
+[
+"(.+) : lien symbolique refusé",
+"{1}: symbolic link refused"
+],
+[
+"(.+) : caractère de contrôle refusé dans (.+)",
+"{1}: control character refused in {2}"
+],
+[
+"(.+) : « \\.\\. » refusé",
+"{1}: “..” refused"
+],
+[
+"(.+) : lien symbolique ou fichier refusé \\(le moteur ne suit aucun lien posé dans un volume\\)",
+"{1}: symbolic link or file refused (the engine follows no link placed in a volume)"
+],
+[
+"(.+) : dossier absent",
+"{1}: folder missing"
+],
+[
+"un redémarrage de (.+) est déjà demandé ou pas encore terminé",
+"a restart of {1} is already requested or not finished yet"
+],
+[
+"(.+) ne répond pas : pas d'accord",
+"{1} does not answer: no agreement"
+],
+[
+"(.+) a une version de kstore qui ne sait pas donner son accord : redémarrage automatique suspendu tant que tous les nœuds n'ont pas une version qui le sait",
+"{1} has a kstore version that cannot give its agreement: automatic restart suspended until all nodes have a version that can"
+],
+[
+"(.+) refuse : (.+)",
+"{1} refuses: {2}"
+],
+[
+"haute disponibilité : redémarrage de (.+) \\((.+)\\) accordé par (.+)",
+"high availability: restart of {1} ({2}) granted by {3}"
+],
+[
+"réplication à jour des deux côtés, accord de (.+)",
+"replication up to date on both sides, agreement of {1}"
+],
+[
+"haute disponibilité : redémarrage de (.+) abandonné, accord rendu",
+"high availability: restart of {1} abandoned, agreement returned"
+],
+[
+"réplication non à jour \\((.+) (.+) (.+)/(.+)\\)",
+"replication not up to date ({1} {2} {3}/{4})"
+],
+[
+"(.+) : réessayer quand il est de retour",
+"{1}: try again when it is back"
+],
+[
+"haute disponibilité : accord de redémarrage de (.+) expiré",
+"high availability: restart agreement of {1} expired"
+],
+[
+"haute disponibilité : accord de redémarrage pas rendu à (.+) : (.+)",
+"high availability: restart agreement not returned to {1}: {2}"
+],
+[
+"haute disponibilité : accord donné au redémarrage de (.+)",
+"high availability: agreement given to the restart of {1}"
+],
+[
+"haute disponibilité : accord de redémarrage de (.+) levé, il ne le tient plus",
+"high availability: restart agreement of {1} lifted, it no longer holds it"
+],
+[
+"réplication : cible (.+) appairée \\((.+), (.+):(.+)\\)",
+"replication: target {1} paired ({2}, {3}:{4})"
+],
+[
+"réplication : source (.+) \\((.+)\\) appairée",
+"replication: source {1} ({2}) paired"
+],
+[
+"cible (.+) inconnue",
+"unknown target {1}"
+],
+[
+"cible (.+) utilisée par : (.+) \\(retirer d'abord ces réplications\\)",
+"target {1} used by: {2} (remove these replications first)"
+],
+[
+"cible (.+) : (.+)",
+"target {1}: {2}"
+],
+[
+"cible (.+) : code (.+)",
+"target {1}: code {2}"
+],
+[
+"(.+) arrêté : appliquer d'abord la configuration de réception",
+"{1} stopped: apply the reception configuration first"
+],
+[
+"source (.+) inconnue",
+"unknown source {1}"
+],
+[
+"(.+) ne démarre pas",
+"{1} does not start"
+],
+[
+"réplication (.+) absente de l'état appliqué",
+"replication {1} missing from the applied state"
+],
+[
+"cible (.+) non appairée",
+"target {1} not paired"
+],
+[
+"transfert interrompu \\(envoi (.+), réception (.+)\\) : (.+)",
+"transfer interrupted (send {1}, receive {2}): {3}"
+],
+[
+"envoi incrémental (.+) → (.+)",
+"incremental send {1} → {2}"
+],
+[
+"envoi complet de (.+) \\(aucun snapshot commun avec la copie distante : elle est mise de côté\\)",
+"full send of {1} (no snapshot in common with the remote copy: it is set aside)"
+],
+[
+"envoi complet de (.+)",
+"full send of {1}"
+],
+[
+"rsync (.+) → (.+) \\(version précédente (.+)\\)",
+"rsync {1} → {2} (previous version {3})"
+],
+[
+"rsync (.+) → (.+) \\(première copie\\)",
+"rsync {1} → {2} (first copy)"
+],
+[
+"réplication (.+) : version (.+) envoyée \\((.+) octets en (.+) s\\)",
+"replication {1}: version {2} sent ({3} bytes in {4} s)"
+],
+[
+"kstore : restauration (.+)",
+"kstore: restore {1}"
+],
+[
+"version (.+) absente de la cible",
+"version {1} missing from the target"
+],
+[
+"restauration (.+) : (.+) → (.+)",
+"restore {1}: {2} → {3}"
+],
+[
+"restauration (.+) terminée : (.+) octets",
+"restore {1} finished: {2} bytes"
+],
+[
+"réplication : cible (.+) invalide",
+"replication: invalid target {1}"
+],
+[
+"argument distant refusé : (.+)",
+"remote argument refused: {1}"
+],
+[
+"unité (.+) absente \\(paquet kstore incomplet\\)",
+"unit {1} missing (incomplete kstore package)"
+],
+[
+"port (.+), compte (.+)",
+"port {1}, account {2}"
+],
+[
+"copies ZFS montées en lecture seule sous (.+)",
+"ZFS copies mounted read-only under {1}"
+],
+[
+"réplication (.+) : cible (.+) non appairée sur ce kstore",
+"replication {1}: target {2} not paired on this kstore"
+],
+[
+"Réplication (.+)",
+"Replication {1}"
+],
+[
+"Retrait de la réplication (.+)",
+"Remove replication {1}"
+],
+[
+"réplication (.+) : volume servi par l'autre nœud, rien à faire ici",
+"replication {1}: volume served by the other node, nothing to do here"
+],
+[
+"réplication : clé (.+) reçue invalide",
+"replication: received key {1} invalid"
+],
+[
+"snapshot (.+) non supprimé : (.+)",
+"snapshot {1} not deleted: {2}"
+],
+[
+"réplication (.+) : échec : (.+)",
+"replication {1}: failed: {2}"
+],
+[
+"réplication : fichier (.+) reçu illisible",
+"replication: received file {1} unreadable"
+],
+[
+"(.+) → (.+) · (.+) · garder (.+) · suspendue",
+"{1} → {2} · {3} · keep {4} · suspended"
+],
+[
+"utilisateur système (.+) absent \\(paquet kstore incomplet\\)",
+"system user {1} missing (incomplete kstore package)"
+],
+[
+"clé S3 (.+) \\((.+)\\) : secret absent de ce kstore — recréer la clé",
+"S3 key {1} ({2}): secret missing from this kstore — create the key again"
+],
+[
+"(.+) ne démarre pas : (.+)",
+"{1} does not start: {2}"
+],
+[
+"(.+) reportée : (.+) \\(relancée à la fin de la bascule ou de l'opération en cours\\)",
+"{1} postponed: {2} (started again when the failover or the current operation ends)"
+],
+[
+"(.+) déjà en cours",
+"{1} already in progress"
+],
+[
+"alerte réservée au moteur : (.+)",
+"alert reserved for the engine: {1}"
+],
+[
+"accès scellés : (.+)",
+"sealed accesses: {1}"
+],
+[
+"configuration refusée par le schéma : (.+)",
+"configuration refused by the schema: {1}"
+],
+[
+"fermé par (.+)",
+"closed by {1}"
+],
+[
+"jonction au domaine : (.+) invalide \\((.+)\\)",
+"domain join: invalid {1} ({2})"
+],
+[
+"corbeille (.+) : (.+) fichier\\(s\\) de plus de (.+) j purgé\\(s\\) \\((.+) octets\\)",
+"recycle bin {1}: {2} file(s) older than {3} d purged ({4} bytes)"
+],
+[
+"corbeille (.+) : purge interrompue \\(bascule de la haute disponibilité\\), reprise au prochain passage",
+"recycle bin {1}: purge interrupted (high availability failover), resumed on the next run"
+],
+[
+"ACL de (.+) non remise : (.+)",
+"ACL of {1} not restored: {2}"
+],
+[
+"RAID (.+) sur (.+) disques \\+ (.+) de secours",
+"RAID {1} on {2} disks + {3} spare"
+],
+[
+"(.+) sur (.+) disques(.+)",
+"{1} on {2} disks{3}"
+],
+[
+"Propriétés ZFS de (.+)",
+"ZFS properties of {1}"
+],
+[
+"Montage de (.+) \\(VDO\\) mis à jour",
+"Mount of {1} (VDO) updated"
+],
+[
+"RAID (.+) : ajout de disque de données non pris en charge \\(RAID (.+)\\)",
+"RAID {1}: adding a data disk is not supported (RAID {2})"
+],
+[
+"volume (.+) : changer de disque de cache = retirer le cache puis en ajouter un",
+"volume {1}: to change the cache disk, remove the cache then add one"
+],
+[
+"JBOD (.+) : un disque ne se retire pas \\(ses fichiers seraient perdus\\) : (.+)",
+"JBOD {1}: a disk cannot be removed (its files would be lost): {2}"
+],
+[
+"JBOD (.+) agrandi",
+"JBOD {1} grown"
+],
+[
+"VDO (.+) Gio logiques sur (.+) Gio \\(compression non, déduplication oui\\)",
+"VDO {1} GiB logical on {2} GiB (compression no, deduplication yes)"
+],
+[
+"VDO (.+) Gio logiques sur (.+) Gio \\(compression non, déduplication non\\)",
+"VDO {1} GiB logical on {2} GiB (compression no, deduplication no)"
+],
+[
+"VDO (.+) Gio logiques sur (.+) Gio \\(compression LZ4, déduplication oui\\)",
+"VDO {1} GiB logical on {2} GiB (LZ4 compression, deduplication yes)"
+],
+[
+"VDO (.+) Gio logiques sur (.+) Gio \\(compression LZ4, déduplication non\\)",
+"VDO {1} GiB logical on {2} GiB (LZ4 compression, deduplication no)"
+],
+[
+"volume (.+) : conversion vers VDO impossible \\(créer un nouveau volume et copier les données\\)",
+"volume {1}: cannot be converted to VDO (create a new volume and copy the data)"
+],
+[
+"volume (.+) : conversion depuis VDO impossible \\(créer un nouveau volume et copier les données\\)",
+"volume {1}: cannot be converted from VDO (create a new volume and copy the data)"
+],
+[
+"RAID (.+) : changer un disque passe par l'assistant « Remplacer un disque »",
+"RAID {1}: a disk is changed with the “Replace a disk” assistant"
+],
+[
+"RAID (.+) : disque de secours",
+"RAID {1}: spare disk"
+],
+[
+"RAID (.+) : retrait du disque de secours",
+"RAID {1}: spare disk removed"
+],
+[
+"Pool VDO de (.+) agrandi",
+"VDO pool of {1} grown"
+],
+[
+"volume (.+) : réduction du pool VDO impossible",
+"volume {1}: the VDO pool cannot be shrunk"
+],
+[
+"Retrait du cache SSD de (.+)",
+"Remove the SSD cache of {1}"
+],
+[
+"(.+) \\((.+) disques\\)",
+"{1} ({2} disks)"
+],
+[
+"(.+) sur chaque disque",
+"{1} on each disk"
+],
+[
+"JBOD mergerfs de (.+) disques",
+"mergerfs JBOD of {1} disks"
+],
+[
+"volume (.+) occupé : remontage avec uquota impossible, quotas utilisateur actifs au prochain redémarrage",
+"volume {1} busy: cannot remount with uquota, user quotas active at the next restart"
+],
+[
+"Quota de (.+) sur (.+)",
+"Quota of {1} on {2}"
+],
+[
+"Tâche (.+)",
+"Task {1}"
+],
+[
+"Retrait de la minuterie (.+)",
+"Remove timer {1}"
+],
+[
+"(.+) disques",
+"{1} disks"
+],
+[
+"Retrait du quota de (.+) sur (.+)",
+"Remove the quota of {1} on {2}"
+],
+[
+"compression (.+), déduplication (.+)",
+"compression {1}, deduplication {2}"
+],
+[
+"système immuable : compte console (.+) verrouillé hors mode maintenance",
+"immutable system: console account {1} locked outside maintenance mode"
+],
+[
+"accès SSH de maintenance ouvert : mot de passe de (.+) inchangé",
+"maintenance SSH access open: password of {1} unchanged"
+],
+[
+"compte console (.+) absent : mot de passe console inchangé",
+"console account {1} missing: console password unchanged"
+],
+[
+"compte console (.+) : même mot de passe que le compte administrateur",
+"console account {1}: same password as the administrator account"
+],
+[
+"paquet illisible : (.+)",
+"unreadable package: {1}"
+],
+[
+"sauvegarde de plus de (.+) jours : confirmer explicitement la reprise d'accès anciens",
+"backup older than {1} days: explicitly confirm taking over old accesses"
+],
+[
+"trop de fichiers de sauvegarde en attente \\((.+)\\) : ils sont effacés d'eux-mêmes 24 h après leur dépôt",
+"too many backup files waiting ({1}): they are erased automatically 24 h after they were uploaded"
+],
+[
+"sauvegarde d'une autre application \\((.+)\\) : kstore attendu",
+"backup of another application ({1}): kstore expected"
+],
+[
+"jeton (.+)",
+"token {1}"
+],
+[
+"compte (.+) créé : double authentification à enregistrer à la première connexion \\(QR code\\)",
+"account {1} created: two-factor authentication to set up at first sign-in (QR code)"
+],
+[
+"(.+) secret\\(s\\) enregistré\\(s\\)",
+"{1} secret(s) saved"
+],
+[
+"(.+) unité\\(s\\) appliquée\\(s\\)",
+"{1} unit(s) applied"
+],
+[
+"(.+) mot\\(s\\) de passe SMB ; non posés \\(utilisateur absent\\) : (.+)",
+"{1} SMB password(s); not set (user missing): {2}"
+],
+[
+"(.+) mot\\(s\\) de passe SMB",
+"{1} SMB password(s)"
+],
+[
+"joint à (.+)",
+"joined to {1}"
+],
+[
+"compte (.+) créé avec son TOTP",
+"account {1} created with its TOTP"
+],
+[
+"mot de passe du compte (.+) remplacé \\(double authentification inchangée\\)",
+"password of account {1} replaced (two-factor authentication unchanged)"
+],
+[
+"OIDC activé \\((.+)\\)",
+"OIDC enabled ({1})"
+],
+[
+"OIDC désactivé \\((.+)\\)",
+"OIDC disabled ({1})"
+],
+[
+"le plan efface des données \\((.+)\\) : options\\.wipe_disks: true requis au premier démarrage",
+"the plan erases data ({1}): options.wipe_disks: true required at first start"
+],
+[
+"plan défait : (.+)",
+"plan undone: {1}"
+],
+[
+"déjà joint à (.+)",
+"already joined to {1}"
+],
+[
+"Agrégat : membre (.+) \\((.+)\\) injoignable depuis (.+) — (.+)",
+"Aggregate: member {1} ({2}) unreachable since {3} — {4}"
+],
+[
+"appairage impossible : (.+)",
+"pairing not possible: {1}"
+],
+[
+"(.+) clé\\(s\\), mot de passe sudo verrouillé",
+"{1} key(s), sudo password locked"
+],
+[
+"assistant \\((.+)\\)",
+"assistant ({1})"
+],
+[
+"(.+) sur (.+)",
+"{1} on {2}"
+],
+[
+"(.+) — (.+) en maintenance, données servies par (.+)",
+"{1} — {2} in maintenance, data served by {3}"
+],
+[
+"confirmation : saisir le nom du nœud visé \\((.+)\\)",
+"confirmation: enter the name of the targeted node ({1})"
+],
+[
+"confirmation : saisir le nom du nœud \\((.+)\\)",
+"confirmation: enter the node name ({1})"
+],
+[
+"(.+) : certificat différent de celui du jeton \\(empreinte\\)",
+"{1}: certificate different from the one in the token (fingerprint)"
+],
+[
+"kstore (.+) est publié sans paquet \\.deb \\(ISO, OVA et image seulement\\) : installer le système immuable",
+"kstore {1} is published without a .deb package (ISO, OVA and image only): install the immutable system"
+],
+[
+"(.+) : date et heure ISO 8601 attendues",
+"{1}: ISO 8601 date and time expected"
+],
+[
+"(.+) fichiers au plus",
+"{1} files at most"
+],
+[
+"fichier inattendu : (.+)",
+"unexpected file: {1}"
+],
+[
+"(.+) : plus de (.+) Gio",
+"{1}: more than {2} GiB"
+],
+[
+"état modifié depuis la révision (.+) \\(révision courante (.+)\\) : relire",
+"state changed since revision {1} (current revision {2}): read it again"
+],
+[
+"vSphere : nouveau datastore (.+)",
+"vSphere: new datastore {1}"
+],
+[
+"vSphere : agrandissement de (.+) à (.+) Gio",
+"vSphere: {1} grown to {2} GiB"
+],
+[
+"vSphere : accès de (.+)",
+"vSphere: accesses of {1}"
+],
+[
+"confirmation : corps \\{\"confirmer\": \"(.+)\"\\} requis",
+"confirmation: body {\"confirmer\": \"{1}\"} required"
+],
+[
+"vSphere : suppression du datastore (.+)",
+"vSphere: datastore {1} deleted"
+],
+[
+"snapshot (.+) inconnu pour le datastore (.+)",
+"unknown snapshot {1} for datastore {2}"
+],
+[
+"vSphere : restauration de (.+) \\(accès retirés\\)",
+"vSphere: restore of {1} (accesses removed)"
+],
+[
+"vSphere : restauration de (.+) \\(accès rendus\\)",
+"vSphere: restore of {1} (accesses returned)"
+],
+[
+"vSphere : restauration de (.+) depuis (.+)",
+"vSphere: restore of {1} from {2}"
+],
+[
+"datastore (.+) inconnu",
+"unknown datastore {1}"
+],
+[
+"volume restauré depuis (.+)",
+"volume restored from {1}"
+],
+[
+"restauration impossible \\((.+)\\) ; accès rendus, données inchangées",
+"restore not possible ({1}); accesses returned, data unchanged"
+],
+[
+"Témoin : clé absente de la sauvegarde pour (.+) ; redéclarer ce témoin avec le jeton d'appairage de chaque cluster\\.",
+"Witness: key missing from the backup for {1}; declare this witness again with the pairing token of each cluster."
+],
+[
+"version illisible : (.+)",
+"unreadable version: {1}"
+],
+[
+"sauvegarde d'une autre application \\((.+)\\) : (.+) attendu",
+"backup of another application ({1}): {2} expected"
+],
+[
+"sauvegarde de (.+) (.+), plus récente que la version installée \\((.+)\\) : mettre (.+) à jour avant de restaurer",
+"backup of {1} {2}, newer than the installed version ({3}): update {4} before restoring"
+],
+[
+"phrase de passe : (.+) caractères minimum",
+"passphrase: {1} characters minimum"
+],
+[
+"configuration du témoin illisible \\(/(.+) : (.+)\\) : sauvegarde refusée, les clés des clusters ne pourraient pas en être retirées",
+"unreadable witness configuration (/{1}: {2}): backup refused, the cluster keys could not be removed from it"
+],
+[
+"archive de sauvegarde mal formée \\((.+)\\)",
+"malformed backup archive ({1})"
+],
+[
+"élément hors du périmètre de kstore : (.+)",
+"item outside the scope of kstore: {1}"
+],
+[
+"chemin refusé \\(sous un lien\\) : (.+)",
+"path refused (under a link): {1}"
+],
+[
+"type d'élément refusé : (.+)",
+"item type refused: {1}"
+],
+[
+"élément manquant : (.+)",
+"missing item: {1}"
+],
+[
+"catégorie illisible : (.+)",
+"unreadable category: {1}"
+],
+[
+"base SQLite illisible ou endommagée : (.+)",
+"SQLite database unreadable or damaged: {1}"
+],
+[
+"base de la sauvegarde refusée : « (.+) » est une table virtuelle",
+"database of the backup refused: “{1}” is a virtual table"
+],
+[
+"base de la sauvegarde refusée : colonne cachée ou générée dans « (.+) »",
+"database of the backup refused: hidden or generated column in “{1}”"
+],
+[
+"réglage Keycloak de la sauvegarde : (.+) refusé",
+"Keycloak setting of the backup: {1} refused"
+],
+[
+"réglage Keycloak de la sauvegarde : groupes du rôle (.+) refusés",
+"Keycloak setting of the backup: groups of role {1} refused"
+],
+[
+"(.+) : ce n'est pas un fichier ordinaire",
+"{1}: it is not a regular file"
+],
+[
+"base de la sauvegarde illisible \\((.+)\\)",
+"unreadable database in the backup ({1})"
+],
+[
+"droits refusés \\(setuid, setgid ou sticky\\) : (.+)",
+"permissions refused (setuid, setgid or sticky): {1}"
+],
+[
+"lien refusé : (.+) → (.+)",
+"link refused: {1} → {2}"
+],
+[
+"compte (.+) illisible",
+"account {1} unreadable"
+],
+[
+"droits illisibles : (.+)",
+"unreadable permissions: {1}"
+],
+[
+"compte (.+) : (.+) illisible",
+"account {1}: {2} unreadable"
+],
+[
+"(.+) : contenu inattendu",
+"{1}: unexpected content"
+],
+[
+"renouvellement de la clé du cluster lancé par (.+) \\((.+)\\)",
+"cluster key renewal started by {1} ({2})"
+],
+[
+"renouvellement de la clé (.+) : code saisi sur ce nœud par (.+)",
+"key renewal {1}: code entered on this node by {2}"
+],
+[
+"renouvellement de la clé repris sans (.+) par (.+)",
+"key renewal resumed without {1} by {2}"
+],
+[
+"renouvellement de la clé du cluster : (.+) \\((.+)\\)",
+"cluster key renewal: {1} ({2})"
+],
+[
+"renouvellement de la clé du cluster : (.+)",
+"cluster key renewal: {1}"
+],
+[
+"repris sans (.+)",
+"resumed without {1}"
+],
+[
+"alerte du renouvellement de la clé : (.+)",
+"key renewal alert: {1}"
+],
+[
+"renouvellement de la clé terminé sur (.+) : ce nœud termine à son tour",
+"key renewal finished on {1}: this node finishes in turn"
+],
+[
+"renouvellement de la clé annulé sur (.+) : nouvelle clé retirée ici",
+"key renewal cancelled on {1}: new key removed here"
+],
+[
+"le renouvellement est déjà fini sur (.+) : il se termine ici de lui-même",
+"the renewal is already finished on {1}: it ends here by itself"
+],
+[
+"la nouvelle clé est déjà en service sur (.+) : le renouvellement ne s'annule plus, il se termine",
+"the new key is already in service on {1}: the renewal can no longer be cancelled, it will finish"
+],
+[
+"renouvellement de la clé : étape (.+) (.+) : (.+)",
+"key renewal: step {1} {2}: {3}"
+],
+[
+"renouvellement de la clé : étape (.+)",
+"key renewal: step {1}"
+],
+[
+"(.+)\\.(.+) absent du schéma",
+"{1}.{2} missing from the schema"
+],
+[
+"clé en double : (.+)",
+"duplicate key: {1}"
+],
+[
+"disque (.+) : /dev/disk/by-id/…, /dev/sdX, /dev/vdX ou /dev/nvmeXnY attendu",
+"disk {1}: /dev/disk/by-id/…, /dev/sdX, /dev/vdX or /dev/nvmeXnY expected"
+],
+[
+"passerelle (.+) hors du réseau (.+)",
+"gateway {1} outside network {2}"
+],
+[
+"VLAN (.+) : interface parente (.+) non déclarée",
+"VLAN {1}: parent interface {2} not declared"
+],
+[
+"HA \\(creer\\) : champs requis : (.+)",
+"HA (creer): required fields: {1}"
+],
+[
+"référence CHAP (.+) invalide",
+"invalid CHAP reference {1}"
+],
+[
+"secret CHAP (.+) : 12 à 16 caractères imprimables",
+"CHAP secret {1}: 12 to 16 printable characters"
+],
+[
+"utilisateur (.+) invalide",
+"invalid user {1}"
+],
+[
+"mot de passe de (.+) : 8 caractères minimum",
+"password of {1}: 8 characters minimum"
+],
+[
+"clé en double : (.+) \\(ligne (.+)\\)",
+"duplicate key: {1} (line {2})"
+],
+[
+"adresse (.+) invalide",
+"invalid address {1}"
+],
+[
+"source (.+) : réseau CIDR attendu",
+"source {1}: CIDR network expected"
+],
+[
+"nom de dossier de corbeille invalide : (.+)",
+"invalid recycle bin folder name: {1}"
+],
+[
+"(.+) : pas un dossier",
+"{1}: not a folder"
+],
+[
+"chemin relatif : (.+)",
+"relative path: {1}"
+],
+[
+"(.+) ; réplication coupée \\((.+)\\) : (.+) répond par le management, chaque nœud continue de servir ses données ; la copie de l'autre nœud est en retard",
+"{1}; replication cut ({2}): {3} answers over the management network, each node keeps serving its data; the other node's copy is behind"
+],
+[
+"mise à jour du cluster : (.+)",
+"cluster update: {1}"
+],
+[
+"mise à jour du cluster : (.+) : (.+) — (.+)",
+"cluster update: {1}: {2} — {3}"
+],
+[
+"mise à jour du cluster : (.+) : (.+)",
+"cluster update: {1}: {2}"
+],
+[
+"Mise à jour du cluster (.+) commencée",
+"Cluster update {1} started"
+],
+[
+"(.+) → (.+) ; ordre : (.+)",
+"{1} → {2}; order: {3}"
+],
+[
+"mise à jour du cluster : plan (.+) repris de (.+) après le redémarrage \\((.+)\\)",
+"cluster update: plan {1} taken over from {2} after the restart ({3})"
+],
+[
+"(.+) mis à jour en (.+) \\((.+) min\\)",
+"{1} updated to {2} ({3} min)"
+],
+[
+"Mise à jour du cluster (.+) : (.+) en (.+)",
+"Cluster update {1}: {2} on {3}"
+],
+[
+"(.+) : (.+) → (.+), de retour en service, réplication à jour\\.",
+"{1}: {2} → {3}, back in service, replication up to date."
+],
+[
+"(.+) \\(copie locale faite ; destination : (.+)\\)",
+"{1} (local copy made; destination: {2})"
+],
+[
+"bascule contrôlée : (.+) ; réplication et lien HA coupés",
+"controlled failover: {1}; replication and HA link cut"
+],
+[
+"(.+) depuis (.+)",
+"{1} from {2}"
+],
+[
+"(.+) depuis GitHub",
+"{1} from GitHub"
+],
+[
+"(.+) écrite, vérifiée \\(signature, empreintes\\)",
+"{1} written, verified (signature, fingerprints)"
+],
+[
+"démarrage sur (.+) \\(retour automatique si elle échoue\\)",
+"starting on {1} (automatic return if it fails)"
+],
+[
+"démarrage d'essai pas encore confirmé; services en échec : (.+)",
+"trial startup not confirmed yet; failed services: {1}"
+],
+[
+"démarrage d'essai pas encore confirméservices en échec : (.+)",
+"trial startup not confirmed yet; failed services: {1}"
+],
+[
+"; services en échec : (.+)",
+"; failed services: {1}"
+],
+[
+"services en échec : (.+)",
+"failed services: {1}"
+],
+[
+"version (.+), démarrage confirmé, services en marche",
+"version {1}, startup confirmed, services running"
+],
+[
+"(.+) client\\(s\\) connecté\\(s\\) avant",
+"{1} client(s) connected before"
+],
+[
+"(.+) client\\(s\\) de nouveau connecté\\(s\\)",
+"{1} client(s) connected again"
+],
+[
+"chemins ESXi complets \\((.+)\\)",
+"ESXi paths complete ({1})"
+],
+[
+"chemins ESXi complets selon le plugin vCenter : (.+)",
+"ESXi paths complete according to the vCenter plugin: {1}"
+],
+[
+"chemins ESXi incomplets selon le plugin vCenter : (.+)",
+"ESXi paths incomplete according to the vCenter plugin: {1}"
+],
+[
+"(.+) entrée de (.+) demandé par (.+) depuis (.+)",
+"{1} entry of {2} requested by {3} from {4}"
+],
+[
+"(.+) sortie de (.+) demandé par (.+) depuis (.+)",
+"{1} exit of {2} requested by {3} from {4}"
+],
+[
+"(.+) de (.+) demandé par (.+) depuis (.+)",
+"{1} of {2} requested by {3} from {4}"
+],
+[
+"(.+) de (.+) \\(en maintenance\\) demandé par (.+) depuis (.+) ; les données restent servies par (.+)",
+"{1} of {2} (in maintenance) requested by {3} from {4}; the data stays served by {5}"
+],
+[
+"mise à jour du cluster : plan non recopié sur (.+) : (.+)",
+"cluster update: plan not copied to {1}: {2}"
+],
+[
+"mise à jour du cluster : plan non recopié sur (.+) : injoignable",
+"cluster update: plan not copied to {1}: unreachable"
+],
+[
+"mise à jour du cluster : essai à blanc par (.+) : tous les contrôles passent",
+"cluster update: dry run by {1}: all checks pass"
+],
+[
+"mise à jour du cluster : essai à blanc par (.+) : refusé \\((.+)\\)",
+"cluster update: dry run by {1}: refused ({2})"
+],
+[
+"contrôles préalables en échec : (.+)",
+"preliminary checks failed: {1}"
+],
+[
+"terminée : tous les nœuds en (.+)",
+"finished: all nodes on {1}"
+],
+[
+"Mise à jour du cluster (.+) terminée",
+"Cluster update {1} finished"
+],
+[
+"Tous les nœuds sont en (.+) : (.+)",
+"All nodes are on {1}: {2}"
+],
+[
+"arrêtée à la demande avant (.+)",
+"stopped on request before {1}"
+],
+[
+"fenêtre de maintenance terminée : (.+) reste à mettre à jour",
+"maintenance window over: {1} still to be updated"
+],
+[
+"main passée à (.+)",
+"handed over to {1}"
+],
+[
+"(.+) pas encore prévenu \\((.+)\\) : il relira le plan",
+"{1} not notified yet ({2}): it will read the plan again"
+],
+[
+"(.+) ; retour possible : (.+)",
+"{1}; possible return: {2}"
+],
+[
+"Mise à jour du cluster (.+) arrêtée",
+"Cluster update {1} stopped"
+],
+[
+"Mise à jour du cluster (.+) interrompue",
+"Cluster update {1} interrupted"
+],
+[
+"annulée par (.+) avant son début",
+"cancelled by {1} before it began"
+],
+[
+"arrêt demandé par (.+) : le nœud en cours finit son cycle, le suivant ne commence pas",
+"stop requested by {1}: the current node finishes its cycle, the next one does not start"
+],
+[
+"mise à jour du cluster (.+) acquittée par (.+)",
+"cluster update {1} acknowledged by {2}"
+],
+[
+"mise à jour du cluster : acquittement non recopié sur (.+)",
+"cluster update: acknowledgement not copied to {1}"
+],
+[
+"contrôles préalables en échec à l'ouverture de la fenêtre : (.+)",
+"preliminary checks failed when the window opened: {1}"
+],
+[
+"(.+) ne répond plus depuis (.+) min \\(étape « (.+) »\\) : nœud qui ne revient pas",
+"{1} has not answered for {2} min (step “{3}”): the node is not coming back"
+],
+[
+"resynchronisation de (.+) pas finie après (.+) h",
+"resynchronisation of {1} not finished after {2} h"
+],
+[
+"redémarré \\(démarrage (.+)…\\)",
+"restarted (startup {1}…)"
+],
+[
+"sauvegarde \\.kbak en échec : (.+)",
+".kbak backup failed: {1}"
+],
+[
+"mise à jour de l'image en échec : (.+)",
+"image update failed: {1}"
+],
+[
+"version (.+) absente des emplacements après l'écriture",
+"version {1} missing from the slots after writing"
+],
+[
+"(.+) injoignable par le canal HA \\(réplication et management\\)",
+"{1} unreachable over the HA channel (replication and management)"
+],
+[
+"mise en maintenance de (.+) demandée par (.+) depuis (.+)",
+"maintenance of {1} requested by {2} from {3}"
+],
+[
+"sortie de maintenance de (.+) demandée par (.+) depuis (.+)",
+"{1} leaving maintenance, requested by {2} from {3}"
+],
+[
+"image écrite sur (.+) \\(sert seul, sans redémarrage\\) demandée par (.+) depuis (.+)",
+"image written on {1} (serves alone, without restart) requested by {2} from {3}"
+],
+[
+"(.+) n'est pas en maintenance : action refusée \\(il sert peut-être des données\\)",
+"{1} is not in maintenance: action refused (it may be serving data)"
+],
+[
+"(.+) sert encore des données : action refusée",
+"{1} still serves data: action refused"
+],
+[
+"aucun autre nœud ne sert (.+)",
+"no other node serves {1}"
+],
+[
+"(.+) pas en maintenance : y mettre d'abord les autres nœuds",
+"{1} not in maintenance: put the other nodes in maintenance first"
+],
+[
+"reprise de (.+) incomplète ici après (.+) essais : (.+) rendue à (.+), qui a une copie à jour",
+"takeover of {1} incomplete here after {2} attempts: {3} returned to {4}, which has an up-to-date copy"
+],
+[
+"mise à jour du cluster : e-mail « (.+) » non préparé : (.+)",
+"cluster update: e-mail “{1}” not prepared: {2}"
+],
+[
+"mise à jour du cluster : alerte non posée : (.+)",
+"cluster update: alert not raised: {1}"
+],
+[
+"planifiée par (.+) : (.+) → (.+), (.+), fenêtre du (.+) au (.+)",
+"scheduled by {1}: {2} → {3}, {4}, window from {5} to {6}"
+],
+[
+"planifiée par (.+) : (.+) → (.+), (.+), fenêtre du (.+)",
+"scheduled by {1}: {2} → {3}, {4}, window from {5}"
+],
+[
+"lancée par (.+) : (.+) → (.+), (.+)",
+"started by {1}: {2} → {3}, {4}"
+],
+[
+"(.+) répond mais n'a plus le plan de la mise à jour \\(état perdu, étape « (.+) »\\) : vérifier (.+), puis Acquitter",
+"{1} answers but no longer has the update plan (state lost, step “{2}”): check {3}, then Acknowledge"
+],
+[
+"étape « (.+) » interrompue \\(démon kstore-ha redémarré\\) : vérifier ce nœud, puis relancer",
+"step “{1}” interrupted (kstore-ha daemon restarted): check this node, then start again"
+],
+[
+"mise à jour du cluster : plan du pair non repris : (.+)",
+"cluster update: peer plan not taken over: {1}"
+],
+[
+"écriture de l'image toujours en cours après (.+) min",
+"image still being written after {1} min"
+],
+[
+"le nœud a démarré (.+) au lieu de (.+) \\(retour automatique : la nouvelle version n'a pas démarré correctement\\)",
+"the node started {1} instead of {2} (automatic return: the new version did not start correctly)"
+],
+[
+"mauvaise version : (.+) au lieu de (.+)",
+"wrong version: {1} instead of {2}"
+],
+[
+"contrôle après (.+) min : (.+)",
+"check after {1} min: {2}"
+],
+[
+"resynchronisation pas finie : (.+)",
+"resynchronisation not finished: {1}"
+],
+[
+"clients de stockage pas reconnectés \\(chemins iSCSI / NVMe-TCP / NFS / SMB\\) : (.+) ; vérifier leurs chemins puis relancer la mise à jour du cluster",
+"storage clients not reconnected (iSCSI / NVMe-TCP / NFS / SMB paths): {1}; check their paths then start the cluster update again"
+],
+[
+"aucun verdict du plugin vCenter sur les chemins ESXi en (.+) min \\(plugin arrêté ou session vCenter perdue\\) : vérifier les chemins dans vSphere puis relancer la mise à jour du cluster",
+"no verdict from the vCenter plugin on the ESXi paths in {1} min (plugin stopped or vCenter session lost): check the paths in vSphere then start the cluster update again"
+],
+[
+"(.+) injoignable par le canal HA",
+"{1} unreachable over the HA channel"
+],
+[
+"(.+) ne sert pas seul : le mettre en maintenance d'abord",
+"{1} is not serving alone: put it in maintenance first"
+],
+[
+"(.+) n'a pas le système immuable : apt redémarre des services, maintenance d'abord",
+"{1} does not have the immutable system: apt restarts services, maintenance first"
+],
+[
+"(.+) en maintenance \\(réplication et lien HA coupés\\) : ce nœud reprend le service",
+"{1} in maintenance (replication and HA link cut): this node takes over the service"
+],
+[
+"étapes de maintenance : (.+)",
+"maintenance steps: {1}"
+],
+[
+"(.+) injoignable : maintenance impossible \\(personne ne servirait les données\\)",
+"{1} unreachable: maintenance not possible (nobody would serve the data)"
+],
+[
+"(.+) est déjà en maintenance : pour arrêter tout le cluster, « Arrêter le cluster » sur le dernier nœud en service",
+"{1} is already in maintenance: to stop the whole cluster, “Stop the cluster” on the last node in service"
+],
+[
+"reprise de (.+) incomplète \\(configuration non appliquée, adresse non posée\\) : essai (.+)",
+"takeover of {1} incomplete (configuration not applied, address not set): attempt {2}"
+],
+[
+"(.+) en maintenance \\(réplication et lien HA coupés\\) : ce nœud prend (.+)",
+"{1} in maintenance (replication and HA link cut): this node takes {2}"
+],
+[
+"annulée par (.+)",
+"cancelled by {1}"
+],
+[
+"une autre mise à jour \\((.+)\\) est en cours ici",
+"another update ({1}) is in progress here"
+],
+[
+"mise à jour du cluster : plan du pair refusé : (.+)",
+"cluster update: peer plan refused: {1}"
+],
+[
+"mise à jour du cluster : suivi : (.+)",
+"cluster update: tracking: {1}"
+],
+[
+"copie locale perdue \\(membre de l'agrégat\\) : bascule vers (.+)",
+"local copy lost (aggregate member): failover to {1}"
+],
+[
+"rattachement de la copie locale : (.+)",
+"attaching the local copy: {1}"
+],
+[
+"reprise de (.+) menée à bout après (.+) essai\\(s\\) : adresse posée",
+"takeover of {1} completed after {2} attempt(s): address set"
+],
+[
+"copie de (.+) sur (.+) pas à jour \\((.+)\\)",
+"copy of {1} on {2} not up to date ({3})"
+],
+[
+"pair pas prêt : rôle (.+), copie (.+)",
+"peer not ready: role {1}, copy {2}"
+],
+[
+"(.+) ne sert pas les données \\(rôle (.+)\\) : maintenance impossible",
+"{1} does not serve the data (role {2}): maintenance not possible"
+],
+[
+"(.+) (.+) \\(fin (.+)\\)",
+"{1} {2} (end {3})"
+],
+[
+"(.+) en maintenance \\(réplication et lien HA coupés\\), copie de (.+) la plus récente : ce nœud prend (.+)",
+"{1} in maintenance (replication and HA link cut), most recent copy of {2}: this node takes {3}"
+],
+[
+"(.+) libre, rendue par (.+) après des reprises en échec : ce nœud la prend",
+"{1} free, returned by {2} after failed takeovers: this node takes it"
+],
+[
+"bascule pour copie locale perdue : (.+)",
+"failover for lost local copy: {1}"
+],
+[
+"(.+) muet",
+"{1} silent"
+],
+[
+"it87 : chargement impossible \\((.+)\\)",
+"it87: cannot be loaded ({1})"
+],
+[
+"alerte grave : (.+)",
+"serious alert: {1}"
+],
+[
+"voyants : (.+)",
+"LEDs: {1}"
+],
+[
+"écran : (.+)",
+"screen: {1}"
+],
+[
+"Copie (.+)",
+"Copy {1}"
+],
+[
+"(.+) \\((.+) Mio libres\\)",
+"{1} ({2} MiB free)"
+],
+[
+"revenir à (.+) \\(emplacement A/B précédent\\) : bouton « Basculer » de la page Système immuable de ce nœud, qui reste en maintenance ; puis « Sortir de maintenance »",
+"go back to {1} (previous A/B slot): “Switch” button of the Immutable system page of this node, which stays in maintenance; then “Leave maintenance”"
+],
+[
+"le nœud démarre (.+) ; la nouvelle version (.+) est écrite mais pas démarrée : rien à défaire",
+"the node starts {1}; the new version {2} is written but not started: nothing to undo"
+],
+[
+"(.+) n'est plus sur ce nœud",
+"{1} is no longer on this node"
+],
+[
+"(.+) sert seul les données : la nouvelle image est écrite dans l'emplacement libre, sans redémarrer ; le redémarrage se fera quand l'autre nœud sera revenu",
+"{1} alone serves the data: the new image is written to the free slot, without restarting; the restart will take place when the other node is back"
+],
+[
+"(.+) (.+) (.+)/(.+) \\((.+) Kio à copier\\)",
+"{1} {2} {3}/{4} ({5} KiB to copy)"
+],
+[
+"(.+) pas vu sur les deux chemins \\(réplication et management\\)",
+"{1} not seen over both paths (replication and management)"
+],
+[
+"(.+) et (.+) en service, sans erreur",
+"{1} and {2} in service, without errors"
+],
+[
+"(.+) : attendre Connected, UpToDate des deux côtés et 0 octet à resynchroniser",
+"{1}: wait for Connected, UpToDate on both sides and 0 bytes to resynchronise"
+],
+[
+"système immuable absent sur (.+) \\(installation Debian classique : mise à jour roulante impossible\\)",
+"immutable system missing on {1} (classic Debian installation: rolling update not possible)"
+],
+[
+"(.+) : reprise d'une mise à jour interrompue, (.+) déjà en (.+)",
+"{1}: resuming an interrupted update, {2} already on {3}"
+],
+[
+"(.+) : versions différentes",
+"{1}: different versions"
+],
+[
+"(.+) disponible et signée pour (.+)",
+"{1} available and signed for {2}"
+],
+[
+"(.+) non vue par (.+) \\(source de mise à jour différente ou fichiers non envoyés\\)",
+"{1} not seen by {2} (different update source or files not sent)"
+],
+[
+"les deux nœuds sont déjà en (.+)",
+"both nodes are already on {1}"
+],
+[
+"place insuffisante sur le disque de données : (.+) ; (.+) Gio requis",
+"not enough space on the data disk: {1}; {2} GiB required"
+],
+[
+"phrase de passe des sauvegardes \\.kbak non choisie sur (.+) \\(Administration › Sauvegarde de l'application\\)",
+"passphrase of .kbak backups not chosen on {1} (Administration › Application backup)"
+],
+[
+"démarrage sur (.+)",
+"starting on {1}"
+],
+[
+"(.+) n'attend pas de verdict sur ses chemins ESXi",
+"{1} is not waiting for a verdict on its ESXi paths"
+],
+[
+"(.+) sert les données alors que (.+) est en maintenance : le service serait coupé ; action refusée",
+"{1} serves the data while {2} is in maintenance: the service would be cut; action refused"
+],
+[
+"(.+) sert les données : le service serait coupé ; action refusée",
+"{1} serves the data: the service would be cut; action refused"
+],
+[
+"(.+) ne répond pas au canal HA signé : (.+)",
+"{1} does not answer over the signed HA channel: {2}"
+],
+[
+"le pair ne répond pas au canal HA signé : (.+)",
+"the peer does not answer over the signed HA channel: {1}"
+],
+[
+"(.+) voit (.+) en maintenance",
+"{1} sees {2} in maintenance"
+],
+[
+"(.+) : procédure de maintenance en cours",
+"{1}: maintenance procedure in progress"
+],
+[
+"(.+) : alerte HA « (.+) »",
+"{1}: HA alert “{2}”"
+],
+[
+"(.+) : service\\(s\\) en échec (.+)",
+"{1}: failed service(s) {2}"
+],
+[
+"(.+) : démarrage d'essai pas encore confirmé",
+"{1}: trial startup not confirmed yet"
+],
+[
+"(.+) : reprise incomplète de (.+)",
+"{1}: incomplete takeover of {2}"
+],
+[
+"témoin injoignable depuis (.+)",
+"witness unreachable from {1}"
+],
+[
+"aucune version plus récente publiée \\(source : (.+)\\)",
+"no newer version published (source: {1})"
+],
+[
+"(.+) écrite avant le redémarrage \\(constatée au démarrage\\)",
+"{1} written before the restart (observed at startup)"
+],
+[
+"(.+) n'est pas en maintenance : le mettre en maintenance d'abord",
+"{1} is not in maintenance: put it in maintenance first"
+],
+[
+"(.+) est en maintenance ; les données restent servies par (.+)",
+"{1} is in maintenance; the data stays served by {2}"
+],
+[
+"(.+) est en maintenance ; les données restent servies par aucun autre nœud",
+"{1} is in maintenance; the data stays served by no other node"
+],
+[
+"(.+) déjà en maintenance : un nœud à la fois",
+"{1} already in maintenance: one node at a time"
+],
+[
+"(.+) : pas prêt après (.+) s",
+"{1}: not ready after {2} s"
+],
+[
+"(.+) arrêté \\(code (.+)\\)",
+"{1} stopped (code {2})"
+],
+[
+"pseudo-racine NFS : mount (.+) : (.+)",
+"NFS pseudo-root: mount {1}: {2}"
+],
+[
+"pseudo-racine NFS : (.+) n'est pas monté \\(unité srv-kstore\\.mount\\)",
+"NFS pseudo-root: {1} is not mounted (unit srv-kstore.mount)"
+],
+[
+"pseudo-racine NFS : (.+) n'est pas un dossier",
+"NFS pseudo-root: {1} is not a folder"
+],
+[
+"Actif (.+)",
+"Active {1}"
+],
+[
+"(.+) libres",
+"{1} free"
+],
+[
+"bucket ignoré \\(nom ou chemin invalide\\) : (.+)",
+"bucket ignored (invalid name or path): {1}"
+],
+[
+"clé (.+) ignorée : (.+)",
+"key {1} ignored: {2}"
+],
+[
+"état des comptes illisible \\(code (.+)\\)",
+"unreadable account state (code {1})"
+],
+[
+"acces-lire : (.+)",
+"acces-lire: {1}"
+],
+[
+"RAID (.+) : pas de disque de secours \\(aucune redondance\\)",
+"RAID {1}: no spare disk (no redundancy)"
+],
+[
+"port (.+) déjà utilisé par un autre service de kstore",
+"port {1} already used by another kstore service"
+],
+[
+"VDO : place réelle \\(vdo_pool_gib\\) requise, (.+) Gio minimum",
+"VDO: real space (vdo_pool_gib) required, {1} GiB minimum"
+],
+[
+"motif (.+) : lettres, chiffres, \\* \\? \\. _ ~ \\$ # @ \\+ - \\(sans espace ni virgule\\)",
+"pattern {1}: letters, digits, * ? . _ ~ $ # @ + - (no space or comma)"
+],
+[
+"quota : volume (.+) ext4/xfs avec quotas, ou dataset ZFS, requis",
+"quota: ext4/xfs volume {1} with quotas, or ZFS dataset, required"
+],
+[
+"quota (.+)/(.+) : ZFS n'a pas de limite douce \\(seuil d'alerte à 0\\)",
+"quota {1}/{2}: ZFS has no soft limit (alert threshold at 0)"
+],
+[
+"quota utilisateur : volume (.+) ext4/xfs avec quotas, ou dataset ZFS, requis",
+"user quota: ext4/xfs volume {1} with quotas, or ZFS dataset, required"
+],
+[
+"quota utilisateur (.+) : ZFS n'a pas de limite douce \\(seuil d'alerte à 0\\)",
+"user quota {1}: ZFS has no soft limit (alert threshold at 0)"
+],
+[
+"tâche (.+) : RAID (.+) inexistant",
+"task {1}: RAID {2} does not exist"
+],
+[
+"tâche (.+) : vérification sans objet sur un RAID (.+) \\(aucune redondance à comparer\\)",
+"task {1}: check not applicable to a RAID {2} (no redundancy to compare)"
+],
+[
+"tâche (.+) : pool (.+) inexistant",
+"task {1}: pool {2} does not exist"
+],
+[
+"tâche (.+) : RAID ou pool (.+) inexistant",
+"task {1}: RAID or pool {2} does not exist"
+],
+[
+"volume (.+) : le disque de cache ne doit pas être un PV déclaré du groupe",
+"volume {1}: the cache disk must not be a declared PV of the group"
+],
+[
+"réplication (.+) : volume ZFS \\(dataset\\) ou LVM fin avec système de fichiers requis",
+"replication {1}: ZFS volume (dataset) or thin LVM volume with a file system required"
+],
+[
+"réception : volume (.+) absent ou sans système de fichiers",
+"reception: volume {1} missing or without a file system"
+],
+[
+"bucket (.+) : volume (.+) absent ou sans système de fichiers",
+"bucket {1}: volume {2} missing or without a file system"
+],
+[
+"buckets S3 : dossiers (.+) et (.+) imbriqués",
+"S3 buckets: folders {1} and {2} nested"
+],
+[
+"clé (.+) : bucket (.+) inexistant",
+"key {1}: bucket {2} does not exist"
+],
+[
+"configuration : clé de signature absente du disque de données \\(disque neuf ou remplacé\\) ; (.+) version\\(s\\) présente\\(s\\) invérifiable\\(s\\), aucune appliquée — restaurer la sauvegarde \\.kbak ou reconfigurer",
+"configuration: signing key missing from the data disk (new or replaced disk); {1} version(s) present cannot be verified, none applied — restore the .kbak backup or configure again"
+],
+[
+"configuration : la dernière version écrite par la machine \\((.+)\\) a disparu de la partition de configuration ; version (.+) appliquée \\(retour arrière hors de l'interface\\)",
+"configuration: the last version written by the machine ({1}) has disappeared from the configuration partition; version {2} applied (went back outside the interface)"
+],
+[
+"configuration : l'enregistrement échouait depuis le (.+) \\((.+)\\) ; version (.+) réappliquée, les changements faits depuis ne sont pas dedans",
+"configuration: saving had been failing since {1} ({2}); version {3} applied again, changes made since then are not in it"
+],
+[
+"version (.+) refusée par le schéma : (.+)",
+"version {1} refused by the schema: {2}"
+],
+[
+"(.+) carte\\(s\\), (.+) bond\\(s\\), (.+) VLAN\\(s\\)",
+"{1} card(s), {2} bond(s), {3} VLAN(s)"
+],
+[
+"(.+) volume\\(s\\), (.+) export\\(s\\) NFS, (.+) partage\\(s\\) SMB, (.+) utilisateur\\(s\\)",
+"{1} volume(s), {2} NFS export(s), {3} SMB share(s), {4} user(s)"
+],
+[
+"jonction (.+) : krb5\\.conf et nsswitch\\.conf reconstruits",
+"join {1}: krb5.conf and nsswitch.conf rebuilt"
+],
+[
+"(.+) \\(moteur (.+)\\)",
+"{1} (engine {2})"
+],
+[
+"version servie (.+), attendue (.+)",
+"version served {1}, expected {2}"
+],
+[
+"fuseau (.+)",
+"time zone {1}"
+],
+[
+"partages perdus : (.+)",
+"lost shares: {1}"
+],
+[
+"moteur : (.+)",
+"engine: {1}"
+],
+[
+"partition (.+) absente de /dev/(.+)",
+"partition {1} missing from /dev/{2}"
+],
+[
+"(.+) absent : paquet kstore sans les fichiers de la clé USB",
+"{1} missing: kstore package without the USB key files"
+],
+[
+"écriture de l'image (.+) dans l'emplacement (.+) \\((.+)\\)",
+"writing image {1} to slot {2} ({3})"
+],
+[
+"image (.+) prête dans l'emplacement (.+) \\((.+) s\\)",
+"image {1} ready in slot {2} ({3} s)"
+],
+[
+"kstore (.+) installé \\(emplacement (.+)\\) et contrôlé",
+"kstore {1} installed (slot {2}) and checked"
+],
+[
+"image (.+) écrite dans l'emplacement (.+) en (.+) s : redémarrage pour l'essayer \\(retour automatique en cas d'échec\\)",
+"image {1} written to slot {2} in {3} s: restart to try it (automatic return if it fails)"
+],
+[
+"aucune image valide dans l'emplacement (.+)",
+"no valid image in slot {1}"
+],
+[
+"l'image de l'emplacement (.+) n'a pas démarré correctement : refus",
+"the image in slot {1} did not start correctly: refused"
+],
+[
+"attribut (.+) non recopié sur (.+) : (.+)",
+"attribute {1} not copied to {2}: {3}"
+],
+[
+"l'image (.+) \\(emplacement (.+)\\) n'a pas démarré correctement : retour automatique sur l'emplacement (.+)",
+"image {1} (slot {2}) did not start correctly: automatic return to slot {3}"
+],
+[
+"échec de la construction de l'image : (.+)",
+"image build failed: {1}"
+],
+[
+"image (.+) validée sur l'emplacement (.+)",
+"image {1} validated on slot {2}"
+],
+[
+"(.+) : (.+) ; report impossible \\(disque plein\\)",
+"{1}: {2}; cannot be postponed (disk full)"
+],
+[
+"RAID (.+) : (.+) en cours",
+"RAID {1}: {2} in progress"
+],
+[
+"pool (.+) : état illisible",
+"pool {1}: unreadable state"
+],
+[
+"(.+)délai dépassé",
+"{1}time limit exceeded"
+],
+[
+"pool (.+) : (.+) en cours",
+"pool {1}: {2} in progress"
+],
+[
+"(.+) \\+ (\\d+) secours",
+"{1} + {2} spare"
+],
+[
+"(.+) \\+ (\\d+) secours \\+ SSD",
+"{1} + {2} spare + SSD"
+],
+[
+"(\\d+ \\S+) · aucune redondance",
+"{1} · no redundancy"
+],
+[
+"(\\d+ .+) libres · aucune redondance",
+"{1} free · no redundancy"
+],
+[
+"(\\S+) Gio réels · compression (\\S+) · déduplication (\\S+)",
+"{1} GiB real · compression {2} · deduplication {3}"
+],
+[
+"compression (\\S+) · déduplication (\\S+) · (\\S+) Gio réels",
+"compression {1} · deduplication {2} · {3} GiB real"
+],
+[
+"(\\S+) Gio \\(refquota\\)",
+"{1} GiB (refquota)"
+],
+[
+"· (.+) · (\\S+) % de lectures servies par le cache",
+"· {1} · {2}% of reads served by the cache"
+],
+[
+"LVM (.+) \\(fin\\) · VDO · (.+)",
+"LVM {1} (thin) · VDO · {2}"
+],
+[
+"(.+) Mémoire de cette machine : (.+)\\.",
+"{1} Memory of this machine: {2}."
+],
+[
+"\\? → (.+) \\(migrations appliquées au démarrage\\)",
+"? → {1} (migrations applied at startup)"
+],
+[
+"· révision (\\d+)",
+"· revision {1}"
+],
+[
+"révision (\\d+)",
+"revision {1}"
+],
+[
+"(\\d+) clé\\(s\\)",
+"{1} key(s)"
+],
+[
+"interfaces (.+)",
+"interfaces {1}"
+],
+[
+"(.+) \\(HTTPS, 9000 par défaut\\)",
+"{1} (HTTPS, 9000 by default)"
+],
+[
+"(.+) \\(SSH, 2222 par défaut\\)",
+"{1} (SSH, 2222 by default)"
+],
+[
+"SMB écriture : (.+)",
+"SMB write: {1}"
+],
+[
+"nouveau (.+)",
+"new {1}"
+],
+[
+"usure (\\S+) %",
+"wear {1}%"
+],
+[
+"haute disponibilité : passage en actif / actif de (.+) par (.+) — ressource B sur (.+), adresse IP B (.+), témoin (.+)",
+"high availability: {1} switched to active / active by {2} — resource B on {3}, IP address B {4}, witness {5}"
+],
+[
+"haute disponibilité : (\\S+) client\\(s\\) de (.+) relancé\\(s\\) \\(accusés tickle, (\\S+) segments\\)",
+"high availability: {1} client(s) of {2} nudged (tickle ACKs, {3} segments)"
+],
+[
+"adresse du stockage (.+) : adresse IP invalide",
+"storage address {1}: invalid IP address"
+],
+[
+"haute disponibilité : adresse IP de (.+) absente sur son détenteur, remise en place",
+"high availability: IP address of {1} missing on its holder, put back"
+],
+[
+"RAID (\\S+) dégradé \\((\\S+) disque\\(s\\) manquant\\(s\\)\\)",
+"RAID {1} degraded ({2} disk(s) missing)"
+],
+[
+"RAID (\\S+) : disque en panne (.+)",
+"RAID {1}: failed disk {2}"
+],
+[
+"réplication : source (.+) invalide",
+"replication: invalid source {1}"
+],
+[
+"Cluster (.+) : (.+)\\. La configuration du cluster n'est pas reprise \\(celle de cette machine n'est pas modifiée\\) : après la restauration, rejoindre le cluster \\(Haute disponibilité › « Rejoindre un cluster », avec le jeton d'appairage du nœud resté en service\\) ; si tout le cluster est perdu, le recréer en gardant le disque\\.",
+"Cluster {1}: {2}. The cluster configuration is not taken over (this machine's own is not modified): after the restore, join the cluster (High availability › “Join a cluster”, with the pairing token of the node that stayed in service); if the whole cluster is lost, create it again keeping the disk."
+],
+[
+"(.+) : écran (\\S+), voyants (\\S+), ventilateur (\\S+), bip (\\S+)",
+"{1}: screen {2}, LEDs {3}, fan {4}, beep {5}"
+],
+[
+"VDO · économie — · (.+) / (.+) réels",
+"VDO · saved — · {1} / {2} real"
+],
+[
+"kstore-ha démarré : (.+)",
+"kstore-ha started: {1}"
+],
+[
+"nœud (\\S+), pair (\\S+)",
+"node {1}, peer {2}"
+],
+[
+"la clé du cluster n'est pas dans la sauvegarde et (.+)",
+"the cluster key is not in the backup and {1}"
+],
+[
+"la sauvegarde porte une autre clé que celle de cette machine : (.+)",
+"the backup carries a key other than this machine's: {1}"
+],
+[
+"groupe · (.+)",
+"group · {1}"
+],
+[
+"utilisateur · (.+)",
+"user · {1}"
+],
+[
+"Un e-mail par problème, sans rappel(.*)\\.",
+"One e-mail per problem, no reminder{1}."
+],
+[
+"Un e-mail par problème\\. Rappel toutes les (\\S+) h tant qu'il dure(.*)\\.",
+"One e-mail per problem. Reminder every {1} h while it lasts{2}."
+],
+[
+"bannière de la console : (.+)",
+"console banner: {1}"
+],
+[
+"(\\S+) : (\\S+) supprimée",
+"{1}: {2} deleted"
+],
+[
+"haute disponibilité : réglages DRBD modifiés par (.+) : inchangés",
+"high availability: DRBD settings changed by {1}: unchanged"
+],
+[
+"(.+) ne répond pas au canal HA signé : aucune réponse",
+"{1} does not answer on the signed HA channel: no answer"
+],
+[
+"(\\S+) générée",
+"{1} generated"
+],
+[
+"bannière de la console non réécrite : (.+)",
+"console banner not rewritten: {1}"
+],
+[
+"(.+) ; bannière de la console réécrite",
+"{1}; console banner rewritten"
+],
+[
+"(.+) \\(secours\\)",
+"{1} (spare)"
+],
+[
+"(.+) \\(en panne\\)",
+"{1} (failed)"
+],
+[
+"(.+) \\(journal SSD\\)",
+"{1} (SSD log)"
+],
+[
+"(.+) \\(cache SSD\\)",
+"{1} (SSD cache)"
+],
+[
+"(.+) \\(prévu\\)",
+"{1} (planned)"
+],
+[
+"RAID (\\S+) · (.+) \\+ (\\S+) de secours",
+"RAID {1} · {2} + {3} spare"
+],
+[
+"(.+) \\+ (\\S+) de secours \\+ SSD",
+"{1} + {2} spare + SSD"
+],
+[
+"(.+) \\+ (\\S+) de secours",
+"{1} + {2} spare"
+],
+[
+"it87 : chargement impossible \\((.*)\\)",
+"it87: cannot be loaded ({1})"
+],
+[
+"image (.*) validée sur l'emplacement (\\S+)",
+"image {1} validated on slot {2}"
+],
+[
+"l'image (.*) \\(emplacement (\\S+)\\) n'a pas démarré correctement : retour automatique sur l'emplacement (\\S+)",
+"image {1} (slot {2}) did not start correctly: automatic return to slot {3}"
+],
+[
+"Mode du cache SSD de (.+)",
+"SSD cache mode of {1}"
+],
+[
+"Cache SSD de (.+)",
+"SSD cache of {1}"
+],
+[
+"cache SSD de (.+)",
+"SSD cache of {1}"
+],
+[
+"Compression et quotas de (.+)",
+"Compression and quotas of {1}"
+],
+[
+"compression / quotas de (.+)",
+"compression / quotas of {1}"
+],
+[
+"retrait du cache de (.+)",
+"cache removal of {1}"
+],
+[
+"suppression quota de (.+)",
+"quota deletion of {1}"
+]
+]
+}
