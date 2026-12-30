@@ -7,7 +7,7 @@
 
 # ---------------------------------------------------------------- interface du plugin (Angular)
 # images de base épinglées par empreinte (tag@sha256) ; Dependabot (.github/dependabot.yml) propose les mises à jour
-FROM node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 AS ui
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS ui
 WORKDIR /src/ui
 COPY ui/package.json ui/package-lock.json /src/ui/
 RUN npm ci --no-audit --no-fund
