@@ -64,6 +64,8 @@ done
 [ -n "${SUDO_USER:-}" ] || { echo "lancer par sudo (signature sous le compte appelant)" >&2; exit 1; }
 [ "$SANS" = 1 ] || [ -d "$SIGN" ] || { echo "--signature <GNUPGHOME> requis (clé de signature des images, hors dépôt)" >&2; exit 2; }
 [ -f "$DSOCLE/socle.env" ] || { echo "--socle <dossier des fichiers publiés du socle> requis" >&2; exit 2; }
+ARCH="$(sed -n 's/^ARCH=//p' "$DSOCLE/socle.env" | tr -d '"')"; ARCH="${ARCH:-amd64}"
+case "$ARCH" in amd64) SUFFIXE="" ;; arm64) SUFFIXE="-arm64" ;; *) echo "architecture du socle inconnue : $ARCH" >&2; exit 2 ;; esac
 # les accès à l'administration sont scellés par le socle (socle.sceller) : fonction du socle 0.0.2
 for d in "$DSOCLE" ${PREC:+"$PREC"}; do
   sv="$(sed -n 's/^VERSION=//p' "$d/socle.env" | tr -d '"' | head -1)"
@@ -106,7 +108,7 @@ if [ "$MODE" = livrables ]; then
   KVCP_OVA_SIGNATURE="${OVASIG:-$(getent passwd "$SUDO_USER" | cut -d: -f6)/.local/share/kstore-vcenter-signing}" \
     "$SOCLE/construction/construire.sh" assembler --socle "$DSOCLE" --cle-socle "$CLE_SOCLE" --appli "$A" --sortie "$OUT" --formats "$FORMATS" \
     --ovf "$ICI/ovf.py" --disque-go 8 --donnees-go 32 --usb-go 16
-  mv "$OUT/kstore-vcenter-$V.SHA256SUMS" "$OUT/SHA256SUMS"
+  mv "$OUT/kstore-vcenter-$V$SUFFIXE.SHA256SUMS" "$OUT/SHA256SUMS"
   # page qui prépare le fichier de setup : publiée avec l'ISO et l'OVA, sous les mêmes empreintes signées
   python3 -I "$RACINE/server/kvcp/_vendor/ksocle/page_setup/generer.py" "$ICI/setup/setup.json" --version "$V" --sortie "$OUT/kstore-vcenter-setup.html"
   (cd "$OUT" && sha256sum kstore-vcenter-setup.html >> SHA256SUMS)
