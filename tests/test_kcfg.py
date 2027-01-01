@@ -80,3 +80,30 @@ def test_groupe_sur_disque_replique():
     assert deploy.etat_avec_groupe(d, 'vsphere', 50) is None          # déjà présent : rien à refaire
     autre = {'volume_groups': [{'name': 'vg-cl', 'pvs': ['/dev/drbd/by-res/kha/0']}]}
     assert deploy.etat_avec_groupe(autre, 'vsphere', 50) is None      # disque répliqué déjà utilisé
+
+
+def test_secrets_des_deux_formats_de_kstore():
+    """Un fichier de configuration de kstore est chiffré avec p=1 ou, depuis, p=3."""
+    import base64
+    import hashlib
+    import json
+    sec = {'admin_totp': 'x'}
+    assert kcfg.dechiffrer_secrets(kcfg.chiffrer_secrets(sec, PHRASE), PHRASE) == sec
+    sel, nonce = b's' * 16, b'n' * 12
+    cle = hashlib.scrypt(PHRASE.encode(), salt=sel, n=2 ** 15, r=8, p=3, maxmem=64 << 20, dklen=32)
+    b = lambda x: base64.b64encode(x).decode()  # noqa: E731
+    enc = {'kdf': 'scrypt-n15-r8-p3', 'salt': b(sel), 'nonce': b(nonce),
+           'ct': b(kcfg.AESGCM(cle).encrypt(nonce, json.dumps(sec).encode(), kcfg.AAD))}
+    assert kcfg.dechiffrer_secrets(enc, PHRASE) == sec
+
+
+def test_service_lance_par_ksocle(tmp_path, monkeypatch):
+    """Arrêt sans attendre une page web ouverte (ksocle.serveur)."""
+    from ksocle import serveur
+    from kvcp import cli, config
+    vu = []
+    (tmp_path / 'c').write_text('')
+    monkeypatch.setattr(config, 'TLS_CERT', str(tmp_path / 'c'))
+    monkeypatch.setattr(serveur, 'lancer', lambda app, **k: vu.append((app, k['port'])))
+    cli.servir('127.0.0.1', 8443)
+    assert vu == [('kvcp.main:app', 8443)]

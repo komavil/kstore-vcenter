@@ -67,11 +67,11 @@ def certificat(adresse: str, noms: list[str]) -> None:
 
 
 def servir(hote: str, port: int) -> None:
-    import uvicorn
+    from ksocle import serveur
     if not os.path.exists(config.TLS_CERT):
         sys.exit(f'{config.TLS_CERT} absent : kstore-vcenter-ctl tls <adresse>')
-    uvicorn.run('kvcp.main:app', host=hote, port=port, ssl_certfile=config.TLS_CERT, ssl_keyfile=config.TLS_KEY,
-                proxy_headers=False, server_header=False, log_level='info', timeout_keep_alive=30)
+    serveur.lancer('kvcp.main:app', host=hote, port=port, ssl_certfile=config.TLS_CERT, ssl_keyfile=config.TLS_KEY,
+                   proxy_headers=False, server_header=False, log_level='info', timeout_keep_alive=30)
 
 
 def _vc(a):

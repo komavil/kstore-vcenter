@@ -81,7 +81,7 @@ class Administration(Socle):
     """Socle commun branché sur le plugin."""
 
     def __init__(self):
-        from . import vcattente
+        from . import appbackup, vcattente
         neuve = self._machine_redemarree()
         store.conn()                              # tables du plugin créées avant celles du socle
         super().__init__(appli(), TITRES)
@@ -91,7 +91,7 @@ class Administration(Socle):
         # jetons d'API : lecture de l'état seulement ; ce qui écrit demande une personne
         ecr = ('POST', 'PUT', 'PATCH', 'DELETE')
         self.humains += [(ecr, '/api/v1/vcenter', False)]
-        from . import appbackup
+        self.envois['/api/v1/appbackup/deposer'] = appbackup.TAILLE_MAX       # fichier de plus de 1 Mio (ksocle.corps)
         communes = Assistant.communes(
             'acces', 'oidc', 'sauvegarde', 'alertes', 'syslog', *(('maj',) if config.APPLIANCE else ()),
             routes={'acces': '#/access', 'oidc': '#/access?onglet=oidc', 'sauvegarde': '#/appbackup', 'alertes': '#/alerts',

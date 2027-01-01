@@ -362,6 +362,8 @@ def test_api_appbackup():
     assert c.get('/api/v1/appbackup/fichiers/local/..%2Fkvcp.sqlite').status_code in (400, 404)
     dep = c.post('/api/v1/appbackup/deposer', content=d.content).json()
     assert dep['host'] and dep['fichier'].startswith('recus/')
+    gros = ab.creer([('data/gros', os.urandom(3 << 20))], PHRASE)               # plus de 1 Mio : ksocle.corps laisse passer cette route
+    assert len(gros) > 3 << 20 and c.post('/api/v1/appbackup/deposer', content=gros).json()['fichier'].startswith('recus/')
     bad = c.post('/api/v1/appbackup/apercu', json={'fichier': dep['fichier'], 'phrase': 'pas la bonne phrase'})
     assert bad.status_code == 403 and bad.json()['key'] == 'appbackup.phrase'
     ap = c.post('/api/v1/appbackup/apercu', json={'fichier': dep['fichier'], 'phrase': PHRASE}).json()
@@ -460,7 +462,7 @@ def test_session_volee_ne_choisit_ni_la_phrase_ni_la_destination():
         for faux in ({}, {'reauth_password': 'faux'}):
             r = c.request(m, '/api/v1/appbackup' + u, json={**corps, **faux})
             assert r.status_code == 401 and r.json()['key'] == 'auth.reauth', (u, corps, r.text)
-            administration.courante().acces._echecs.clear()                 # cinq essais permis : ce frein a ses propres tests
+            administration.courante().acces._frein._essais.clear()                 # cinq essais permis : ce frein a ses propres tests
     assert (store.reglage('appbackup'), store.reglage('appbackup.secrets')) == avant and not ab.etat()['locales']
     # comme avant : réglages de planification et lancement avec la phrase déjà réglée, téléchargement
     assert c.put('/api/v1/appbackup/reglages', json={'reglages': {**reg, 'heure': '03:15', 'retention': 30}}).status_code == 200

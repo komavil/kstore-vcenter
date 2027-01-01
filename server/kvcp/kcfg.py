@@ -68,8 +68,8 @@ def chiffrer_secrets(sec: dict, phrase: str, sel: bytes | None = None, nonce: by
 
 
 def dechiffrer_secrets(enc: dict, phrase: str) -> dict:
-    cle = hashlib.scrypt(phrase.encode(), salt=base64.b64decode(enc['salt']), n=2 ** 15, r=8, p=1,
-                         maxmem=64 << 20, dklen=32)
+    cle = hashlib.scrypt(phrase.encode(), salt=base64.b64decode(enc['salt']), n=2 ** 15, r=8,
+                         p={'scrypt-n15-r8-p1': 1, 'scrypt-n15-r8-p3': 3}[enc['kdf']], maxmem=64 << 20, dklen=32)
     return json.loads(AESGCM(cle).decrypt(base64.b64decode(enc['nonce']), base64.b64decode(enc['ct']), AAD))
 
 
