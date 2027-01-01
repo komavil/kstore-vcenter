@@ -43,7 +43,7 @@ declarer(
     # vSphere Client (/kvcp/…) : le plugin reste servi quand l'administration est coupée sur une faille
     coupure_garder=('/kvcp',),
     travaux=_travaux(), format=_format, deploiement=_deploiement,
-    actions=('listes_comparer', 'listes_enregistrer', 'certificat_reprendre'), op=_op,
+    actions=('listes_comparer', 'listes_enregistrer'), op=_op,
     tables_reglages=('kvcp.sqlite:reglage',),
     setup_plus=(
         {'cle': 'vcenter', 'motif': r'^(?:https://)?[A-Za-z0-9.:\[\]-]{1,253}/?$', 'secret': False},
@@ -51,6 +51,6 @@ declarer(
         {'cle': 'vcenter_user', 'motif': r'^[^\x00-\x1f]{1,255}$', 'secret': False},
         {'cle': 'vcenter_password', 'motif': r'^[^\x00-\x1f]{1,255}$', 'secret': True}),
     assouplir={'ExecPaths': ('/usr/bin/python3 /usr/bin/python3.13 /usr/bin/env /usr/bin/dpkg-query /usr/bin/smbclient /usr/bin/ssh '
-                             '/usr/bin/sftp /usr/bin/sshpass /usr/bin/ssh-keyscan /usr/lib /lib /lib64',
+                             '/usr/bin/sftp /usr/bin/sshpass /usr/bin/ssh-keyscan /usr/lib /lib -/lib64',
                              'sauvegarde de l\'application : smbclient (SMB), ssh, sftp, sshpass et ssh-keyscan (SFTP) ; env : commandes '
                              'du moteur root sous le compte du service')})

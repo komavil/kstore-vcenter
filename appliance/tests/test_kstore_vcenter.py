@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import importlib
 import json
-import os
 import re
 import subprocess
 import sys
@@ -122,29 +121,6 @@ def test_remettre_la_version_signee(ln):
     li.base = dict(VIDE)
     with pytest.raises(RuntimeError, match='à déclarer de nouveau'):           # son jeton n'est pas dans la version signée
         m.FORMAT.appliquer(d)
-
-
-def test_certificat_repris_d_une_sauvegarde(ln, monkeypatch, tmp_path):
-    li, m, *_ = ln
-    monkeypatch.setattr(m, '_run', lambda cmd, timeout=60, entree=None, brut=False: subprocess.run(cmd, input=entree, capture_output=True, text=True))
-
-    monkeypatch.setattr(m, 'GID', os.getgid())
-
-    def paire(n):
-        k, c = tmp_path / f'{n}.key', tmp_path / f'{n}.crt'
-        subprocess.run(['openssl', 'req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes', '-keyout', k, '-out', c,
-                        '-days', '2', '-subj', f'/CN={n}'], check=True, capture_output=True)
-        return c.read_text(), k.read_text()
-    (c1, k1), (_, k2) = paire('a'), paire('b')
-    assert m.op('certificat_reprendre', certificat=c1, cle=k1) == {'change': True}
-    assert Path(m.TLS, 'cert.pem').read_text() == c1 and Path(m.TLS, 'key.pem').stat().st_mode & 0o777 == 0o640
-    assert m.op('certificat_reprendre', certificat=c1, cle=k1) == {'change': False}
-    for c, k in ((c1, k2), ('x', k1)):
-        with pytest.raises(m.Refus):
-            m.op('certificat_reprendre', certificat=c, cle=k)
-    with pytest.raises(ValueError):
-        m.op('certificat_reprendre', certificat=c1)
-    assert Path(m.TLS, 'key.pem').read_text() == k1
 
 
 def test_enregistrement_au_deploiement(ln, monkeypatch):

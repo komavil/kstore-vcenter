@@ -5,7 +5,7 @@
 // (/kvcp/) sont une autre application (ui/).
 // $, $$, esc, octets, api, toast, MOI, aLeRole, LANGUE viennent de socle/noyau.js et socle/langue.js.
 /* global $, $$, esc, octets, api, MOI, aLeRole, LANGUE, kyTheme, ICA, SOCLE, entetePage, confirmer, dialogue, avecReauth, avecPreuve, toast,
-   textes, coquille, estAnnulation, texteRefus, window */
+   textes, coquille, estAnnulation, texteRefus, IMMUABLE_CARTES, imCarte, imNote, window */
 const langue = LANGUE;
 const NOM = 'kstore-vcenter';
 const T = {
@@ -45,6 +45,7 @@ const T = {
     vc_attente_titre: 'Enregistrer le plugin dans vCenter',
     vc_attente_texte: 'Valeurs saisies au déploiement de l\'OVA : vCenter {0}, compte {1}. Le mot de passe est conservé chiffré dans l\'appliance : rien à ressaisir.',
     vc_attente_differente: 'Enregistrement automatique refusé : l\'empreinte fournie au déploiement ({0}) ne correspond pas au certificat présenté par vCenter. Vérifiez ce certificat avant de lui faire confiance.',
+    vc_cert_titre: 'Certificat et vCenter', vc_cert_aide: 'vCenter n\'accepte que le certificat présenté à l\'enregistrement du plugin. Après un changement de certificat, réenregistrer le plugin dans chaque vCenter ; d\'ici là, il ne répond plus dans le vSphere Client.',
     vc_certificat_de: 'Certificat présenté par {0}', vc_question: 'Faire confiance à ce certificat et enregistrer le plugin ?',
     vc_sans_certificat: 'Le certificat du vCenter n\'a pas pu être lu.', vc_relire: 'Relire le certificat',
     vc_aide: 'Le plugin apparaît dans le vSphere Client de chaque vCenter où il est enregistré. Le certificat du vCenter est lu puis comparé : rien n\'est envoyé à un serveur dont l\'empreinte n\'a pas été acceptée.',
@@ -102,6 +103,7 @@ const T = {
     vc_attente_titre: 'Register the plug-in in vCenter',
     vc_attente_texte: 'Values entered when the OVA was deployed: vCenter {0}, account {1}. The password is kept encrypted in the appliance: nothing to enter again.',
     vc_attente_differente: 'Automatic registration refused: the fingerprint given at deployment ({0}) does not match the certificate presented by vCenter. Check this certificate before trusting it.',
+    vc_cert_titre: 'Certificate and vCenter', vc_cert_aide: 'vCenter only accepts the certificate presented when the plug-in was registered. After changing the certificate, register the plug-in again in each vCenter; until then it no longer answers in the vSphere Client.',
     vc_certificat_de: 'Certificate presented by {0}', vc_question: 'Trust this certificate and register the plug-in?',
     vc_sans_certificat: 'The vCenter certificate could not be read.', vc_relire: 'Read the certificate again',
     vc_aide: 'The plug-in appears in the vSphere Client of each vCenter where it is registered. The vCenter certificate is read, then checked: nothing is sent to a server whose fingerprint has not been accepted.',
@@ -256,6 +258,11 @@ P.vcenter = async () => {
     if (e.attente.decision !== 'non' && !attenteVue) { attenteVue = true; fenetreAttente(e.attente, P.vcenter); }
   }
 };
+// page Système immuable : le certificat s'y change, l'empreinte est épinglée par vCenter
+IMMUABLE_CARTES.push({
+  si: () => true, brancher() {},
+  html: () => imCarte('alerte', t('vc_cert_titre'), `${imNote(t('vc_cert_aide'))}<div class="btn-ligne"><a class="btn" href="#/vcenter">${esc(t('vcenter'))}</a></div>`),
+});
 let attenteVue = false;                   // fenêtre ouverte d'elle-même une fois par chargement de la page
 
 // ------------------------------------------------------------------ sauvegarde de l'application (.kbak, norme commune)
@@ -379,7 +386,6 @@ window.SOCLE = {
 };
 const ecran = (k, titre, role = 'reader', nav) => ({ titre, role, nav, fn: async (page, ctx) => {
   page.id = 'page'; page.classList.add('kv');
-  ctxEcran = ctx;
   await P[k](ctx.segments[0] || ctx.params.get('onglet') || undefined);
   if (k !== 'ports') return;
   let th = themeEffectif();

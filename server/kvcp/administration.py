@@ -25,7 +25,7 @@ from ksocle.admin.stockage import SCHEMA
 from ksocle.appliance.sante import relancee
 from ksocle.assistant import Assistant, Etape
 
-from . import __version__, config, listes, store, travaux
+from . import __version__, config, store, travaux
 
 log = logging.getLogger('kvcp.administration')
 NOM = 'kstore-vcenter'
@@ -73,19 +73,8 @@ def demarrage_noyau() -> str:
 
 
 # problèmes de la page Alertes : gabarits (français, anglais)
-TITRES = {'socle': ('{titre} : {message}', '{titre_en}: {message_en}'),
-          'sauvegarde': ('Sauvegarde de l\'application en échec : {message}', 'Application backup failed: {message_en}'),
+TITRES = {'sauvegarde': ('Sauvegarde de l\'application en échec : {message}', 'Application backup failed: {message_en}'),
           'attente': ('Enregistrement dans vCenter à confirmer : {hote}', 'vCenter registration to confirm: {hote}')}
-
-
-def alertes_systeme() -> dict:
-    """Alertes du système immuable, gardées par root ; {} hors appliance ou si le moteur ne répond pas."""
-    if not listes.MOTEUR.actif():
-        return {}
-    try:
-        return listes.MOTEUR.appeler('alertes') or {}
-    except HTTPException:
-        return {}
 
 
 class Administration(Socle):
@@ -159,11 +148,6 @@ class Administration(Socle):
     # ------------------------------------------------------------------------------------------ branchements
     def problemes(self) -> list[dict]:
         out = []
-        for code, a in alertes_systeme().items():
-            m, t = str(a.get('message') or '')[:500], str(a.get('titre') or code)
-            out.append({'cle': f'socle-{code}-{a.get("ts")}', 'niveau': 'error' if a.get('niveau') == 'danger' else 'warn',
-                        'code': 'socle', 'params': {'titre': t, 'titre_en': str(a.get('titre_en') or t), 'message': m,
-                                                    'message_en': str(a.get('message_en') or m)[:500]}})
         from . import appbackup
         e = appbackup.etat()
         if e['en_echec']:
@@ -198,7 +182,7 @@ class Administration(Socle):
                                   'systemes': store.q('SELECT id, nom, adresse, port, version, vu_le, etat FROM systeme')}),
                 'operations.json': j(store.q('SELECT type, objet, etat, etape, erreur, cree_le, fin_le FROM operation '
                                              'ORDER BY cree_le DESC LIMIT 200')),
-                'alertes.json': j(alertes_systeme())}
+                'alertes.json': j(self.alertes.problemes())}
 
     def apres_restauration(self, generation: int) -> str | None:
         """Sauvegarde .kbak remise dans la base en service : sessions fermées, accès scellés. Rend l'erreur si la copie de la

@@ -163,3 +163,13 @@ def test_interface_annonce_sa_langue():
     assert "'X-Langue': this.sdk.langue()" in s
     for m in re.finditer(r"new Error\('([^']+)'\)", s):
         assert not MOTS.search(m[1]), m[0]
+
+
+def test_variables_de_l_administration_declarees():
+    """Une variable affectée sans être déclarée arrête l'écran (module JavaScript : « is not defined »)."""
+    js = (RACINE / 'server/kvcp/static/admin/app.js').read_text(encoding='utf-8')
+
+    def orphelines(s):
+        return sorted({n for n in re.findall(r'^\s*([A-Za-z_$][\w$]*) = ', s, re.M)
+                       if not re.search(r'\b(let|const|var)\b[^;]*?(?<![\w$.])' + re.escape(n) + r'(?![\w$])', s)})
+    assert orphelines(js) == [] and orphelines(js + '\n  jamaisDeclaree = 1;\n') == ['jamaisDeclaree']

@@ -21,7 +21,6 @@ EMPREINTE = re.compile(r'[0-9A-F]{2}(:[0-9A-F]{2}){31}')
 NOM_LIBRE = re.compile(r'[^\x00-\x1f\x7f]{0,200}')
 MAXI = {'vcenters': 64, 'systemes': 256}
 CTL = ['/usr/bin/python3', '-P', '-s', '-m', 'kvcp.ctl']
-PEM_MAX = 64 << 10
 
 
 # ============================================================================================== validation
@@ -166,37 +165,12 @@ def enregistrer(a: dict) -> dict:
     return {'n': r.get('n')}
 
 
-def _openssl(cmd: list[str], entree: str) -> str:
-    p = m._run(['openssl', *cmd], 20, entree)
-    if p.returncode or not p.stdout:
-        raise m.Refus('certificat ou clé illisible')
-    return p.stdout
-
-
-def certificat_reprendre(a: dict) -> dict:
-    """Certificat et clé d'une sauvegarde de cette appliance : vCenter épingle son empreinte, un autre certificat couperait le plugin.
-    Contrôlés ici, écrits par root ; le service les lit à sa relance."""
-    crt, cle = a.get('certificat'), a.get('cle')
-    if not all(isinstance(x, str) and 0 < len(x) <= PEM_MAX for x in (crt, cle)):
-        raise ValueError('certificat et clé PEM attendus')
-    if _openssl(['x509', '-pubkey', '-noout'], crt) != _openssl(['pkey', '-pubout'], cle):
-        raise m.Refus('la clé ne correspond pas au certificat')
-    c, k = f'{m.TLS}/cert.pem', f'{m.TLS}/key.pem'
-    change = m.ecrire_sur(k, cle, 0o640, m.GID)
-    change |= m.ecrire_sur(c, crt, 0o644, m.GID)
-    if change:
-        m.journal('certificat HTTPS repris d\'une sauvegarde')
-    return {'change': change}
-
-
 def op(action: str, a: dict, confirmer):
     if action == 'listes_comparer':
         s, conforme = _comparer(filtrer(a.get('listes') if isinstance(a.get('listes'), dict) else {})[0])
         return {'etat': s.etat, 'n': s.n, 'conforme': conforme}
     if action == 'listes_enregistrer':
         return enregistrer(a)
-    if action == 'certificat_reprendre':
-        return certificat_reprendre(a)
     return None
 
 

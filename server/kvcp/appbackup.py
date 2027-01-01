@@ -681,7 +681,7 @@ def reprendre_certificat(o: dict) -> None:
     el = o['elements']
     if listes.MOTEUR.chemin and all(x in el for x in IDENTITE):
         c, k = (el[x].decode('ascii', 'replace') for x in IDENTITE)
-        listes.MOTEUR.appeler('certificat_reprendre', certificat=c, cle=k)
+        listes.MOTEUR.appeler('certificat_reprendre', certificat=c, cle=k, relancer=False)      # relance : demander_redemarrage
 
 
 def demander_redemarrage() -> str:

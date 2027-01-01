@@ -23,6 +23,7 @@
 #         kstore-vcenter-<v>.ova                   VM EFI : disque système 8 Gio + disque de données 32 Gio (à la demande)
 #         kstore-vcenter-<v>-amd64.iso             installation EFI (serveur physique, Proxmox VE, Hyper-V, KVM, XCP-ng)
 #         kstore-vcenter-<v>-usb-amd64.img.xz      appliance complète sur clé USB
+#         kstore-vcenter-<v>-usb-arm64.img.xz       socle arm64 : ce seul livrable (Raspberry Pi), avec --formats usb
 #         SHA256SUMS(.gpg)
 #       --ova-signature DIR  signature.key / signature.crt (X.509, appliance/creer-cle-signature.sh) : manifeste de l'OVA
 #                            signé, vu par vCenter au déploiement ; défaut ~/.local/share/kstore-vcenter-signing, sans

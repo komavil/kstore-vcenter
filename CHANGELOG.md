@@ -11,6 +11,7 @@ First public version.
 - Deployment of kstore, alone or as a cluster, on vSphere, Dell and HPE servers
 - Active Directory, Keycloak, Entra ID, two-factor authentication
 - Encrypted application backup
+- HTTPS certificate: import your own
 - Signed, read-only system with automatic return to the previous version
 
 Alpha version: try it first and keep backups.
