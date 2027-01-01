@@ -139,7 +139,7 @@ class Administration(Socle):
         return neuf
 
     def _renouveler_code(self) -> None:
-        """Code d'enrôlement changé à chaque démarrage de la machine tant qu'aucun administrateur n'existe : celui du disque de
+        """Code de premier accès changé à chaque démarrage de la machine tant qu'aucun administrateur n'existe : celui du disque de
         données a pu être lu machine éteinte."""
         if self._renouveler and self.acces.besoin_enrolement():
             self.acces.code_enrolement(nouveau=True)

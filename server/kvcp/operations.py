@@ -17,13 +17,20 @@ _threads: dict[str, threading.Thread] = {}
 
 class Op:
     def __init__(self, oid: str, fin=lambda: None):
-        self.id, self._fin = oid, fin
+        self.id, self._fin, self._protege = oid, fin, None
 
     def renouveler(self) -> None:
         """Annonce du travail redatée : l'attente comptait jusqu'ici, la partie qui ne doit pas être coupée commence."""
         travaux.rajeunir(self._fin)
 
+    def proteger(self, nom: str) -> None:
+        """Suite de ce travail annoncée sous `nom`, que ni redémarrage ni extinction n'interrompent, même forcés."""
+        if self._protege is None:
+            self._protege = travaux.ouvrir(nom, suite=True)
+
     def terminer(self) -> None:
+        if self._protege is not None:
+            self._protege()
         self._fin()
 
     def log(self, msg: str) -> None:

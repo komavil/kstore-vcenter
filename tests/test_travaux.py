@@ -130,6 +130,17 @@ def test_cluster_date_de_son_vrai_debut(service, monkeypatch):
     assert "p.get('etat') == 'en_cours' and not parti" in Path(ha.__file__).read_text()
 
 
+def test_mise_a_jour_de_cluster_intouchable_une_fois_commencee(base):
+    op = operations.Op('x', travaux.ouvrir('cluster'))
+    assert annonces(base) == ['cluster']
+    en_pause()                                              # suite d'un travail accepté : jamais refusée
+    op.proteger('maj_cluster')
+    op.proteger('maj_cluster')
+    assert sorted(annonces(base)) == ['cluster', 'maj_cluster']
+    op.terminer()
+    assert annonces(base) == []
+
+
 def _politique(prochaine):
     store.x('DELETE FROM politique')
     cols = {r['name']: r for r in store.q('PRAGMA table_info(politique)')}
@@ -163,7 +174,7 @@ def test_sauvegarde_planifiee_reportee(service, monkeypatch):
     assert annonces(service) == [] and 'travaux' in appbackup.EXCLUS_VAR
     monkeypatch.setattr(appbackup, 'lancer', lambda *a, **k: (_ for _ in ()).throw(travaux.EnPause()))
     s = Path(appbackup.__file__).read_text()
-    assert s.count("@travaux.en_cours('sauvegarde')") == 2 and 'except travaux.EnPause:' in s
+    assert s.count("@travaux.en_cours('sauvegarde')") == s.count("@travaux.en_cours('restauration')") == 1 and 'except travaux.EnPause:' in s
 
 
 # routes qui écrivent sur vCenter ou kstore sans passer par une opération, et leur travail
@@ -228,7 +239,7 @@ def test_envoi_annonce_des_le_premier_octet(plugin, service, monkeypatch):
 def test_restauration_annoncee_jusqu_au_redemarrage_du_service(service, monkeypatch):
     """« ok » rendu, le service redémarre deux secondes plus tard : une mise en service qui passerait entre les deux le couperait."""
     monkeypatch.setattr(appbackup, 'threading', types.SimpleNamespace(Thread=lambda **k: types.SimpleNamespace(start=lambda: None)))
-    assert appbackup.demander_redemarrage() == 'processus' and annonces(service) == ['sauvegarde']
+    assert appbackup.demander_redemarrage() == 'processus' and annonces(service) == ['restauration']
     travaux.demarrer(config.VAR)                            # service relancé
     assert annonces(service) == []
 

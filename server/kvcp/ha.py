@@ -258,6 +258,7 @@ def piloter(op, si, guid: str, sid: str, acteur: str, plan_id: str | None, avant
             if p and p.get('etat') == 'en_cours' and not parti:
                 parti = True
                 op.renouveler()                     # la fenêtre programmée a pu se faire attendre longtemps
+                op.proteger('maj_cluster')
             lignes, vu = lignes_nouvelles(p, vu)
             for x in lignes:
                 op.log(x)

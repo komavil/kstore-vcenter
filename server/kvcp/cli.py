@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """kstore-vcenter-ctl dans le conteneur : service, certificat, secours de l'administration, enregistrement dans vCenter.
 
-  docker compose exec kstore-vcenter kstore-vcenter-ctl reset-admin          comptes administrateurs effacés, nouveau code d'enrôlement
-  docker compose exec kstore-vcenter kstore-vcenter-ctl enroll-code [--new]  code d'enrôlement, tant qu'aucun administrateur n'existe
+  docker compose exec kstore-vcenter kstore-vcenter-ctl reset-admin          comptes administrateurs effacés, nouveau code de premier accès
+  docker compose exec kstore-vcenter kstore-vcenter-ctl enroll-code [--new]  code de premier accès, tant qu'aucun administrateur n'existe
 
 Sur l'appliance, /usr/sbin/kstore-vcenter-ctl est la commande commune (ksocle.appliance) ; elle lance kvcp/ctl.py."""
 from __future__ import annotations
@@ -100,8 +100,8 @@ def main(argv=None):
     t = sub.add_parser('tls', help='créer le certificat du serveur (autosigné, SAN = adresse)')
     t.add_argument('adresse')
     t.add_argument('noms', nargs='*')
-    sub.add_parser('reset-admin', help='effacer les comptes administrateurs locaux, afficher un nouveau code d\'enrôlement')
-    sub.add_parser('enroll-code', help='afficher (--new : renouveler) le code d\'enrôlement')
+    sub.add_parser('reset-admin', help='effacer les comptes administrateurs locaux, afficher un nouveau code de premier accès')
+    sub.add_parser('enroll-code', help='afficher (--new : renouveler) le code de premier accès')
     sub.add_parser('coupure', help='administration coupée par la page Sécurité : état, remise en service')
     for nom in ('register', 'unregister', 'status'):
         r = sub.add_parser(nom, help={'register': 'enregistrer le plugin dans un vCenter',

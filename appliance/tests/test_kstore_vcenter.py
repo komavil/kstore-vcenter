@@ -58,6 +58,7 @@ def test_declaration():
     assert (D.nom, D.uid, app_conf()['SOCLE_LABEL']) == ('kstore-vcenter', 950, 'KVCP')
     assert D.coupure_garder == ('/kvcp',) and D.redirections == {('tcp', 443): 8443}
     assert set(D.travaux) == set(json.loads((RACINE / 'server/kvcp/travaux.json').read_text()))
+    assert D.intouchables == ('restauration', 'deploiement', 'maj_cluster')
     page = {p['cle']: (p['motif'], p.get('secret', False)) for p in json.loads((APPLIANCE / 'setup/setup.json').read_text())['plus']}
     assert page == {p['cle']: (p['motif'], p['secret']) for p in D.setup_plus} and page['vcenter_password'][1] is True
 

@@ -42,7 +42,8 @@ declarer(
     nom=NOM, uid=950, depot='komavil/kstore-vcenter', paquet='kvcp', sante='/health',
     # vSphere Client (/kvcp/…) : le plugin reste servi quand l'administration est coupée sur une faille
     coupure_garder=('/kvcp',),
-    travaux=_travaux(), format=_format, deploiement=_deploiement,
+    # « cluster » attend une heure programmée, parfois longtemps : « maj_cluster » commence avec la mise à jour elle-même
+    travaux=_travaux(), intouchables=('restauration', 'deploiement', 'maj_cluster'), format=_format, deploiement=_deploiement,
     actions=('listes_comparer', 'listes_enregistrer'), op=_op,
     tables_reglages=('kvcp.sqlite:reglage',),
     setup_plus=(

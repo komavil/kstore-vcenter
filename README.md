@@ -4,6 +4,10 @@
 
 [Version française](README.fr.md)
 
+| kstore systems | Datastores |
+|---|---|
+| ![kstore systems](docs/screenshots/systems-en-dark.png) | ![Datastores](docs/screenshots/datastores-en-dark.png) |
+
 ## Download
 
 [Latest release](https://github.com/komavil/kstore-vcenter/releases/latest)

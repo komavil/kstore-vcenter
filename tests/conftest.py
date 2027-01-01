@@ -24,7 +24,7 @@ def _administration_fermee():
 
 @pytest.fixture
 def connecter(tmp_path, monkeypatch):
-    """connecter() -> client HTTPS de la page d'administration, premier compte créé avec le code d'enrôlement."""
+    """connecter() -> client HTTPS de la page d'administration, premier compte créé avec le code de premier accès."""
     from fastapi.testclient import TestClient
     from kvcp import administration, app, config, crypto
 

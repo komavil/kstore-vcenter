@@ -13,5 +13,7 @@ First public version.
 - Encrypted application backup
 - HTTPS certificate: import your own
 - Signed, read-only system with automatic return to the previous version
+- Deployments, cluster updates and restores never interrupted by a requested restart
+- Console: short home screen, one language at a time
 
 Alpha version: try it first and keep backups.

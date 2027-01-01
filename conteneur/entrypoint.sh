@@ -3,7 +3,7 @@
 # Démarrage de kstore-vcenter dans l'image Docker : dossiers de données, certificat HTTPS au premier démarrage
 # (autosigné, SAN = KVCP_ADRESSE et KVCP_NOMS, empreinte affichée dans le journal), port publié vers vCenter
 # (KVCP_PORT_PUBLIE, celui de l'hôte Docker) écrit dans les réglages, puis le service sur 8443.
-# Compte administrateur : code d'enrôlement dans le journal du conteneur (ou KVCP_ADMIN_PASSWORD_FILE) ; accès perdu :
+# Compte administrateur : code de premier accès dans le journal du conteneur (ou KVCP_ADMIN_PASSWORD_FILE) ; accès perdu :
 # docker compose exec kstore-vcenter kstore-vcenter-ctl reset-admin
 set -eu
 umask 077

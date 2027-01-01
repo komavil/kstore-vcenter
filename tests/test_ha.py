@@ -114,6 +114,9 @@ class Op:
     def renouveler(self):
         self.renouvele = getattr(self, 'renouvele', 0) + 1
 
+    def proteger(self, nom):
+        self.protege = nom
+
 
 class SI:
     def CurrentTime(self):
@@ -144,6 +147,7 @@ def test_piloter_rend_le_verdict_puis_finit(monkeypatch):
     assert r['etat'] == 'fini' and r['verdicts'] == [('p1', '01b')]
     assert postes == [{'plan': 'p1', 'noeud': '01b', 'ok': True, 'detail': postes[0]['detail']}]
     assert postes[0]['detail'].startswith('chemins complets')
+    assert op.protege == 'maj_cluster'                         # commencée : plus jamais interrompue
     assert any('en attente' in x for x in op.lignes)          # premier relevé : un chemin mort
     assert 's1' not in ha._pilotes                             # suivi libéré
 

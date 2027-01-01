@@ -19,7 +19,7 @@ Format binaire .kbak v1 (octet pour octet celui de la norme) :
 Éléments : ``data/etc/<chemin sous /etc/kstore-vcenter>``, ``data/var/<chemin sous /var/lib/kstore-vcenter>`` (la base
 SQLite copiée par l'API de sauvegarde de SQLite, cohérente à chaud), ``data/kvcp/resume.json`` (contenu, pour l'aperçu).
 Exclus : cache des OVA, mises à jour, médias virtuels en cours, les sauvegardes elles-mêmes, clé des sessions et code
-d'enrôlement de cette machine.
+de premier accès de cette machine.
 
 Depuis 1.2.0, le format .kbak, les destinations et la planification viennent de la bibliothèque commune ksocle (copie
 figée dans kvcp/_vendor/) ; ce module garde ce qui est propre à kstore-vcenter (éléments sauvegardés, remise en place,
@@ -64,7 +64,7 @@ REDEMARRAGE_ATTENDU = 300            # secondes : passé ce délai sans redémar
 
 # éléments propres à la machine ou volumineux, jamais sauvegardés (chemins relatifs à VAR / ETC)
 EXCLUS_VAR = ('kvcp.sqlite', 'kvcp.sqlite-wal', 'kvcp.sqlite-shm', 'kvcp.sqlite-journal', 'ova', 'maj', 'media', 'appbackup', 'securite', 'travaux', 'etc')
-# clé des sessions et code d'enrôlement : propres à cette machine
+# clé des sessions et code de premier accès : propres à cette machine
 SECRETS_MACHINE = ('secrets/session.key', 'secrets/enroll-code')
 EXCLUS_ETC: tuple = ()
 IDENTITE_ETC = ('tls/serveur.crt', 'tls/serveur.key')
@@ -687,7 +687,7 @@ def reprendre_certificat(o: dict) -> None:
 def demander_redemarrage() -> str:
     """Redémarrage du service après une restauration (nouveau certificat, nouvelle clé) : le processus sort, systemd ou Docker le relance.
     Travail annoncé jusqu'à ce redémarrage, qui efface l'annonce : aucune mise en service ne s'intercale."""
-    travaux.ouvrir('sauvegarde', suite=True)
+    travaux.ouvrir('restauration', suite=True)
 
     def sortir():
         time.sleep(2)
@@ -696,7 +696,7 @@ def demander_redemarrage() -> str:
     return 'processus'
 
 
-@travaux.en_cours('sauvegarde')
+@travaux.en_cours('restauration')
 def restaurer(fichier: str, phrase: str, acteur: str, redemarrer: bool = True) -> dict:
     """Contrôles complets, sauvegarde automatique de l'état courant (même phrase de passe, dossier
     avant-restauration, 5 gardées), remise en place, entrée au journal d'audit (base restaurée), redémarrage.
@@ -707,7 +707,7 @@ def restaurer(fichier: str, phrase: str, acteur: str, redemarrer: bool = True) -
     redemarre = False
     try:
         # opérations en cours jamais coupées par le redémarrage du service, aucune nouvelle acceptée jusqu'à lui
-        autres = travaux.reserver('sauvegarde')
+        autres = travaux.reserver('restauration')
         if autres:
             raise ErreurSauvegarde('operations', **_ce_qui_tourne(autres))
         r = _restaurer(fichier, phrase, acteur)

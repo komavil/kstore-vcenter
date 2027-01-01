@@ -2,7 +2,7 @@
 # kstore-vcenter (plugin kstore du vSphere Client) — déploiement Docker Compose v2 (image publique
 # ghcr.io/komavil/kstore-vcenter, amd64 ; arm64 prêt).
 # Lancer : cp .env.exemple .env (remplir KVCP_ADRESSE) ; docker compose up -d
-# Premier accès : code d'enrôlement dans le journal (docker compose logs kstore-vcenter), à saisir sur
+# Code de premier accès : dans le journal (docker compose logs kstore-vcenter), à saisir sur
 # https://<KVCP_ADRESSE>:${KVCP_PORT_HTTPS}/ pour créer le compte administrateur, puis enregistrement dans vCenter.
 # Accès perdu : docker compose exec kstore-vcenter kstore-vcenter-ctl reset-admin
 # HTTPS de bout en bout obligatoire : vCenter épingle le certificat du plugin (pas de reverse-proxy qui termine TLS,
