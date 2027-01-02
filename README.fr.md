@@ -1,5 +1,7 @@
 <h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo/kstore-vcenter-logo-sombre.svg"><img src="docs/logo/kstore-vcenter-logo-clair.svg" alt="kstore vCenter Plugin" height="64"></picture></h1>
 
+**by [Komavil](https://komavil.eu)** · [GitHub](https://github.com/komavil) · [YouTube](https://www.youtube.com/@komavil)
+
 **Gérer le stockage [kstore](https://github.com/komavil/kstore) depuis le vSphere Client.** Version alpha.
 
 [English version](https://github.com/komavil/kstore-vcenter#readme)
